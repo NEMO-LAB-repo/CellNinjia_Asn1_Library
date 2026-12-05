@@ -110,5 +110,5 @@ void decode_NR5G_L2_DL_Config_v5(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_NR5G_L2_DL_Config_RB_Config, t_RB); 
     }
-    printf("decode_B84B over!!!!\n");
+    printf("decode success!\n");
 }

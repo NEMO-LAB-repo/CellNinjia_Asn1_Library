@@ -55,6 +55,5 @@ void decode_NR5G_NAS_MM5G_NSSAI_Info_v1(uint8_t *hex_data, size_t length, int *i
         xer_fprint(stdout, &asn_DEF_NR5G_NAS_MM5G_NSSAI_Info_NSSAI, t_NSSAI); 
     }
 
-    printf("decode_B815 over!!!!\n");
-    printf("index=%d\n",*index);
+    printf("decode success!\n");
 }

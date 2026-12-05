@@ -18,30 +18,32 @@ const char* map_index_msgtype(int index);
 int map_msgtype_index(const char* msgtype);
 
 //LTE
-void decode_B083(uint8_t *hex_data, size_t length, int *index);
-void decode_B0A1(uint8_t *hex_data, size_t length, int *index);
-void decode_B0B6(uint8_t *hex_data, size_t length, int *index);
-void decode_B0CD(uint8_t *hex_data, size_t length, int *index);
-void decode_B116(uint8_t *hex_data, size_t length, int *index);
-void decode_B12A(uint8_t *hex_data, size_t length, int *index);
-void decode_B144(uint8_t *hex_data, size_t length, int *index);
-void decode_B167(uint8_t *hex_data, size_t length, int *index);
-void decode_B168(uint8_t *hex_data, size_t length, int *index);
-void decode_B169(uint8_t *hex_data, size_t length, int *index);
-void decode_B16A(uint8_t *hex_data, size_t length, int *index);
-void decode_B16C(uint8_t *hex_data, size_t length, int *index);
-void decode_B16D(uint8_t *hex_data, size_t length, int *index);
-void decode_B17A(uint8_t *hex_data, size_t length, int *index);
-void decode_B17D(uint8_t *hex_data, size_t length, int *index);
-void decode_B17F(uint8_t *hex_data, size_t length, int *index);
-void decode_B181(uint8_t *hex_data, size_t length, int *index);
-void decode_B184(uint8_t *hex_data, size_t length, int *index);
-void decode_B18F(uint8_t *hex_data, size_t length, int *index);
-void decode_B196(uint8_t *hex_data, size_t length, int *index);
-void decode_B197(uint8_t *hex_data, size_t length, int *index);
-void decode_B1B2(uint8_t *hex_data, size_t length, int *index);
-void decode_B173(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode);
+void decode_LTE_RLC_DL_AM_Control_PDU_v48(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_PDCP_DL_Data_PDU_v53(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_PDCP_UL_Delay_Statistics_v56(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_RRC_Supported_CA_Combos_v41(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_LL1_Serving_Cell_Measurement_Results_v21(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_LL1_PCFICH_Decoding_Results_v161(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_LL1_RACH_TX_Report_v161(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Random_Access_Request_MSG1_Report_v40(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Random_Access_Response_MSG2_Report_v24(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_UE_Identification_Message_MSG3_Report_v40(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_Contention_Resolution_Message_MSG4_Report_v1(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_DCI_Information_Report_v49(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_DCI_Information_Report_v48(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode);
+void decode_LTE_ML1_GM_TX_Report_v49(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_S_Criteria_Check_Procedure_v1(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Serving_Cell_Measurements_And_Evaluation_v5(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_CA_Metrics_Log_Packet_v50(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_AdvRx_IC_Cell_List_v54(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Cell_Measurement_Results_v41(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Serving_Cell_Information_v2(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_Common_DC_Offset_v49(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_ML1_PDSCH_Stat_Indication_v48(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode);
 void decode_LTE_RRC_OTA_Packet_v16_1_0(uint8_t *hex_data, size_t length, int *index);
+void decode_LTE_MAC_UL_Transport_Block(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode); // compiled in, not yet registered in host.c
 
 //5G
 void decode_NR5G_NAS_SM5G_Plain_OTA_Outgoing_Msg_v1(uint8_t *hex_data, size_t length, int *index);

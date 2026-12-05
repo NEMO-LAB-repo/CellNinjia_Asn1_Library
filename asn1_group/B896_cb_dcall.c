@@ -133,5 +133,5 @@ void decode_NR5G_MAC_UCI_Payload_Information_v196608(uint8_t *hex_data, size_t l
 
         }
     }
-    printf("decode_B896 over!!!\n");
+    printf("decode success!\n");
 }

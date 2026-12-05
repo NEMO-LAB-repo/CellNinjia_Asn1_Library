@@ -5,7 +5,7 @@ LTE-UE-Identification-Message-MSG3-Report-S-H ::=SEQUENCE
     version                      INTEGER (0..255),
 
     skip0                        BIT STRING(SIZE(5)),
-    versions-modulation-type     ModulationType,
+    versions-modulation-type     LTE-MSG3-Modulation-Type,
 
     skip1                        BIT STRING(SIZE(6)),
     cell-index                   Carrier-Type,
@@ -33,7 +33,7 @@ LTE-UE-Identification-Message-MSG3-Report-S-H ::=SEQUENCE
     skip6                        BIT STRING(SIZE(3))
 }
 
-ModulationType ::= ENUMERATED
+LTE-MSG3-Modulation-Type ::= ENUMERATED
 {
     unknown0    (0),
     qpsk        (1),

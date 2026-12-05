@@ -4,7 +4,7 @@
 #include "LTE-ML1-DCI-Information-Report-v48-S-H.h"
 #include "LTE-ML1-DCI-Information-Report-v48-R-H.h"
 #include "LTE-ML1-DCI-Information-Report-v48-R-UL.h"
-#include "B16C_v48_cb_dcall.h"
+#include "host.h"
 
 void convert_S_H_B16C_v48(uint8_t *hex_data, int *index)
 {
@@ -26,7 +26,7 @@ void convert_R_DL_B16C_v48(uint8_t *hex_data, int *index)
     *index+=126;
 }
 
-void decode_B16C_v48(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
+void decode_LTE_ML1_DCI_Information_Report_v48(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
 {
     LTE_ML1_DCI_Information_Report_v48_S_H_t *t_S_H=0;
     asn_dec_rval_t rval_S_H;
@@ -81,5 +81,5 @@ void decode_B16C_v48(uint8_t *hex_data, size_t length, int *index, uint64_t time
             *index+=126;
         }
     }
-    printf("decode B16C over!!!\n");
+    printf("decode success!\n");
 }

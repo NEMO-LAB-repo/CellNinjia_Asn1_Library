@@ -35,5 +35,5 @@ void decode_NR5G_RRC_Serving_Cell_Info_v4(uint8_t *hex_data, size_t length, int 
         exit(65);
     }
     xer_fprint(stdout, &asn_DEF_NR5G_RRC_Serving_Cell_Info_S_H, t_S_H); 
-    printf("decode_B823 over!!!!\n");
+    printf("decode success!\n");
 }

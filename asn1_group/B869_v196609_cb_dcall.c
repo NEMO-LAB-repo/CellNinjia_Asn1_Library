@@ -157,5 +157,5 @@ void decode_NR5G_RLC_UL_Status_PDU_v196609(uint8_t *hex_data, size_t length, int
         }
         printf("</NR5G-RLC-UL-Status-PDU-PDUContent-Payload>\n");
     }
-    printf("decode finished\n");
+    printf("decode success!\n");
 }

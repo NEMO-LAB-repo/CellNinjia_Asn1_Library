@@ -229,6 +229,6 @@ void decode_NR5G_RRC_OTA_Packet_v1660(uint8_t *hex_data, size_t length, int *ind
     {
         printf("current pdu type: %d, please contact the author ASAP!\n", pdu_type);
     }
-    printf("decode_B821 over!!!\n");
+    printf("decode success!\n");
 
 }

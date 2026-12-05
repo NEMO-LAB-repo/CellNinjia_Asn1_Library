@@ -45,7 +45,7 @@ void convert_DL_B16C(uint8_t *hex_data, int *index)
 
 
 
-void decode_B16C(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_DCI_Information_Report_v49(uint8_t *hex_data, size_t length, int *index)
 {
     DCIReport_t *t =0;
     asn_dec_rval_t rval; /* Decoder return value  */
@@ -122,6 +122,5 @@ void decode_B16C(uint8_t *hex_data, size_t length, int *index)
             xer_fprint(stdout, &asn_DEF_DCIDL, t3);
         }
     }
-    printf("decode_B16C over!!!!\n");
-    printf("index=%d\n",*index);
+    printf("decode success!\n");
 }

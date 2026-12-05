@@ -160,6 +160,6 @@ void decode_NR5G_L2_UL_Data_PDU_v196611(uint8_t *hex_data, size_t length, int *i
             }
         }
     }
-    printf("decode NR5G_L2_UL_Data_PDU_v196611 finished\n");
+    printf("decode success!\n");
 }
 

@@ -16,23 +16,23 @@ LTE-RRC-Supported-CA-Combos-Bw-Class ::=SEQUENCE
     band                         INTEGER (0..65535),
 
     skip0                        BIT STRING(SIZE(5)),
-    dl-bw-class                  Dl-Bw-Class,
+    dl-bw-class                  LTE-CA-Combos-Bw-Class,
 
     skip1                        BIT STRING(SIZE(5)),
-    ul-bw-class                  Dl-Bw-Class,
+    ul-bw-class                  LTE-CA-Combos-Bw-Class,
     
     skip2                        BIT STRING(SIZE(2)),
-    dl-max-antennas-index        Dl-Max-Antennas-Index,
+    dl-max-antennas-index        LTE-CA-Combos-Dl-Max-Antennas-Index,
 
     skip3                        BIT STRING(SIZE(5)),
-    ul-max-antennas-index        Ul-Max-Antennas-Index,
+    ul-max-antennas-index        LTE-CA-Combos-Ul-Max-Antennas-Index,
 
     skip4                        BIT STRING(SIZE(5)),
     ul-qam-cap-index             Ul-Qam-Cap-Index
 }
 
--- Dl-Bw-Class used for both dl-bw-class and ul-bw-class
-Dl-Bw-Class ::=ENUMERATED
+-- LTE-CA-Combos-Bw-Class used for both dl-bw-class and ul-bw-class
+LTE-CA-Combos-Bw-Class ::=ENUMERATED
 {
     cA-BW-CLASS-NONE            (0),--guess
     cA-BW-CLASS-A               (1),
@@ -44,7 +44,7 @@ Dl-Bw-Class ::=ENUMERATED
     cA-BW-CLASS-G               (7)--guess
 }
 
-Dl-Max-Antennas-Index ::=ENUMERATED
+LTE-CA-Combos-Dl-Max-Antennas-Index ::=ENUMERATED
 {
     cLASS-INVALID-INDEX          (0),--guess
     cLASS-A-1-ANT                (1),--guess
@@ -84,7 +84,7 @@ Dl-Max-Antennas-Index ::=ENUMERATED
     cLASS-F-4-4-4-ANT            (35)
 }
 
-Ul-Max-Antennas-Index ::=ENUMERATED
+LTE-CA-Combos-Ul-Max-Antennas-Index ::=ENUMERATED
 {
     cLASS-INVALID-INDEX          (0),
     cLASS-A-1-ANT                (1),

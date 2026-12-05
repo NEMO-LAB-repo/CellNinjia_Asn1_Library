@@ -69,5 +69,5 @@ void decode_NR5G_MAC_PDSCH_Stats_v196608(uint8_t *hex_data, size_t length, int *
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_PDSCH_Stats_Record, t_Record);
     }
 
-    printf("decode_B888 over!!!!\n");
+    printf("decode success!\n");
 }

@@ -95,5 +95,5 @@ void decode_NR5G_LL1_FW_RX_Control_AGC_v131072(uint8_t *hex_data, size_t length,
             return;
         }
     }
-    printf("decode NR5G_LL1_FW_RX_Control_AGC_v131072 done\n");
+    printf("decode success!\n");
 }

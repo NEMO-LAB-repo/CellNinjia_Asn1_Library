@@ -30,7 +30,7 @@ void convert_S_H_B197(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 4);
 }
 
-void decode_B197(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_Serving_Cell_Information_v2(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Serving_Cell_Information_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -47,6 +47,5 @@ void decode_B197(uint8_t *hex_data, size_t length, int *index)
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Serving_Cell_Information_S_H, t_S_H);    
 
-    printf("decode_B197 over!!!!\n");
-    printf("index=%d\n",*index);
+    printf("decode success!\n");
 }

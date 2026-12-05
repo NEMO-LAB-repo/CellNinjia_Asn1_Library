@@ -177,5 +177,5 @@ void decode_NR5G_ML1_Searcher_Measurement_Database_Update_Ext_v131073(uint8_t *h
             }
         }
     }
-    printf("decode_B97F over!!!\n");
+    printf("decode success!\n");
 }

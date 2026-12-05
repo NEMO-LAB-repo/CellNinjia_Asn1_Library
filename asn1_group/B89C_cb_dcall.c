@@ -134,6 +134,6 @@ void decode_NR5G_MAC_Flow_Control_v131073(uint8_t *hex_data, size_t length, int 
             return;
         }
     }
-    printf("decode_B89C over!!!!\n");
+    printf("decode success!\n");
 
 }

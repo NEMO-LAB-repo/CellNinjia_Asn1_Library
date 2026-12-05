@@ -91,5 +91,5 @@ void decode_NR5G_MAC_DL_TB_Report_v3(uint8_t *hex_data, size_t length, int *inde
             xer_fprint(stdout, &asn_DEF_NR5G_MAC_DL_TB_Report_DL_MCE, t_dl_mce);
         }
     }
-    printf("decode over\n");
+    printf("decode success!\n");
 }

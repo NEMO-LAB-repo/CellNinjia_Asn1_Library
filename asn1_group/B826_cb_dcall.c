@@ -86,5 +86,5 @@ void decode_NR5G_RRC_Supported_CA_Combos_v7(uint8_t *hex_data, size_t length, in
         }
     }
 
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
 }

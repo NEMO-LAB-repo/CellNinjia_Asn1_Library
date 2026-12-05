@@ -41,6 +41,5 @@ void decode_NR5G_NAS_Plain_Message_Container_v1(uint8_t *hex_data, size_t length
     }
     printf("\n");
 
-    printf("decode_B814 over!!!!\n");
-    printf("index=%d\n",*index);
+    printf("decode success!\n");
 }

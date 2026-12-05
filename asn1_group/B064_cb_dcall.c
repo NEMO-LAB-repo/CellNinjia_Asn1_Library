@@ -4,7 +4,7 @@
 #include "LTE-MAC-Ul-Transport-Block-S-H.h"
 #include "LTE-MAC-Ul-Transport-Block-Subpkt-H.h"
 #include "LTE-MAC-Ul-Transport-Block-Sample-H.h"
-#include "B064_cb_dcall.h"
+#include "host.h"
 
 void convert_S_H_B064(uint8_t *hex_data, int *index)
 {
@@ -76,7 +76,7 @@ void getBsrTrigString(int num, char *output) {
     }
 }
 
-void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
+void decode_LTE_MAC_UL_Transport_Block(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
 {
     LTE_MAC_Ul_Transport_Block_S_H_t *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -226,5 +226,5 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
             getBsrTrigString(t_Sample_H->bsr_trig, bsr_trig);
         }
     }
-    printf("B064 over!!!!\n");
+    printf("decode success!\n");
 }

@@ -209,5 +209,5 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
             *index += 12;
         }
     }
-    printf("decode over\n");
+    printf("decode success!\n");
 }

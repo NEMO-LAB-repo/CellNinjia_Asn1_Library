@@ -61,7 +61,14 @@ Look at an existing implementation such as [asn1_group/B885_cb_dcall.c](asn1_gro
 ### 4. Register the decoder in host.h and host.c
 
 In [asn1_group/host.h](asn1_group/host.h), declare your function.  
-In [asn1_group/host.c](asn1_group/host.c), add a dispatch entry that maps the log code `0xBXXX` and version to your decode function.
+In [asn1_group/host.c](asn1_group/host.c):
+
+- pick an unused message index and add it to all four mapping functions — `map_index_logcode`, `map_logcode_index`, `map_index_msgtype` and `map_msgtype_index`. A log code that is missing from these tables is never dispatched, even though its decoder is compiled into the `.so`;
+- add a `case 0xBXXX:` to `S_D_V_decode` that calls your decode function (and, if several versions exist, selects one by `version_4B`).
+
+The message name string you register is the name the CellNinja desktop passes in its `msgtype_list`.
+
+If your schema defines a helper type whose name is already used by another `.asn1` file (e.g. `Sys-Time`, `Dl-Bw-Class`), give it a unique name: every `asn1c` run writes into the same directory, so a later schema silently overwrites the earlier type's `.c/.h`.
 
 
 ---
@@ -83,7 +90,7 @@ In [asn1_group/host.c](asn1_group/host.c), add a dispatch entry that maps the lo
 | 9 | LTE ML1 Random Access Response MSG2 Report | 0xB168 | 24 |
 | 10 | LTE UE Identification Message MSG3 Report | 0xB169 | 40 |
 | 11 | LTE Contention Resolution Message MSG4 Report | 0xB16A | 1 |
-| 12 | LTE ML1 DCI Information Report | 0xB16C | 49 |
+| 12 | LTE ML1 DCI Information Report | 0xB16C | 48 / 49 |
 | 13 | LTE ML1 GM TX Report | 0xB16D | 49 |
 | 14 | LTE ML1 PDSCH Stat Indication | 0xB173 | 48 |
 | 15 | LTE ML1 S Criteria Check Procedure | 0xB17A | 1 |

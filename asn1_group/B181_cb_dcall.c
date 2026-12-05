@@ -66,7 +66,7 @@ void convert_pkt_11_layer_cell_B181(uint8_t *hex_data, int *index)
     *index+=4;
 }
 
-void decode_B181(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Intra_Frequency_Cell_Reselection_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -201,5 +201,5 @@ void decode_B181(uint8_t *hex_data, size_t length, int *index)
             }
         }
     }
-    printf("decode_B181 over!!!!\n");
+    printf("decode success!\n");
 }

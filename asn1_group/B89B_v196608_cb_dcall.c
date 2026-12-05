@@ -151,5 +151,5 @@ void decode_NR5G_MAC_UCI_Information_v196608(uint8_t *hex_data, size_t length, i
             }
         }
     }
-    printf("Decoding NR5G MAC UCI Information v196608 completed.\n");
+    printf("decode success!\n");
 }

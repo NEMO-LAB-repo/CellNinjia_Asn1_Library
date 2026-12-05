@@ -73,5 +73,5 @@ void decode_NR5G_PDCP_DL_Rbs_Stats_v5(uint8_t *hex_data, size_t length, int *ind
         xer_fprint(stdout, &asn_DEF_NR5G_PDCP_DL_Rbs_Stats_RB, t_RB);
     }
 
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
 }

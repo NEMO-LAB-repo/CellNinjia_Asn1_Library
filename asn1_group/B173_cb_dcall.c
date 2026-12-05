@@ -30,7 +30,7 @@ void convert_R_T_B173(uint8_t *hex_data, int *index)
     *index+=4;
 }
 
-void decode_B173(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
+void decode_LTE_ML1_PDSCH_Stat_Indication_v48(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
 {
     LTE_ML1_PDSCH_Stat_Indication_S_H_t *t_S_H=0;
     asn_dec_rval_t rval_S_H;
@@ -113,5 +113,5 @@ void decode_B173(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
         xer_fprint(stdout, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_R_T, t_R_T); 
     }
 
-    printf("decode_B173 over!!!!\n");
+    printf("decode success!\n");
 }

@@ -156,4 +156,5 @@ void decode_NR5G_L2_UL_TB_v4(uint8_t *hex_data, size_t length, int *index)
             *index += mce_length;
         }
     }
+    printf("decode success!\n");
 }
