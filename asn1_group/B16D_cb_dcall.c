@@ -50,7 +50,7 @@ void convert_PUCCH_B16D(uint8_t *hex_data, int *index)
     *index+=2;
 }
 
-void decode_B16D(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_GM_TX_Report_v49(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_GM_TX_Report_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -160,5 +160,5 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
             xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUCCH, t_R_H_PUCCH);
         }
     }
-    printf("decode_B16D over!!!!\n");
+    printf("decode success!\n");
 }

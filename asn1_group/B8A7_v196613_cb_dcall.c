@@ -126,5 +126,5 @@ void decode_NR5G_MAC_CSF_Report_v196613(uint8_t *hex_data, size_t length, int *i
             }
         }
     }
-    printf("decode_B8A7_v196613 over!!!\n");
+    printf("decode success!\n");
 }

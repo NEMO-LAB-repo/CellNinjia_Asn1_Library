@@ -84,5 +84,5 @@ void decode_NR5G_L2_UL_Config_v5(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_NR5G_L2_UL_Config_RB, t_RB);
     }
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
 }

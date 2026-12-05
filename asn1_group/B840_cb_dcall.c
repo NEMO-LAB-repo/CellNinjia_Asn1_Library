@@ -94,5 +94,5 @@ void decode_NR5G_PDCP_DL_Data_Pdu_v6(uint8_t *hex_data, size_t length, int *inde
         xer_fprint(stdout, &asn_DEF_NR5G_PDCP_DL_Data_PDU_Meta_Log_Buffer, t_Meta);
     }
 
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
 }

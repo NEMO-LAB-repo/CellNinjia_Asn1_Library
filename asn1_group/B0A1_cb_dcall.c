@@ -55,7 +55,7 @@ void convert_meta_log_buffer_B0A1(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 2);
 }
 
-void decode_B0A1(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_PDCP_DL_Data_PDU_v53(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_PDCP_DL_Data_PDU_Specific_Header_t *t_S_H=0;
     asn_dec_rval_t rval_S_H;
@@ -112,5 +112,5 @@ void decode_B0A1(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_LTE_PDCP_DL_Data_PDU_Meta_Log_Buffer, t_meta_log_buffer); 
     }
-    printf("decode_B0A1 over!!!!\n");
+    printf("decode success!\n");
 }

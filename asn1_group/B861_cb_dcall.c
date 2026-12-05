@@ -58,5 +58,5 @@ void decode_NR5G_PDCP_UL_Control_Pdu_v196609(uint8_t *hex_data, size_t length, i
         }
         xer_fprint(stdout, &asn_DEF_NR5G_PDCP_UL_Control_Pdu_Content, t_PDU_CONTENT);
     }
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
 }

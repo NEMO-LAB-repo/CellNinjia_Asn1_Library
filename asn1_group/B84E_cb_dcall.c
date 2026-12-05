@@ -119,6 +119,6 @@ void decode_NR5G_RLC_DL_Status_PDU_v1(uint8_t *hex_data, size_t length, int *ind
         }
     }
 
-    printf("decode_B84E over!!!!\n");
+    printf("decode success!\n");
     return;
 }

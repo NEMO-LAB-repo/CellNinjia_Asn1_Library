@@ -47,7 +47,7 @@ void convert_Neighbor_B18F(uint8_t *hex_data, int *index)
     *index+=18;
 }
 
-void decode_B18F(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_AdvRx_IC_Cell_List_v54(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_AdvRx_IC_Cell_List_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -84,5 +84,5 @@ void decode_B18F(uint8_t *hex_data, size_t length, int *index)
         xer_fprint(stdout, &asn_DEF_LTE_ML1_AdvRx_IC_Cell_List_Neighbor, t_Neighbor); 
     }
     *index+=12;
-    printf("decode_B18F over!!!!\n");
+    printf("decode success!\n");
 }

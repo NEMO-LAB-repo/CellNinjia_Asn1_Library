@@ -51,7 +51,7 @@ void convert_Subpacket_id9_B17A(uint8_t *hex_data, int *index)
     *index +=2;
 }
 
-void decode_B17A(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_S_Criteria_Check_Procedure_v1(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_S_Criteria_Check_Procedure_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -119,5 +119,5 @@ void decode_B17A(uint8_t *hex_data, size_t length, int *index)
             }
         }
     }
-    printf("decode_B17A over!!!!\n");
+    printf("decode success!\n");
 }

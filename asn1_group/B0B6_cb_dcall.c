@@ -63,7 +63,7 @@ void convert_RBS_B0B6(uint8_t *hex_data, int *index)
     *index+=10;
 }
 
-void decode_B0B6(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_PDCP_UL_Delay_Statistics_v56(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_PDCP_UL_Delay_Statistics_S_HEADER_t *t_S_H=0;
     asn_dec_rval_t rval_S_H;
@@ -107,5 +107,5 @@ void decode_B0B6(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_LTE_PDCP_UL_Delay_Statistics_RBs, t_RBs); 
     }
-    printf("decode_B0B6 over!!!!\n");
+    printf("decode success!\n");
 }

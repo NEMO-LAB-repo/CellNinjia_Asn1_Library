@@ -16,7 +16,7 @@ void convert_S_H_B169(uint8_t *hex_data, int *index)
     *index+=1;
 }
 
-void decode_B169(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_UE_Identification_Message_MSG3_Report_v40(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_UE_Identification_Message_MSG3_Report_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -32,6 +32,5 @@ void decode_B169(uint8_t *hex_data, size_t length, int *index)
       exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_UE_Identification_Message_MSG3_Report_S_H, t_S_H); 
-    printf("decode_B169 over!!!!\n");
-    printf("index=%d\n",*index);
+    printf("decode success!\n");
 }

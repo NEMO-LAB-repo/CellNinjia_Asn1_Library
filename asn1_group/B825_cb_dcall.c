@@ -112,5 +112,5 @@ void decode_NR5G_RRC_Configuration_Info_v8(uint8_t *hex_data, size_t length, int
         }
         xer_fprint(stdout, &asn_DEF_NR5G_RRC_Configuration_Info_Radio_Bearer_Info, t_radio);
     }
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
 }

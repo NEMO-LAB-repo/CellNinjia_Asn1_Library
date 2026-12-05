@@ -31,5 +31,5 @@ void decode_NR5G_RRC_MIB_Info_v1(uint8_t *hex_data, size_t length, int *index)
     }
     xer_fprint(stdout, &asn_DEF_NR5G_RRC_MIB_Info_S_H, t_S_H); 
 
-    printf("decode_B822 over!!!!\n");
+    printf("decode success!\n");
 }

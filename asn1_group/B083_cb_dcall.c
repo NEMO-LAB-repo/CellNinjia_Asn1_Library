@@ -28,7 +28,7 @@ void convert_E1_B083(uint8_t *hex_data, int *index)
 }
 
 
-void decode_B083(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_RLC_DL_AM_Control_PDU_v48(uint8_t *hex_data, size_t length, int *index)
 {
     /*introduce different sub structure*/
     RLC_DL_AM_CONTROL_PDU_S_HEADER_t *t_S_H =0;
@@ -94,5 +94,5 @@ void decode_B083(uint8_t *hex_data, size_t length, int *index)
             printf("warning E2 exist flag=1\n");
         }
     }
-    printf("decode_B083 over!!!!\n");
+    printf("decode success!\n");
 }

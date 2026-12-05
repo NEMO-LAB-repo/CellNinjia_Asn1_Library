@@ -47,5 +47,5 @@ void decode_NR5G_MAC_RACH_Attempt_v196616(uint8_t *hex_data, size_t length, int 
     }
     xer_fprint(stdout, &asn_DEF_NR5G_MAC_RACH_Attempt_S_H, t_S_H);
 
-    printf("decode_B88A over!!!\n");
+    printf("decode success!\n");
 }

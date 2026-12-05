@@ -156,5 +156,5 @@ void decode_NR5G_MAC_UCI_Information_v2(uint8_t *hex_data, size_t length, int *i
             }
         }
     }
-    printf("decode_B89B over!!!!\n");
+    printf("decode success!\n");
 }

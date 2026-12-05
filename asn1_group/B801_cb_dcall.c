@@ -27,5 +27,5 @@ void decode_NR5G_NAS_SM5G_Plain_OTA_Outgoing_Msg_v1(uint8_t *hex_data, size_t le
     }
     xer_fprint(stdout, &asn_DEF_NR5G_NAS_SM5G_Plain_OTA_Outgoing_Msg_S_H, t_S_H); 
 
-    printf("decode_B801 over!!!!\n");
+    printf("decode success!\n");
 }

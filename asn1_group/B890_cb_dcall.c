@@ -60,5 +60,5 @@ void decode_NR5G_MAC_CDRX_Events_Info_v131073(uint8_t *hex_data, size_t length, 
         }
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_CDRX_Events_Info_Record, t_Record);
     }
-    printf("decode B890 over!\n");
+    printf("decode success!\n");
 }

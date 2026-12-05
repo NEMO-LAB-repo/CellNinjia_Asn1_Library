@@ -182,5 +182,5 @@ void decode_NR5G_MAC_DCI_Info_v196617(uint8_t *hex_data, size_t length, int *ind
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_P_RA_SI, t_DL_DCI_P_RA_SI);
     }
 
-    printf("decode_B885_v196617 over!!!\n");
+    printf("decode success!\n");
 }

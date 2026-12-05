@@ -10,7 +10,7 @@ RLC-DL-AM-CONTROL-PDU-S-HEADER ::=SEQUENCE
 
 RLC-DL-AM-CONTROL-PDU-PDU ::=SEQUENCE
 {
-    sys-time                     Sys-Time,
+    sys-time                     RLC-DL-AM-Control-PDU-Sys-Time,
 
     skip5                        INTEGER (0..255),
 
@@ -22,7 +22,7 @@ RLC-DL-AM-CONTROL-PDU-PDU ::=SEQUENCE
     payload                      Payload
 }
 
-Sys-Time ::=SEQUENCE
+RLC-DL-AM-Control-PDU-Sys-Time ::=SEQUENCE
 {
     skip2                        BIT STRING(SIZE (4)),
     sub-fn                       INTEGER(0..15),

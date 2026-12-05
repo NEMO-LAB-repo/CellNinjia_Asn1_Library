@@ -16,7 +16,7 @@ void convert_S_H_B168(uint8_t *hex_data, int *index)
     *index += 2;
 }
 
-void decode_B168(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_Random_Access_Response_MSG2_Report_v24(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Random_Access_Response_MSG2_Report_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -31,6 +31,5 @@ void decode_B168(uint8_t *hex_data, size_t length, int *index)
       exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Random_Access_Response_MSG2_Report_S_H, t_S_H); 
-    printf("decode_B168 over!!!!\n");
-    printf("index=%d\n",*index);
+    printf("decode success!\n");
 }

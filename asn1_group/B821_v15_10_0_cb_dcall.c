@@ -177,5 +177,5 @@ void decode_NR5G_RRC_OTA_Packet_V15_10_0(uint8_t *hex_data, size_t length, int *
         printf("Unknown pdu_type: %d\n", pdu_type);
         return;
     }
-    printf("Decoded RRC OTA packet V15_10_0 successfully.\n");
+    printf("decode success!\n");
 }

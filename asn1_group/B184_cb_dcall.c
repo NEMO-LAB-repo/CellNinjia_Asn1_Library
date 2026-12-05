@@ -72,7 +72,7 @@ void convert_scell_B184(uint8_t *hex_data, int *index)
     convert_pcell_only_B184(hex_data,index);
 }
 
-void decode_B184(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_CA_Metrics_Log_Packet_v50(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_CA_Metrics_Log_Packet_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -124,6 +124,6 @@ void decode_B184(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_CA_Metrics_Log_Packet_scells, t_scells); 
     }
-    printf("decode_B184 over!!!!\n");
+    printf("decode success!\n");
 }
 

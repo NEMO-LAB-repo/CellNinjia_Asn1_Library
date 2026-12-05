@@ -28,8 +28,7 @@ SubPacket-Idle-Meas-Cell-Select-Request ::=SEQUENCE
     
     qrxlevmin-Offset-Data                       INTEGER(0..65525),   
 
-    skip3                                       BIT STRING(SIZE(5)),--not sure
-    qrxlevmin-Data                              INTEGER(0..7),
+    qrxlevmin-Data                              INTEGER(0..255),
 
     p-max-Data                                  INTEGER(0..255),
 

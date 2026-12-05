@@ -57,5 +57,5 @@ void decode_NR5G_ML1_Searcher_Conn_Eval_v131075(uint8_t *hex_data, size_t length
         }
         xer_fprint(stdout, &asn_DEF_NR5G_ML1_Searcher_Conn_Eval_v131075_Cell_Info, t_Cell_Info);
     }
-    printf("Decode B96F_v131075 complete.\n");
+    printf("decode success!\n");
 }

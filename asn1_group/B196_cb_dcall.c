@@ -34,7 +34,7 @@ void convert_cell_B196(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 4);
 }
 
-void decode_B196(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_Cell_Measurement_Results_v41(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Cell_Measurement_Results_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -91,5 +91,5 @@ void decode_B196(uint8_t *hex_data, size_t length, int *index)
         inst_rssi_rx_1_data = (inst_rssi_rx_1_data*0.0625-110);
         printf("inst_rssi_rx_1_data=%f\n",inst_rssi_rx_1_data);
     }
-    printf("decode_B196 over!!!!\n");
+    printf("decode success!\n");
 }
