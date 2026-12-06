@@ -91,7 +91,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_S_H, t_S_H); 
 
@@ -109,7 +109,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
         rval_Payload_H = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_H, (void **)&t_Payload_H, hex_data+start_Payload_H, Payload_length, 0, 0);
         if(rval_Payload_H.code != RC_OK) {
             printf("rval_Payload_H decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_H, t_Payload_H); 
 
@@ -125,7 +125,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                 rval_pkt_10 = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_10, (void **)&t_pkt_10, hex_data+start_pkt_10, pkt_10_length, 0, 0);
                 if(rval_pkt_10.code != RC_OK) {
                     printf("rval_pkt_10 decode error\n");
-                    exit(65);
+                    DECODE_FAIL_RETURN();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_10, t_pkt_10);
                 break; 
@@ -138,7 +138,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                 rval_pkt_5 = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_5, (void **)&t_pkt_5, hex_data+start_pkt_5, pkt_5_length, 0, 0);
                 if(rval_pkt_5.code != RC_OK) {
                     printf("rval_pkt_5 decode error\n");
-                    exit(65);
+                    DECODE_FAIL_RETURN();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_5, t_pkt_5); 
                 break;
@@ -151,7 +151,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                 rval_pkt_11 = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11, (void **)&t_pkt_11, hex_data+start_pkt_11, pkt_11_length, 0, 0);
                 if(rval_pkt_11.code != RC_OK) {
                     printf("rval_pkt_11 decode error\n");
-                    exit(65);
+                    DECODE_FAIL_RETURN();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11, t_pkt_11); 
 
@@ -169,7 +169,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                     rval_pkt_11_layer = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer, (void **)&t_pkt_11_layer, hex_data+start_pkt_11_layers, pkt_11_layer_length, 0, 0);
                     if(rval_pkt_11_layer.code != RC_OK) {
                         printf("rval_pkt_11_layer decode error\n");
-                        exit(65);
+                        DECODE_FAIL_RETURN();
                     }
                     xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer, t_pkt_11_layer); 
 
@@ -187,7 +187,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                         rval_pkt_11_layer_cell = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer_cell, (void **)&t_pkt_11_layer_cell, hex_data+start_pkt_11_layers_cell, pkt_11_layer_cell_length, 0, 0);
                         if(rval_pkt_11_layer_cell.code != RC_OK) {
                             printf("rval_pkt_11_layer_cell decode error\n");
-                            exit(65);
+                            DECODE_FAIL_RETURN();
                         }
                         xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer_cell, t_pkt_11_layer_cell); 
                     }

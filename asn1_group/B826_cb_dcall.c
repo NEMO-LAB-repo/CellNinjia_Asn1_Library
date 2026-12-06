@@ -46,7 +46,7 @@ void decode_NR5G_RRC_Supported_CA_Combos_v7(uint8_t *hex_data, size_t length, in
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error, may caused by diff version\n");
-        // exit(65);
+        // DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_RRC_Supported_CA_Combos_S_H, t_S_H);
 
@@ -63,7 +63,7 @@ void decode_NR5G_RRC_Supported_CA_Combos_v7(uint8_t *hex_data, size_t length, in
         if (rval_C_H.code != RC_OK)
         {
             printf("rval_C_H decode error, may caused by diff version\n");
-            // exit(65);
+            // DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_RRC_Supported_CA_Combos_Combo_H, t_C_H);
 
@@ -80,7 +80,7 @@ void decode_NR5G_RRC_Supported_CA_Combos_v7(uint8_t *hex_data, size_t length, in
             if (rval_BW.code != RC_OK)
             {
                 printf("rval_BW decode error, may caused by diff version\n");
-                // exit(65);
+                // DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_NR5G_RRC_Supported_CA_Combos_BW_Class, t_BW);
         }

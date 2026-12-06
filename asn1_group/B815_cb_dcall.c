@@ -34,7 +34,7 @@ void decode_NR5G_NAS_MM5G_NSSAI_Info_v1(uint8_t *hex_data, size_t length, int *i
     rval_S_H = uper_decode(0, &asn_DEF_NR5G_NAS_MM5G_NSSAI_Info_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_NAS_MM5G_NSSAI_Info_S_H, t_S_H); 
 
@@ -50,7 +50,7 @@ void decode_NR5G_NAS_MM5G_NSSAI_Info_v1(uint8_t *hex_data, size_t length, int *i
         rval_NSSAI = uper_decode(0, &asn_DEF_NR5G_NAS_MM5G_NSSAI_Info_NSSAI, (void **)&t_NSSAI, hex_data+start_NSSAI, NSSAI_length, 0, 0);
         if(rval_NSSAI.code != RC_OK) {
           printf("rval_NSSAI decode error\n");
-          exit(65);
+          DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_NAS_MM5G_NSSAI_Info_NSSAI, t_NSSAI); 
     }

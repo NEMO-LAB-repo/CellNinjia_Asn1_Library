@@ -23,7 +23,7 @@ void decode_NR5G_NAS_SM5G_Plain_OTA_Outgoing_Msg_v1(uint8_t *hex_data, size_t le
     rval_S_H = uper_decode(0, &asn_DEF_NR5G_NAS_SM5G_Plain_OTA_Outgoing_Msg_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_NAS_SM5G_Plain_OTA_Outgoing_Msg_S_H, t_S_H); 
 

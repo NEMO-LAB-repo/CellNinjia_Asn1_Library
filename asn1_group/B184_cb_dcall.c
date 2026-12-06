@@ -89,7 +89,7 @@ void decode_LTE_ML1_CA_Metrics_Log_Packet_v50(uint8_t *hex_data, size_t length, 
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_CA_Metrics_Log_Packet_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_CA_Metrics_Log_Packet_S_H, t_S_H); 
 
@@ -105,7 +105,7 @@ void decode_LTE_ML1_CA_Metrics_Log_Packet_v50(uint8_t *hex_data, size_t length, 
     rval_content = uper_decode(0, &asn_DEF_LTE_ML1_CA_Metrics_Log_Packet_content, (void **)&t_content, hex_data+start_content, content_length, 0, 0);
     if(rval_content.code != RC_OK) {
       printf("rval_content decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_CA_Metrics_Log_Packet_content, t_content); 
 
@@ -120,7 +120,7 @@ void decode_LTE_ML1_CA_Metrics_Log_Packet_v50(uint8_t *hex_data, size_t length, 
         rval_scells = uper_decode(0, &asn_DEF_LTE_ML1_CA_Metrics_Log_Packet_scells, (void **)&t_scells, hex_data+start_scells, scells_length, 0, 0);
         if(rval_scells.code != RC_OK) {
         printf("rval_scells decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_CA_Metrics_Log_Packet_scells, t_scells); 
     }
