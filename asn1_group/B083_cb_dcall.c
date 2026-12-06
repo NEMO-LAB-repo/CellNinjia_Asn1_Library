@@ -47,7 +47,7 @@ void decode_LTE_RLC_DL_AM_Control_PDU_v48(uint8_t *hex_data, size_t length, int 
     rval_S_H = uper_decode(0, &asn_DEF_RLC_DL_AM_CONTROL_PDU_S_HEADER, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_RLC_DL_AM_CONTROL_PDU_S_HEADER, t_S_H);   
 
@@ -64,7 +64,7 @@ void decode_LTE_RLC_DL_AM_Control_PDU_v48(uint8_t *hex_data, size_t length, int 
         rval_PDU = uper_decode(0, &asn_DEF_RLC_DL_AM_CONTROL_PDU_PDU, (void **)&t_PDU, hex_data+start_PDU, PDU_length, 0, 0);
         if(rval_PDU.code != RC_OK) {
         printf("rval_PDU decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_RLC_DL_AM_CONTROL_PDU_PDU, t_PDU); 
 
@@ -84,7 +84,7 @@ void decode_LTE_RLC_DL_AM_Control_PDU_v48(uint8_t *hex_data, size_t length, int 
             rval_E1 = uper_decode(0, &asn_DEF_RLC_DL_AM_Control_PDU_E1, (void **)&t_E1, hex_data+start_E1, E1_length, 0, 0);
             if(rval_E1.code != RC_OK) {
                 printf("rval_E1 decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_RLC_DL_AM_Control_PDU_E1, t_E1); 
         }

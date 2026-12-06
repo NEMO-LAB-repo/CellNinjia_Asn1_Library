@@ -728,7 +728,29 @@ static void check_nr_version_either(int version_4B, int support_a, int support_b
     }
 }
 
+// Set by a decoder (through DECODE_FAIL_RETURN) when the msg being decoded has a field it cannot decode
+static int g_decode_failed = 0;
+
+void mark_decode_failed(void)
+{
+    g_decode_failed = 1;
+}
+
+static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B);
+
 int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B)
+{
+    g_decode_failed = 0;
+    int ret = S_D_V_decode_msg(hex_data, file_size, msg_index, index_in, time_in_us_total, crc_check, check_format, pkt_type, msg_len, version_4B);
+    if (g_decode_failed)
+    {
+        printf("Error! Failed to decode msg 0x%04X (version_4B = %u), skip this msg and continue with the next one.\n", map_index_logcode(msg_index), (unsigned)version_4B);
+        return -1;
+    }
+    return ret;
+}
+
+static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B)
 {
     uint8_t *output = NULL;
     int index = *index_in;

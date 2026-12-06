@@ -53,7 +53,7 @@ void decode_LTE_ML1_DCI_Information_Report_v48(uint8_t *hex_data, size_t length,
         rval_R_H = uper_decode(0, &asn_DEF_LTE_ML1_DCI_Information_Report_v48_R_H, (void **)&t_R_H, hex_data+start_record, R_H_Length, 0, 0);
         if(rval_R_H.code != RC_OK) {
             printf("rval_R_H decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_DCI_Information_Report_v48_R_H, t_R_H); 
 
@@ -72,7 +72,7 @@ void decode_LTE_ML1_DCI_Information_Report_v48(uint8_t *hex_data, size_t length,
             rval_R_UL = uper_decode(0, &asn_DEF_LTE_ML1_DCI_Information_Report_v48_R_UL, (void **)&t_R_UL, hex_data+start_UL, R_UL_Length, 0, 0);
             if(rval_R_UL.code != RC_OK) {
                 printf("rval_R_UL decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_LTE_ML1_DCI_Information_Report_v48_R_UL, t_R_UL); 
         }

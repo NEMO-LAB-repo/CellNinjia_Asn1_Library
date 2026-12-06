@@ -8,7 +8,14 @@ extern "C" {
 #include <stdint.h>
 #include "Metadata_Header_cb_dcall.h"
 
+// Returns -1 when the msg could not be decoded: the msg is reported and skipped, and the caller can go on with the next one
 int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B);
+
+// A decoder calls DECODE_FAIL_RETURN() instead of exit() when a field fails to decode:
+// it marks the current msg as failed and returns from the decoder, so S_D_V_decode can skip it
+void mark_decode_failed(void);
+#define DECODE_FAIL_RETURN() do { mark_decode_failed(); return; } while (0)
+
 long get_file_size(const char *filename);
 int get_item_id(int type_id);
 int get_equip_id(int type_id);

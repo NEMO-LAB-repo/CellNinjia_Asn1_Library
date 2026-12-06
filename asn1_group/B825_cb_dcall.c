@@ -55,7 +55,7 @@ void decode_NR5G_RRC_Configuration_Info_v8(uint8_t *hex_data, size_t length, int
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_RRC_Configuration_Info_S_H, t_S_H);
 
@@ -76,7 +76,7 @@ void decode_NR5G_RRC_Configuration_Info_v8(uint8_t *hex_data, size_t length, int
         if (rval_cc.code != RC_OK)
         {
             printf("rval_cc decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_RRC_Configuration_Info_Contiguous_CC_Info, t_cc);
     }
@@ -92,7 +92,7 @@ void decode_NR5G_RRC_Configuration_Info_v8(uint8_t *hex_data, size_t length, int
         if (rval_serving.code != RC_OK)
         {
             printf("rval_serving decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_RRC_Configuration_Info_Serving_Cell_Info, t_serving);
     }
@@ -108,7 +108,7 @@ void decode_NR5G_RRC_Configuration_Info_v8(uint8_t *hex_data, size_t length, int
         if (rval_radio.code != RC_OK)
         {
             printf("rval_radio decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_RRC_Configuration_Info_Radio_Bearer_Info, t_radio);
     }

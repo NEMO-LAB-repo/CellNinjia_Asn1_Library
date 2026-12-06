@@ -49,7 +49,7 @@ void decode_LTE_ML1_PDSCH_Stat_Indication_v48(uint8_t *hex_data, size_t length, 
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_S_H, t_S_H);   
 
@@ -68,7 +68,7 @@ void decode_LTE_ML1_PDSCH_Stat_Indication_v48(uint8_t *hex_data, size_t length, 
         rval_R_H = uper_decode(0, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_R_H, (void **)&t_R_H, hex_data+start_record, R_H_Length, 0, 0);
         if(rval_R_H.code != RC_OK) {
             printf("rval_R_H decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         
         xer_fprint(stdout, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_R_H, t_R_H); 
@@ -96,7 +96,7 @@ void decode_LTE_ML1_PDSCH_Stat_Indication_v48(uint8_t *hex_data, size_t length, 
             rval_TB = uper_decode(0, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_TB, (void **)&t_TB, hex_data+start_TB, TB_Length, 0, 0);
             if(rval_TB.code != RC_OK) {
                 printf("rval_TB decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_TB, t_TB); 
         }
@@ -108,7 +108,7 @@ void decode_LTE_ML1_PDSCH_Stat_Indication_v48(uint8_t *hex_data, size_t length, 
         rval_R_T = uper_decode(0, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_R_T, (void **)&t_R_T, hex_data+start_record_tail, R_T_Length, 0, 0);
         if(rval_R_T.code != RC_OK) {
             printf("rval_R_T decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_PDSCH_Stat_Indication_R_T, t_R_T); 
     }

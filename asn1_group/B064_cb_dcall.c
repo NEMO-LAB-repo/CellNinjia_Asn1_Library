@@ -94,7 +94,7 @@ void decode_LTE_MAC_UL_Transport_Block(uint8_t *hex_data, size_t length, int *in
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_S_H, t_S_H);
 
@@ -108,7 +108,7 @@ void decode_LTE_MAC_UL_Transport_Block(uint8_t *hex_data, size_t length, int *in
         if (rval_Subpkt_H.code != RC_OK)
         {
             printf("rval_Subpkt_H decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_Subpkt_H, t_Subpkt_H);
 
@@ -129,7 +129,7 @@ void decode_LTE_MAC_UL_Transport_Block(uint8_t *hex_data, size_t length, int *in
             if (rval_Sample_H.code != RC_OK)
             {
                 printf("rval_Sample_H decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_Sample_H, t_Sample_H);
             
