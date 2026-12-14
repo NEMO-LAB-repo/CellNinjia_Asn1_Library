@@ -1,0 +1,60 @@
+LTE-ML1-Cell-Measurement-Results-v42 DEFINITIONS ::=BEGIN
+
+-- 0xB196 LTE ML1 Cell Measurement Results, version 42.
+-- Payload = 4-byte header + num-cells x 40-byte cell record (some packets carry extra, unused 40-byte slots after
+-- the num-cells records, as v41 also does).
+-- Change against v41: header bytes 2-3 are no longer a 0/1 "is 1Rx mode" byte plus a 0 byte. They hold a 16-bit
+-- value whose meaning is unknown (0xE198 in packets measuring the PCell carrier, 0x0000 or other values for other
+-- carriers), so they are printed raw as unknown0.
+-- The cell record keeps the v41 bit positions for every named field; bits that are always 0 in v41 but used in v42
+-- stay inside the skip fields (meaning unknown).
+
+LTE-ML1-Cell-Measurement-Results-S-H-v42 ::=SEQUENCE
+{
+    version                      INTEGER (0..255),
+    num-cells                    INTEGER (0..255),
+    unknown0                     OCTET STRING(SIZE(2))
+}
+
+--cell measurement
+LTE-ML1-Cell-Measurement-Results-cell-measurement-v42 ::=SEQUENCE
+{
+    e-arfcn                      INTEGER (0..4294967295),
+
+    skip1                        BIT STRING(SIZE(5)),
+    valid-rx-data                Valid-rx-data-v42,
+    physical-cell-id             INTEGER(0..511),
+
+    skip3                        OCTET STRING(SIZE(6)),
+
+    skip4                        BIT STRING(SIZE(20)),
+    inst-rsrp-rx-0-data          INTEGER(0..4095),
+
+    skip5                        BIT STRING(SIZE(20)),
+    inst-rsrp-rx-1-data          INTEGER(0..4095),
+
+    skip6                        OCTET STRING(SIZE(4)),
+
+    skip7                        BIT STRING(SIZE(22)),
+    inst-rsrq-rx-0-data          INTEGER(0..1023),
+
+    skip8                        BIT STRING(SIZE(22)),
+    inst-rsrq-rx-1-data          INTEGER(0..1023),
+
+    skip9                        BIT STRING(SIZE(10)),
+    inst-rssi-rx-1-data          INTEGER(0..2047),
+    inst-rssi-rx-0-data          INTEGER(0..2047),
+
+    skip10                       OCTET STRING(SIZE(4))
+}
+
+Valid-rx-data-v42 ::=ENUMERATED
+{
+    na                           (0),
+    rx0                          (1),
+    rx1                          (2),
+    rx0-rx1                      (3)
+}
+
+
+END

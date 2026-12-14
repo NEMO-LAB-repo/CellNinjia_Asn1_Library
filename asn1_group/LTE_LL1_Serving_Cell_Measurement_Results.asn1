@@ -5,11 +5,11 @@ LTE-LL1-Serving-Cell-Measurement-Results-S-H ::=SEQUENCE
     version                      INTEGER (0..255),
 
     is-Idle-Mode                 Is-Idle-Mode,
-    system-fn                    BIT STRING(SIZE(10)),
-    subframe-num                 BIT STRING(SIZE(4)),
+    system-fn                    INTEGER (0..1023),
+    subframe-num                 INTEGER (0..15),
 
     skip0                        BIT STRING(SIZE(2)),
-    carrier-Type                 Carrier-Type,
+    carrier-Type                 Carrier-Type-LTE-LL1-Serving-Cell-Measurement-Results,
     measurement-BW               Measurement-BW,
 
     cell-ID                      INTEGER(0..65535),
@@ -25,27 +25,37 @@ Is-Idle-Mode ::=ENUMERATED
 {
     connected-Mode              (0),
     unknown1                    (1),
-    unknown2                    (2)
+    unknown2                    (2),
+    unknown3                    (3)
 }
 
-Carrier-Type ::=ENUMERATED
+Carrier-Type-LTE-LL1-Serving-Cell-Measurement-Results ::=ENUMERATED
 {
     pcc                         (0),
     scc                         (1),
-    scc2                        (2)         
+    scc2                        (2),
+    scc3                        (3)
 }
 
+-- raw value = 2 x LTE bandwidth index (4 = 5 MHz, 6 = 10, 8 = 15, 10 = 20 MHz; checked on validation samples)
 Measurement-BW ::=ENUMERATED
 {
-    unknown0                    (0),
+    bw-1-4-MHz                  (0),  --guess
     unknown1                    (1),
-    unknown2                    (2),
+    bw-3-MHz                    (2),  --guess
     unknown3                    (3),
-    unknown4                    (4),
+    bw-5-MHz                    (4),
     unknown5                    (5),
     bw-10-MHz                   (6),
     unknown7                    (7),
-    bw-15-MHz                   (8)
+    bw-15-MHz                   (8),
+    unknown9                    (9),
+    bw-20-MHz                   (10),
+    unknown11                   (11),
+    unknown12                   (12),
+    unknown13                   (13),
+    unknown14                   (14),
+    unknown15                   (15)
 }
 
 Timing-Offset-Rx ::=SEQUENCE

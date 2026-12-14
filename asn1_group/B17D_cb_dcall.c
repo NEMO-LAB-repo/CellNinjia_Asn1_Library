@@ -42,12 +42,12 @@ void convert_pkt5_B17D(uint8_t *hex_data, int *index)
     *index+=3;
     //4 5
     convert_endianess(hex_data, index, 2);
-    //6 7 8 9 10 11
-    *index +=6;
-    //12 13
-    convert_endianess(hex_data, index, 2);
-    //14 15
+    //6 7
     *index +=2;
+    //8 9 10 11: reselection word
+    convert_endianess(hex_data, index, 4);
+    //12 13 14 15: Rel 9 info word
+    convert_endianess(hex_data, index, 4);
 }
 
 void convert_pkt6_B17D(uint8_t *hex_data, int *index)
@@ -87,7 +87,7 @@ void convert_pkt8_B17D(uint8_t *hex_data, int *index)
     *index+=2;
 }
 
-void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length, int *index)
+void decode_B17D(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Idle_Measurement_Request_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -114,7 +114,7 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      DECODE_FAIL_RETURN();
+      exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_S_H, t_S_H);
 
@@ -125,6 +125,8 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
     for(int i=0;i<num_of_subpkt;i++)
     {
         /*subpacket id*/
+        int subpacket_start = *index;
+        int subpacket_size = hex_data[subpacket_start+2];   /* size byte counts the whole subpacket incl. the ID byte */
         int subpacket_id = hex_data[*index];
         printf("subpkt_id = %d\n",subpacket_id);
         *index+=1;
@@ -140,7 +142,7 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                 rval_pkt_1 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_1, (void **)&t_pkt_1, hex_data+start_id1, id1_length, 0, 0);
                 if(rval_pkt_1.code != RC_OK) {
                     printf("rval_pkt_1 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_1, t_pkt_1); 
                 break;
@@ -154,7 +156,7 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                 rval_pkt_2 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_2, (void **)&t_pkt_2, hex_data+start_id2, id2_length, 0, 0);
                 if(rval_pkt_2.code != RC_OK) {
                     printf("rval_pkt_2 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_2, t_pkt_2); 
                 break;
@@ -168,7 +170,7 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                 rval_pkt_5 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_5, (void **)&t_pkt_5, hex_data+start_id5, id5_length, 0, 0);
                 if(rval_pkt_5.code != RC_OK) {
                     printf("rval_pkt_5 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_5, t_pkt_5); 
                 break;
@@ -182,7 +184,7 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                 rval_pkt_6 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_6, (void **)&t_pkt_6, hex_data+start_id6, id6_length, 0, 0);
                 if(rval_pkt_6.code != RC_OK) {
                     printf("rval_pkt_6 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_6, t_pkt_6); 
                 break;
@@ -196,12 +198,12 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                 rval_pkt_7 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7, (void **)&t_pkt_7, hex_data+start_id7, id7_length, 0, 0);
                 if(rval_pkt_7.code != RC_OK) {
                     printf("rval_pkt_7 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7, t_pkt_7); 
 
                 //num_white_listed_cells
-                int num_white_listed_cells = hex_data[start_id7+4] & 0x07;
+                int num_white_listed_cells = (hex_data[start_id7+3]<<8) | hex_data[start_id7+4];   /* 16-bit count (13 seen) */
                 printf("num_white_listed_cells=%d\n",num_white_listed_cells);
                 
                 for(int j=0;j<num_white_listed_cells;j++)
@@ -213,12 +215,10 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                     rval_pkt_7_cell = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7_cell, (void **)&t_pkt_7_cell, hex_data+start_id7_cell, id7_cell_length, 0, 0);
                     if(rval_pkt_7_cell.code != RC_OK) {
                         printf("rval_pkt_7_cell decode error\n");
-                        DECODE_FAIL_RETURN();
+                        exit(65);
                     }
                     xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7_cell, t_pkt_7_cell); 
                 }
-                //skip 2 Bytes in the end
-                *index+=2;
                 break;
             }
             case 8:
@@ -230,7 +230,7 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                 rval_pkt_8 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_8, (void **)&t_pkt_8, hex_data+start_id8, id8_length, 0, 0);
                 if(rval_pkt_8.code != RC_OK) {
                     printf("rval_pkt_8 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_8, t_pkt_8); 
                 break;
@@ -241,6 +241,10 @@ void decode_LTE_ML1_Idle_Measurement_Request_v1(uint8_t *hex_data, size_t length
                 break;
             }
         }
+        /* continue at the next subpacket as given by its size (the fixed skips above do not match every layout,
+           e.g. whitelist subpackets with an odd number of cells have no 2-byte padding) */
+        if(subpacket_size > 0)
+            *index = subpacket_start + subpacket_size;
     }
-    printf("decode success!\n");
+    printf("decode_B17D over!!!!\n");
 }

@@ -12,14 +12,14 @@ NR5G-MAC-DCI-Info-R-H ::=SEQUENCE
 {
     slot                  INTEGER(0..255),
     skip1                 BIT STRING(SIZE(6)),
-    numerology            Numerology,
+    numerology            Numerology-NR5G-MAC-DCI-Info,
 
     skip3                 BIT STRING(SIZE(6)),
     frame                 INTEGER(0..1023),
     num-dci               INTEGER(0..255),
     skip2                 OCTET STRING(SIZE(3))
 }
-Numerology ::=ENUMERATED
+Numerology-NR5G-MAC-DCI-Info ::=ENUMERATED
 {
     unknown0                    (0),        
     n-30khz                       (1),
@@ -32,12 +32,12 @@ NR5G-MAC-DCI-Info-DCI-H ::=SEQUENCE
     skip3                 BIT STRING(SIZE(2)),
     raw-dci-include       INTEGER(0..1),
     skip5               BIT STRING(SIZE(1)),
-    aggregation-level     Aggregation-Level,
+    aggregation-level     Aggregation-Level-NR5G-MAC-DCI-Info,
     dci-format            DCI-Format,
     rnti-type            RNTI-Format,
     skip4                 BIT STRING(SIZE(19))
 }
-Aggregation-Level ::=ENUMERATED
+Aggregation-Level-NR5G-MAC-DCI-Info ::=ENUMERATED
 {
     level-1                     (0),
     unknown1                    (1),

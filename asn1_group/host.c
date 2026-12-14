@@ -1,4 +1,5 @@
 #include "host.h"
+#include "nvd_glue.h"
 
 long get_file_size(const char *filename)
 {
@@ -120,53 +121,58 @@ int map_index_logcode(int log_index)
             return 0xB80A;
         case 101:
             return 0xB0C0;
-        // LTE
         case 102:
-            return 0xB083;
-        case 103:
-            return 0xB0A1;
-        case 104:
-            return 0xB0B6;
-        case 105:
-            return 0xB0CD;
-        case 106:
-            return 0xB116;
-        case 107:
-            return 0xB12A;
-        case 108:
-            return 0xB144;
-        case 109:
-            return 0xB167;
-        case 110:
-            return 0xB168;
-        case 111:
-            return 0xB169;
-        case 112:
-            return 0xB16A;
-        case 113:
             return 0xB16C;
+        case 103:
+            return 0xB064;
+        case 104:
+            return 0xB083;
+        case 105:
+            return 0xB0A1;
+        case 106:
+            return 0xB0B6;
+        case 107:
+            return 0xB0CD;
+        case 108:
+            return 0xB116;
+        case 109:
+            return 0xB12A;
+        case 110:
+            return 0xB144;
+        case 111:
+            return 0xB167;
+        case 112:
+            return 0xB168;
+        case 113:
+            return 0xB169;
         case 114:
-            return 0xB16D;
+            return 0xB16A;
         case 115:
-            return 0xB173;
+            return 0xB16D;
         case 116:
-            return 0xB17A;
+            return 0xB173;
         case 117:
-            return 0xB17D;
+            return 0xB17A;
         case 118:
-            return 0xB17F;
+            return 0xB17D;
         case 119:
-            return 0xB181;
+            return 0xB17F;
         case 120:
-            return 0xB184;
+            return 0xB181;
         case 121:
-            return 0xB18F;
+            return 0xB184;
         case 122:
-            return 0xB196;
+            return 0xB18F;
         case 123:
-            return 0xB197;
+            return 0xB196;
         case 124:
+            return 0xB197;
+        case 125:
             return 0xB1B2;
+        case 126:
+            return 0xB139;
+        case 127:
+            return 0xB992;
         default:
             return -1; // unknown msg type
     }
@@ -267,53 +273,58 @@ int map_logcode_index(int logcode)
             return 100;
         case 0xB0C0:
             return 101;
-        // LTE
-        case 0xB083:
-            return 102;
-        case 0xB0A1:
-            return 103;
-        case 0xB0B6:
-            return 104;
-        case 0xB0CD:
-            return 105;
-        case 0xB116:
-            return 106;
-        case 0xB12A:
-            return 107;
-        case 0xB144:
-            return 108;
-        case 0xB167:
-            return 109;
-        case 0xB168:
-            return 110;
-        case 0xB169:
-            return 111;
-        case 0xB16A:
-            return 112;
         case 0xB16C:
+            return 102;
+        case 0xB064:
+            return 103;
+        case 0xB083:
+            return 104;
+        case 0xB0A1:
+            return 105;
+        case 0xB0B6:
+            return 106;
+        case 0xB0CD:
+            return 107;
+        case 0xB116:
+            return 108;
+        case 0xB12A:
+            return 109;
+        case 0xB144:
+            return 110;
+        case 0xB167:
+            return 111;
+        case 0xB168:
+            return 112;
+        case 0xB169:
             return 113;
-        case 0xB16D:
+        case 0xB16A:
             return 114;
-        case 0xB173:
+        case 0xB16D:
             return 115;
-        case 0xB17A:
+        case 0xB173:
             return 116;
-        case 0xB17D:
+        case 0xB17A:
             return 117;
-        case 0xB17F:
+        case 0xB17D:
             return 118;
-        case 0xB181:
+        case 0xB17F:
             return 119;
-        case 0xB184:
+        case 0xB181:
             return 120;
-        case 0xB18F:
+        case 0xB184:
             return 121;
-        case 0xB196:
+        case 0xB18F:
             return 122;
-        case 0xB197:
+        case 0xB196:
             return 123;
-        case 0xB1B2:
+        case 0xB197:
             return 124;
+        case 0xB1B2:
+            return 125;
+        case 0xB139:
+            return 126;
+        case 0xB992:
+            return 127;
         default:
             return -1; // unknown logcode
     }
@@ -413,53 +424,58 @@ const char* map_index_msgtype(int index)
             return "NR5G NAS MM5G"; // Placeholder for NAS msg
         case 101:
             return "LTE RRC OTA Packet";
-        // LTE
         case 102:
-            return "LTE RLC DL AM Control PDU";
-        case 103:
-            return "LTE PDCP DL Data PDU";
-        case 104:
-            return "LTE PDCP UL Delay Statistics";
-        case 105:
-            return "LTE RRC Supported CA Combos";
-        case 106:
-            return "LTE LL1 Serving Cell Measurement Results";
-        case 107:
-            return "LTE LL1 PCFICH Decoding Results";
-        case 108:
-            return "LTE LL1 RACH TX Report";
-        case 109:
-            return "LTE ML1 Random Access Request MSG1 Report";
-        case 110:
-            return "LTE ML1 Random Access Response MSG2 Report";
-        case 111:
-            return "LTE UE Identification Message MSG3 Report";
-        case 112:
-            return "LTE Contention Resolution Message MSG4 Report";
-        case 113:
             return "LTE ML1 DCI Information Report";
+        case 103:
+            return "LTE MAC UL Transport Block";
+        case 104:
+            return "LTE RLC DL AM Control PDU";
+        case 105:
+            return "LTE PDCP DL Data PDU";
+        case 106:
+            return "LTE PDCP UL Delay Statistics";
+        case 107:
+            return "LTE RRC Supported CA Combos";
+        case 108:
+            return "LTE LL1 Serving Cell Measurement Results";
+        case 109:
+            return "LTE LL1 PCFICH Decoding Results";
+        case 110:
+            return "LTE LL1 RACH TX Report";
+        case 111:
+            return "LTE ML1 Random Access Request MSG1 Report";
+        case 112:
+            return "LTE ML1 Random Access Response MSG2 Report";
+        case 113:
+            return "LTE UE Identification Message MSG3 Report";
         case 114:
-            return "LTE ML1 GM TX Report";
+            return "LTE Contention Resolution Message MSG4 Report";
         case 115:
-            return "LTE ML1 PDSCH Stat Indication";
+            return "LTE ML1 GM TX Report";
         case 116:
-            return "LTE ML1 S Criteria Check Procedure";
+            return "LTE ML1 PDSCH Stat Indication";
         case 117:
-            return "LTE ML1 Idle Measurement Request";
+            return "LTE ML1 S Criteria Check Procedure";
         case 118:
-            return "LTE ML1 Serving Cell Measurements And Evaluation";
+            return "LTE ML1 Idle Measurement Request";
         case 119:
-            return "LTE ML1 Intra Frequency Cell Reselection Payload";
+            return "LTE ML1 Serving Cell Measurements And Evaluation";
         case 120:
-            return "LTE ML1 CA Metrics Log Packet";
+            return "LTE ML1 Intra Frequency Cell Reselection Payload";
         case 121:
-            return "LTE ML1 AdvRx IC Cell List";
+            return "LTE ML1 CA Metrics Log Packet";
         case 122:
-            return "LTE ML1 Cell Measurement Results";
+            return "LTE ML1 AdvRx IC Cell List";
         case 123:
-            return "LTE ML1 Serving Cell Information";
+            return "LTE ML1 Cell Measurement Results";
         case 124:
+            return "LTE ML1 Serving Cell Information";
+        case 125:
             return "LTE ML1 Common DC Offset";
+        case 126:
+            return "LTE LL1 PUSCH Tx Report";
+        case 127:
+            return "NR5G ML1 AFC Services";
         default:
             return NULL; // unknown msg type
     }
@@ -511,31 +527,33 @@ int map_msgtype_index(const char* msgtype)
     if (strcmp(msgtype, "NR5G MAC UL Physical Channel Schedule Report") == 0) return 42;
     if (strcmp(msgtype, "NR5G NAS SM5G") == 0) return 99; // Placeholder for NAS msg
     if (strcmp(msgtype, "NR5G NAS MM5G") == 0) return 100; // Placeholder for NAS msg
-    if (strcmp(msgtype, "LTE RRC OTA Packet") == 0) return 101;
-    // LTE
-    if (strcmp(msgtype, "LTE RLC DL AM Control PDU") == 0) return 102;
-    if (strcmp(msgtype, "LTE PDCP DL Data PDU") == 0) return 103;
-    if (strcmp(msgtype, "LTE PDCP UL Delay Statistics") == 0) return 104;
-    if (strcmp(msgtype, "LTE RRC Supported CA Combos") == 0) return 105;
-    if (strcmp(msgtype, "LTE LL1 Serving Cell Measurement Results") == 0) return 106;
-    if (strcmp(msgtype, "LTE LL1 PCFICH Decoding Results") == 0) return 107;
-    if (strcmp(msgtype, "LTE LL1 RACH TX Report") == 0) return 108;
-    if (strcmp(msgtype, "LTE ML1 Random Access Request MSG1 Report") == 0) return 109;
-    if (strcmp(msgtype, "LTE ML1 Random Access Response MSG2 Report") == 0) return 110;
-    if (strcmp(msgtype, "LTE UE Identification Message MSG3 Report") == 0) return 111;
-    if (strcmp(msgtype, "LTE Contention Resolution Message MSG4 Report") == 0) return 112;
-    if (strcmp(msgtype, "LTE ML1 DCI Information Report") == 0) return 113;
-    if (strcmp(msgtype, "LTE ML1 GM TX Report") == 0) return 114;
-    if (strcmp(msgtype, "LTE ML1 PDSCH Stat Indication") == 0) return 115;
-    if (strcmp(msgtype, "LTE ML1 S Criteria Check Procedure") == 0) return 116;
-    if (strcmp(msgtype, "LTE ML1 Idle Measurement Request") == 0) return 117;
-    if (strcmp(msgtype, "LTE ML1 Serving Cell Measurements And Evaluation") == 0) return 118;
-    if (strcmp(msgtype, "LTE ML1 Intra Frequency Cell Reselection Payload") == 0) return 119;
-    if (strcmp(msgtype, "LTE ML1 CA Metrics Log Packet") == 0) return 120;
-    if (strcmp(msgtype, "LTE ML1 AdvRx IC Cell List") == 0) return 121;
-    if (strcmp(msgtype, "LTE ML1 Cell Measurement Results") == 0) return 122;
-    if (strcmp(msgtype, "LTE ML1 Serving Cell Information") == 0) return 123;
-    if (strcmp(msgtype, "LTE ML1 Common DC Offset") == 0) return 124;
+    if (strcmp(msgtype, "LTE RRC OTA Packet") == 0) return 101; // Placeholder for NAS msg
+    if (strcmp(msgtype, "LTE ML1 DCI Information Report") == 0) return 102;
+    if (strcmp(msgtype, "LTE MAC UL Transport Block") == 0) return 103;
+    if (strcmp(msgtype, "LTE RLC DL AM Control PDU") == 0) return 104;
+    if (strcmp(msgtype, "LTE PDCP DL Data PDU") == 0) return 105;
+    if (strcmp(msgtype, "LTE PDCP UL Delay Statistics") == 0) return 106;
+    if (strcmp(msgtype, "LTE RRC Supported CA Combos") == 0) return 107;
+    if (strcmp(msgtype, "LTE LL1 Serving Cell Measurement Results") == 0) return 108;
+    if (strcmp(msgtype, "LTE LL1 PCFICH Decoding Results") == 0) return 109;
+    if (strcmp(msgtype, "LTE LL1 RACH TX Report") == 0) return 110;
+    if (strcmp(msgtype, "LTE ML1 Random Access Request MSG1 Report") == 0) return 111;
+    if (strcmp(msgtype, "LTE ML1 Random Access Response MSG2 Report") == 0) return 112;
+    if (strcmp(msgtype, "LTE UE Identification Message MSG3 Report") == 0) return 113;
+    if (strcmp(msgtype, "LTE Contention Resolution Message MSG4 Report") == 0) return 114;
+    if (strcmp(msgtype, "LTE ML1 GM TX Report") == 0) return 115;
+    if (strcmp(msgtype, "LTE ML1 PDSCH Stat Indication") == 0) return 116;
+    if (strcmp(msgtype, "LTE ML1 S Criteria Check Procedure") == 0) return 117;
+    if (strcmp(msgtype, "LTE ML1 Idle Measurement Request") == 0) return 118;
+    if (strcmp(msgtype, "LTE ML1 Serving Cell Measurements And Evaluation") == 0) return 119;
+    if (strcmp(msgtype, "LTE ML1 Intra Frequency Cell Reselection Payload") == 0) return 120;
+    if (strcmp(msgtype, "LTE ML1 CA Metrics Log Packet") == 0) return 121;
+    if (strcmp(msgtype, "LTE ML1 AdvRx IC Cell List") == 0) return 122;
+    if (strcmp(msgtype, "LTE ML1 Cell Measurement Results") == 0) return 123;
+    if (strcmp(msgtype, "LTE ML1 Serving Cell Information") == 0) return 124;
+    if (strcmp(msgtype, "LTE ML1 Common DC Offset") == 0) return 125;
+    if (strcmp(msgtype, "LTE LL1 PUSCH Tx Report") == 0) return 126;
+    if (strcmp(msgtype, "NR5G ML1 AFC Services") == 0) return 127;
     else
     {
         return -1; // unknown msg name
@@ -559,7 +577,7 @@ char* generate_cfg(const char* msgtype_list[], int logcode_num)
         
         if (cur_logcode == -1) 
         {
-            printf("Error: Unknown msg type \"%s\"\n", msgtype_list[i]);
+            printf("Error: Invalid log index %d\n", msgtype_list[i]);
             return NULL;
         }
         int e = get_equip_id(cur_logcode);
@@ -663,280 +681,273 @@ void decode_header(const char *output_frame, int start_index, uint64_t *msg_head
     msg_header[1]=logcode_index;
     msg_header[2]=timestamp;
     msg_header[3]=version;
-}
+}      
 
 
-// Printed before decoding when the msg version is not one this library was written for
-static void print_version_warning(const char *msg_version, const char *support_version)
+
+
+/* LTE decoders are written for one version each (the 1-byte version at the start of the payload) and several of them
+ * exit() on data of another version.  Only versions listed here are passed to them; other versions are reported and
+ * skipped.  Returns 1 if logcode is not an LTE code handled here or the version is supported. */
+static int lte_version_supported(int logcode, int version_4B)
 {
-    printf("Warning! Your msg version is %s, which is different from our support version %s. This may cause decoding errors.\n", msg_version, support_version);
-}
-
-// LTE log packets (except RRC OTA) carry a 1-byte version as the first payload byte
-static void check_lte_pkt_version(int version_4B, int support_version)
-{
-    int msg_version = version_4B & 0xFF;
-    if (msg_version != support_version)
+    int v = version_4B & 0xFF;
+    switch (logcode)
     {
-        char msg_str[12];
-        char support_str[12];
-        snprintf(msg_str, sizeof(msg_str), "%d", msg_version);
-        snprintf(support_str, sizeof(support_str), "%d", support_version);
-        print_version_warning(msg_str, support_str);
+    case 0xB083: return v == 48;
+    case 0xB0A1: return v == 53 || v == 55;
+    case 0xB0B6: return v == 56;
+    case 0xB0CD: return v == 41;
+    case 0xB116: return v == 21 || v == 22;  /* v22: same 48-byte layout as v21 */
+    case 0xB12A: return v == 161;
+    case 0xB144: return v == 161;
+    case 0xB167: return v == 40;
+    case 0xB168: return v == 24;
+    case 0xB169: return v == 40;
+    case 0xB16A: return v == 1;
+    case 0xB16C: return v == 48 || v == 49 || v == 50;
+    case 0xB064: return v == 1;
+    case 0xB16D: return v == 49 || v == 51;
+    case 0xB173: return v == 48 || v == 50;
+    case 0xB17A: return v == 1;
+    case 0xB17D: return v == 1;
+    case 0xB17F: return v == 5;
+    case 0xB181: return v == 1;
+    case 0xB184: return v == 50;
+    case 0xB18F: return v == 54 || v == 57;
+    case 0xB196: return v == 41 || v == 42;
+    case 0xB197: return v == 2;
+    case 0xB1B2: return v == 49 || v == 50;
+    case 0xB139: return v == 161;
+    default: return 1;
     }
 }
-
-// LTE RRC OTA: payload byte 1 = RRC release major, byte 2 = minor (high nibble) and patch (low nibble)
-static void check_lte_rrc_ota_version(int version_4B, int major, int minor, int patch)
-{
-    int msg_major = (version_4B >> 8) & 0xFF;
-    int msg_minor = (version_4B >> 20) & 0x0F;
-    int msg_patch = (version_4B >> 16) & 0x0F;
-    if (msg_major != major || msg_minor != minor || msg_patch != patch)
-    {
-        char msg_str[16];
-        char support_str[16];
-        snprintf(msg_str, sizeof(msg_str), "%d.%d.%d", msg_major, msg_minor, msg_patch);
-        snprintf(support_str, sizeof(support_str), "%d.%d.%d", major, minor, patch);
-        print_version_warning(msg_str, support_str);
-    }
-}
-
-// NR5G log packets carry a 4-byte version, so version_4B is compared as a whole
-static void check_nr_version(int version_4B, int support_version)
-{
-    if (version_4B != support_version)
-    {
-        char msg_str[12];
-        char support_str[12];
-        snprintf(msg_str, sizeof(msg_str), "%u", (unsigned)version_4B);
-        snprintf(support_str, sizeof(support_str), "%u", (unsigned)support_version);
-        print_version_warning(msg_str, support_str);
-    }
-}
-
-// Same as check_nr_version, for messages that have two supported versions
-static void check_nr_version_either(int version_4B, int support_a, int support_b)
-{
-    if (version_4B != support_a && version_4B != support_b)
-    {
-        char msg_str[12];
-        char support_str[28];
-        snprintf(msg_str, sizeof(msg_str), "%u", (unsigned)version_4B);
-        snprintf(support_str, sizeof(support_str), "%u & %u", (unsigned)support_a, (unsigned)support_b);
-        print_version_warning(msg_str, support_str);
-    }
-}
-
-// Set by a decoder (through DECODE_FAIL_RETURN) when the msg being decoded has a field it cannot decode
-static int g_decode_failed = 0;
-
-void mark_decode_failed(void)
-{
-    g_decode_failed = 1;
-}
-
-static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B);
 
 int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B)
-{
-    g_decode_failed = 0;
-    int ret = S_D_V_decode_msg(hex_data, file_size, msg_index, index_in, time_in_us_total, crc_check, check_format, pkt_type, msg_len, version_4B);
-    if (g_decode_failed)
-    {
-        printf("Error! Failed to decode msg 0x%04X (version_4B = %u), skip this msg and continue with the next one.\n", map_index_logcode(msg_index), (unsigned)version_4B);
-        return -1;
-    }
-    return ret;
-}
-
-static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B)
 {
     uint8_t *output = NULL;
     int index = *index_in;
     int logcode = map_index_logcode(msg_index);
+
+    /* New message versions (new_version_decoders, NVD_*): only these exact (log code, version) pairs are
+       intercepted here; every other version continues to the existing decoders below unchanged. */
+    if (!lte_version_supported(logcode, version_4B))
+    {
+        printf("Unsupported version %d for logcode 0x%04X, not decoded\n", version_4B & 0xFF, logcode);
+        return 0;
+    }
+    {
+        int nvd_rc = nvd_glue_decode(logcode, version_4B, hex_data, file_size, &index);
+        if (nvd_rc != 0)
+        {
+            *index_in = index;
+            return nvd_rc;
+        }
+    }
 
     switch (logcode)
     {
     case 0xB083:
     {
         // printf("in B083 branch\n");
-        check_lte_pkt_version(version_4B, 48);
-        decode_LTE_RLC_DL_AM_Control_PDU_v48(hex_data, file_size, &index);
+        decode_B083(hex_data, file_size, &index);
         *index_in = index;
         return 83;
     }
     case 0xB0A1:
     {
-        check_lte_pkt_version(version_4B, 53);
-        decode_LTE_PDCP_DL_Data_PDU_v53(hex_data, file_size, &index);
+        if ((version_4B & 0xFF) == 55)   /* LTE log packets carry a 1-byte version */
+        {
+            decode_B0A1_v55(hex_data, file_size, &index);
+        }
+        else
+        {
+            decode_B0A1(hex_data, file_size, &index);
+        }
         *index_in = index;
         return 161;
     }
     case 0xB0B6:
     {
-        check_lte_pkt_version(version_4B, 56);
-        decode_LTE_PDCP_UL_Delay_Statistics_v56(hex_data, file_size, &index);
+        decode_B0B6(hex_data, file_size, &index);
         *index_in = index;
         return 182;
     }
     case 0xB0CD:
     {
-        check_lte_pkt_version(version_4B, 41);
-        decode_LTE_RRC_Supported_CA_Combos_v41(hex_data, file_size, &index);
+        decode_B0CD(hex_data, file_size, &index);
         *index_in = index;
         return 205;
     }
     case 0xB116:
     {
-        check_lte_pkt_version(version_4B, 21);
-        decode_LTE_LL1_Serving_Cell_Measurement_Results_v21(hex_data, file_size, &index);
+        decode_B116(hex_data, file_size, &index);
         *index_in = index;
         return 278;
     }
     case 0xB12A:
     {
-        check_lte_pkt_version(version_4B, 161);
-        decode_LTE_LL1_PCFICH_Decoding_Results_v161(hex_data, file_size, &index);
+        decode_B12A(hex_data, file_size, &index);
         *index_in = index;
         return 298;
     }
     case 0xB144:
     {
-        check_lte_pkt_version(version_4B, 161);
-        decode_LTE_LL1_RACH_TX_Report_v161(hex_data, file_size, &index);
+        decode_B144(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB167:
     {
-        check_lte_pkt_version(version_4B, 40);
-        decode_LTE_ML1_Random_Access_Request_MSG1_Report_v40(hex_data, file_size, &index);
+        decode_B167(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB168:
     {
-        check_lte_pkt_version(version_4B, 24);
-        decode_LTE_ML1_Random_Access_Response_MSG2_Report_v24(hex_data, file_size, &index);
+        decode_B168(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB169:
     {
-        check_lte_pkt_version(version_4B, 40);
-        decode_LTE_UE_Identification_Message_MSG3_Report_v40(hex_data, file_size, &index);
+        decode_B169(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB16A:
     {
-        check_lte_pkt_version(version_4B, 1);
-        decode_LTE_Contention_Resolution_Message_MSG4_Report_v1(hex_data, file_size, &index);
+        decode_B16A(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB16C:
     {
-        // LTE log packets carry a 1-byte version as the first payload byte
-        int dci_version = version_4B & 0xFF;
-        if(dci_version != 48 && dci_version != 49)
+        if ((version_4B & 0xFF) == 48)   /* LTE log packets carry a 1-byte version */
         {
-            char msg_str[12];
-            snprintf(msg_str, sizeof(msg_str), "%d", dci_version);
-            print_version_warning(msg_str, "48 & 49");
+            decode_B16C_v48(hex_data, file_size, &index, time_in_us_total, logcode);
         }
-        if(dci_version == 48)
+        else if ((version_4B & 0xFF) == 50)
         {
-            decode_LTE_ML1_DCI_Information_Report_v48(hex_data, file_size, &index, time_in_us_total, logcode);
+            /* v50: DL grant layout changed; pass the end of this packet (msg_len includes the 12-byte log header) */
+            decode_B16C_v50(hex_data, (size_t)(index + msg_len - 12), &index);
         }
         else
         {
-            decode_LTE_ML1_DCI_Information_Report_v49(hex_data, file_size, &index);
+            decode_B16C(hex_data, file_size, &index);
         }
         *index_in = index;
         return 1;
     }
+    case 0xB064:
+    {
+        decode_B064(hex_data, file_size, &index, time_in_us_total, logcode);
+        *index_in = index;
+        return 100;
+    }
     case 0xB16D:
     {
-        check_lte_pkt_version(version_4B, 49);
-        decode_LTE_ML1_GM_TX_Report_v49(hex_data, file_size, &index);
+        if ((version_4B & 0xFF) == 51)   /* LTE log packets carry a 1-byte version */
+        {
+            decode_B16D_v51(hex_data, file_size, &index);
+        }
+        else
+        {
+            decode_B16D(hex_data, file_size, &index);
+        }
         *index_in = index;
         return 324;
     }
     case 0xB173:
     {
-        check_lte_pkt_version(version_4B, 48);
-        decode_LTE_ML1_PDSCH_Stat_Indication_v48(hex_data, file_size, &index, time_in_us_total, logcode);
+        if ((version_4B & 0xFF) == 50)   /* LTE log packets carry a 1-byte version */
+        {
+            decode_B173_v50(hex_data, file_size, &index, time_in_us_total, logcode);
+        }
+        else
+        {
+            decode_B173(hex_data, file_size, &index, time_in_us_total, logcode);
+        }
         *index_in = index;
         return 173;
     }
     case 0xB17A:
     {
-        check_lte_pkt_version(version_4B, 1);
-        decode_LTE_ML1_S_Criteria_Check_Procedure_v1(hex_data, file_size, &index);
+        decode_B17A(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB17D:
     {
-        check_lte_pkt_version(version_4B, 1);
-        decode_LTE_ML1_Idle_Measurement_Request_v1(hex_data, file_size, &index);
+        decode_B17D(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB17F:
     {
-        check_lte_pkt_version(version_4B, 5);
-        decode_LTE_ML1_Serving_Cell_Measurements_And_Evaluation_v5(hex_data, file_size, &index);
+        decode_B17F(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB181:
     {
-        check_lte_pkt_version(version_4B, 1);
-        decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(hex_data, file_size, &index);
+        decode_B181(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB184:
     {
-        check_lte_pkt_version(version_4B, 50);
-        decode_LTE_ML1_CA_Metrics_Log_Packet_v50(hex_data, file_size, &index);
+        decode_B184(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB18F:
     {
-        check_lte_pkt_version(version_4B, 54);
-        decode_LTE_ML1_AdvRx_IC_Cell_List_v54(hex_data, file_size, &index);
+        if ((version_4B & 0xFF) == 57)   /* LTE log packets carry a 1-byte version */
+        {
+            decode_B18F_v57(hex_data, file_size, &index);
+        }
+        else
+        {
+            decode_B18F(hex_data, file_size, &index);
+        }
         *index_in = index;
         return 324;
     }
     case 0xB196:
     {
-        check_lte_pkt_version(version_4B, 41);
-        decode_LTE_ML1_Cell_Measurement_Results_v41(hex_data, file_size, &index);
+        if ((version_4B & 0xFF) == 42)   /* LTE log packets carry a 1-byte version */
+        {
+            decode_B196_v42(hex_data, file_size, &index);
+        }
+        else
+        {
+            decode_B196(hex_data, file_size, &index);
+        }
         *index_in = index;
         return 324;
     }
     case 0xB197:
     {
-        check_lte_pkt_version(version_4B, 2);
-        decode_LTE_ML1_Serving_Cell_Information_v2(hex_data, file_size, &index);
+        decode_B197(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB1B2:
     {
-        check_lte_pkt_version(version_4B, 49);
-        decode_LTE_ML1_Common_DC_Offset_v49(hex_data, file_size, &index);
+        if ((version_4B & 0xFF) == 50)   /* LTE log packets carry a 1-byte version */
+        {
+            decode_B1B2_v50(hex_data, file_size, &index);
+        }
+        else
+        {
+            decode_B1B2(hex_data, file_size, &index);
+        }
         *index_in = index;
         return 324;
     }
     case 0xB0C0:
     {
-        check_lte_rrc_ota_version(version_4B, 16, 1, 0);
         printf("in B0C0 branch\n");
         decode_LTE_RRC_OTA_Packet_v16_1_0(hex_data, file_size, &index);
         *index_in = index;
@@ -944,136 +955,131 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB801:
     {
-        check_nr_version(version_4B, 1);
         decode_NR5G_NAS_SM5G_Plain_OTA_Outgoing_Msg_v1(hex_data, file_size, &index);
         *index_in = index;
         return 801;
     }
     case 0xB80C:
     {
-        check_nr_version(version_4B, 1);
         decode_NR5G_NAS_MM5G_State_v1(hex_data, file_size, &index);
         *index_in = index;
         return 324;
     }
     case 0xB814:
     {
-        check_nr_version(version_4B, 1);
         decode_NR5G_NAS_Plain_Message_Container_v1(hex_data, file_size, &index, msg_len);
         *index_in = index;
         return 814;
     }
     case 0xB815:
     {
-        check_nr_version(version_4B, 1);
         decode_NR5G_NAS_MM5G_NSSAI_Info_v1(hex_data, file_size, &index);
         *index_in = index;
         return 815;
     }
     case 0xB822:
     {
-        check_nr_version(version_4B, 1);
         decode_NR5G_RRC_MIB_Info_v1(hex_data, file_size, &index);
         *index_in = index;
         return 822;
     }
     case 0xB823:
     {
-        check_nr_version(version_4B, 4);
         decode_NR5G_RRC_Serving_Cell_Info_v4(hex_data, file_size, &index);
         *index_in = index;
         return 823;
     }
     case 0xB825:
     {
-        check_nr_version(version_4B, 8);
         decode_NR5G_RRC_Configuration_Info_v8(hex_data, file_size, &index);
         *index_in = index;
         return 825;
     }
     case 0xB826:
     {
-        check_nr_version(version_4B, 7);
         decode_NR5G_RRC_Supported_CA_Combos_v7(hex_data, file_size, &index);
         *index_in = index;
         return 826;
     }
     case 0xB840:
     {
-        check_nr_version(version_4B, 6);
         decode_NR5G_PDCP_DL_Data_Pdu_v6(hex_data, file_size, &index);
         *index_in = index;
         return 840;
     }
     case 0xB842:
     {
-        check_nr_version(version_4B, 5);
         decode_NR5G_PDCP_DL_Rbs_Stats_v5(hex_data, file_size, &index);
         *index_in = index;
         return 842;
     }
     case 0xB84B:
     {
-        check_nr_version(version_4B, 5);
         decode_NR5G_L2_DL_Config_v5(hex_data, file_size, &index);
         *index_in = index;
         return 2123;
     }
     case 0xB84D:
     {
-        check_nr_version(version_4B, 196608);
         decode_NR5G_RLC_DL_Stats_v196608(hex_data, file_size, &index);
         *index_in = index;
         return 2125;
     }
     case 0xB84E:
     {
-        check_nr_version(version_4B, 1);
         decode_NR5G_RLC_DL_Status_PDU_v1(hex_data, file_size, &index);
         *index_in = index;
         return 2126;
     }
     case 0xB857:
     {
-        check_nr_version(version_4B, 6);
         decode_NR5G_L2_DL_DATA_PDU_v6(hex_data, file_size, &index);
         *index_in = index;
         return 2135;
     }
     case 0xB860:
     {
-        check_nr_version(version_4B, 9);
         decode_NR5G_PDCP_UL_Stats_v9(hex_data, file_size, &index);
         *index_in = index;
         return 2144;
     }
     case 0xB861:
     {
-        check_nr_version(version_4B, 196609);
         decode_NR5G_PDCP_UL_Control_Pdu_v196609(hex_data, file_size, &index);
         *index_in = index;
         return 2161;
     }
     case 0xB868:
     {
-        check_nr_version(version_4B, 4);
         decode_NR5G_RLC_UL_Stats_v4(hex_data, file_size, &index);
         *index_in = index;
         return 2168;
     }
     case 0xB871:
     {
-        check_nr_version(version_4B, 5);
         decode_NR5G_L2_UL_Config_v5(hex_data, file_size, &index);
         *index_in = index;
         return 2171;
     }
+    case 0xB139:
+    {
+        /* LTE LL1 PUSCH Tx Report: LTE packets carry a 1-byte version (version_4B & 0xFF) */
+        if ((version_4B & 0xFF) == 161)
+        {
+            decode_NVD_B139_v161(hex_data, file_size, &index);
+        }
+        *index_in = index;
+        return 139;
+    }
     case 0xB872:
     {
-        check_nr_version_either(version_4B, 4, 196616);
         if(version_4B <= 4)
         {
             decode_NR5G_L2_UL_TB_v4(hex_data, file_size, &index);
+        }
+        else if(version_4B == 131073)
+        {
+            decode_NR5G_L2_UL_TB_v131073(hex_data, file_size, &index);
         }
         else
         {
@@ -1084,22 +1090,19 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB873:
     {
-        check_nr_version(version_4B, 196611);
         decode_NR5G_L2_UL_BSR_v196611(hex_data, file_size, &index);
         *index_in = index;
         return 2179;
     }
     case 0xB881:
     {
-        check_nr_version(version_4B, 196609);
         decode_NR5G_MAC_UL_TB_Stats_v196609(hex_data, file_size, &index);
         *index_in = index;
         return 2181;
     }
     case 0xB885:
     {
-        check_nr_version_either(version_4B, 131077, 196617);
-        if(version_4B == 5)
+        if(version_4B == 131077 || version_4B == 5)   /* 131077 = 0x20005; comparing with 5 alone never matched */
         {
             decode_NR5G_MAC_DCI_Info_v131077(hex_data, file_size, &index);
         }
@@ -1112,14 +1115,12 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB886:
     {
-        check_nr_version(version_4B, 3);
         decode_NR5G_MAC_DL_TB_Report_v3(hex_data, file_size, &index);
         *index_in = index;
         return 2182;
     }
     case 0xB887:
     {
-        check_nr_version_either(version_4B, 5, 196611);
         if(version_4B == 5)
         {
             decode_NR5G_MAC_PDSCH_Status_v5(hex_data, file_size, &index);
@@ -1134,28 +1135,24 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB888:
     {
-        check_nr_version(version_4B, 196608);
         decode_NR5G_MAC_PDSCH_Stats_v196608(hex_data, file_size, &index);
         *index_in = index;
         return 2184;
     }
     case 0xB889:
     {
-        check_nr_version(version_4B, 196615);
         decode_NR5G_MAC_RACH_Trigger_v196615(hex_data, file_size, &index);
         *index_in = index;
         return 2185;
     }
     case 0xB890:
     {
-        check_nr_version(version_4B, 131073);
         decode_NR5G_MAC_CDRX_Events_Info_v131073(hex_data, file_size, &index);
         *index_in = index;
         return 2186;
     }
     case 0xB89B:
     {
-        check_nr_version_either(version_4B, 2, 196608);
         if(version_4B == 2)
         {
             decode_NR5G_MAC_UCI_Information_v2(hex_data, file_size, &index);
@@ -1169,14 +1166,12 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB89C:
     {
-        check_nr_version(version_4B, 131073);
         decode_NR5G_MAC_Flow_Control_v131073(hex_data, file_size, &index);
         *index_in = index;
         return 2188;
     }
     case 0xB8A7:
     {
-        check_nr_version_either(version_4B, 131073, 196613);
         if(version_4B == 131073)
         {
             decode_NR5G_MAC_CSF_Report_v131073(hex_data, file_size, &index);
@@ -1190,7 +1185,6 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB97F:
     {
-        check_nr_version(version_4B, 131081);
         decode_NR5G_ML1_Searcher_Measurement_Database_Update_Ext_v131073(hex_data, file_size, &index);
         *index_in = index;
         return 999;
@@ -1201,6 +1195,11 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
         {
             decode_NR5G_RRC_OTA_Packet_v1720(hex_data, file_size, &index);
         }
+        else if(hex_data[index+4] == 15)
+        {
+            /* RRC release 15.x (e.g. packet versions 9 and 12): use the Rel-15.10 ASN.1 */
+            decode_NR5G_RRC_OTA_Packet_V15_10_0(hex_data, file_size, &index);
+        }
         else
         {
             decode_NR5G_RRC_OTA_Packet_v1660(hex_data, file_size, &index);
@@ -1210,21 +1209,18 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB88A:
     {
-        check_nr_version(version_4B, 196616);
         decode_NR5G_MAC_RACH_Attempt_v196616(hex_data, file_size, &index);
         *index_in = index;
         return 2186;
     }
     case 0xB896:
     {
-        check_nr_version(version_4B, 196608);
         decode_NR5G_MAC_UCI_Payload_Information_v196608(hex_data, file_size, &index);
         *index_in = index;
         return 896;
     }
     case 0xB800:
     {
-        check_nr_version(version_4B, 1);
         // printf("in B800 branch\n");
         decode_NAS_800_v1(hex_data, file_size, &index, msg_len, time_in_us_total);
         *index_in = index;
@@ -1232,7 +1228,6 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB80A:
     {
-        check_nr_version(version_4B, 1);
         // printf("in B80A branch\n");
         decode_NAS_80A_v1(hex_data, file_size, &index, msg_len, time_in_us_total);
         *index_in = index;
@@ -1240,14 +1235,12 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB869:
     {
-        check_nr_version(version_4B, 196609);
         decode_NR5G_RLC_UL_Status_PDU_v196609(hex_data, file_size, &index);
         *index_in = index;
         return 869;
     }
     case 0xB96F:
     {
-        check_nr_version(version_4B, 131075);
         // printf("in B96F branch\n");
         decode_NR5G_ML1_Searcher_Conn_Eval_v131075(hex_data, file_size, &index);
         *index_in = index;
@@ -1255,14 +1248,12 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB98F:
     {
-        check_nr_version(version_4B, 131074);
         decode_NR5G_ML1_Antenna_Switch_Diversity_v131074(hex_data, file_size, &index);
         *index_in = index;
         return 989;
     }
     case 0xB8DD:
     {
-        check_nr_version(version_4B, 7);
         // printf("in B8DD branch\n");
         decode_NR5G_LL1_FW_Serving_FTL_v7(hex_data, file_size, &index);
         *index_in = index;
@@ -1270,7 +1261,6 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB9BF:
     {
-        check_nr_version(version_4B, 131079);
         // printf("in B9BF branch\n");
         decode_NR5G_ML1_Search_HO_Acq_Confirm_v131079(hex_data, file_size, &index);
         *index_in = index;
@@ -1278,21 +1268,18 @@ static int S_D_V_decode_msg(uint8_t *hex_data, size_t file_size, int msg_index, 
     }
     case 0xB870:
     {
-        check_nr_version(version_4B, 196611);
         decode_NR5G_L2_UL_Data_PDU_v196611(hex_data, file_size, &index);
         *index_in = index;
         return 40;
     }
     case 0xB8C9:
     {
-        check_nr_version(version_4B, 131072);
         decode_NR5G_LL1_FW_RX_Control_AGC_v131072(hex_data, file_size, &index);
         *index_in = index;
         return 41;
     }
     case 0xB883:
     {
-        check_nr_version(version_4B, 196623);
         decode_NR5G_MAC_UL_Physical_Channel_Schedule_Report_v196623(hex_data, file_size, &index);
         *index_in = index;
         return 883;

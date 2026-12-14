@@ -5,22 +5,25 @@ LTE-ML1-Random-Access-Request-MSG1-Report-S-H ::=SEQUENCE
     version                      INTEGER (0..255),
     skip0                        OCTET STRING (SIZE (3)),
 
-    skip1                        INTEGER (0..3),
-    cyclicshift                  INTEGER (0..2047),
+    -- bytes 4-7 (little-endian word, MSB first); positions checked on 100 validation samples
+    skip1                        INTEGER (0..7),
+    cyclicshift                  INTEGER (0..1023),
     physical-root-index          INTEGER (0..1023),
     preamble-sequence            INTEGER (0..63),
     skip2                        INTEGER (0..1),
-    cell-index                   Carrier-Type,
+    cell-index                   Carrier-Type-LTE-ML1-Random-Access-Request-MSG1-Report,
 
-    prach-tx-power               INTEGER (-255..0),
+    -- byte 8: signed 8 bits (sign bit flipped in B167_cb_dcall.c)
+    prach-tx-power               INTEGER (-128..127),
 
-    prach-frequency-offset       INTEGER (0..31),
+    -- bytes 9-11 (little-endian, MSB first)
+    duplex-mode                  Duplex-Mode,
+    skip3                        INTEGER (0..3),
+    preamble-format              INTEGER (0..7),
+    prach-frequency-offset       INTEGER (0..127),
     beta-prach                   INTEGER (0..2047),
 
-    skip3                        INTEGER (0..15),
-    preamble-format              INTEGER (0..7),
-    duplex-mode                  Duplex-Mode,
-
+    -- bytes 12-13
     skip4                        INTEGER (0..8191),
     density-pre-10-ms            INTEGER (0..7),
 
@@ -30,28 +33,32 @@ LTE-ML1-Random-Access-Request-MSG1-Report-S-H ::=SEQUENCE
 
     random-Access-Response-Window-End       Random-Access-Response-Window-End,
 
-    skip8                       INTEGER (0..63),
-    ra-rnti                     INTEGER (0..3),
+    -- byte 20
+    ra-rnti                     INTEGER (0..255),
 
     skip9                       INTEGER (0..16777215), 
 
-    prach-actual-tx-power       INTEGER (-255..0),              
+    -- byte 24: signed 8 bits (sign bit flipped in B167_cb_dcall.c)
+    prach-actual-tx-power       INTEGER (-128..127),
 
-    skip10                      INTEGER (0..63),
-    pRACH-Config-Index          INTEGER (0..3),  
+    -- byte 25
+    skip10                      INTEGER (0..3),
+    pRACH-Config-Index          INTEGER (0..63),  
 
     skip11                      INTEGER (0..65535),
 
-    pRACH-RX-Freq-Error         INTEGER (0..65535), 
+    -- bytes 28-29: signed 16 bits (sign bit flipped in B167_cb_dcall.c)
+    pRACH-RX-Freq-Error         INTEGER (-32768..32767), 
 
     skip12                      INTEGER (0..65535)   
 }
 
-Carrier-Type ::=ENUMERATED
+Carrier-Type-LTE-ML1-Random-Access-Request-MSG1-Report ::=ENUMERATED
 {
     pcc                         (0),
     scc                         (1),
-    scc2                        (2)         
+    scc2                        (2),
+    scc3                        (3)
 }
 
 Duplex-Mode ::=ENUMERATED

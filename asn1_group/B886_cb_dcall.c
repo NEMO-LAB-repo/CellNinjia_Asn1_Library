@@ -45,7 +45,7 @@ void decode_NR5G_MAC_DL_TB_Report_v3(uint8_t *hex_data, size_t length, int *inde
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error\n");
-        DECODE_FAIL_RETURN();
+        exit(65);
     }
     xer_fprint(stdout, &asn_DEF_NR5G_MAC_DL_TB_Report_S_H, t_S_H);
     
@@ -66,7 +66,7 @@ void decode_NR5G_MAC_DL_TB_Report_v3(uint8_t *hex_data, size_t length, int *inde
         if (rval_Record.code != RC_OK)
         {
             printf("rval_Record decode error\n");
-            DECODE_FAIL_RETURN();
+            exit(65);
         }
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_DL_TB_Report_Record, t_Record);
         
@@ -86,10 +86,10 @@ void decode_NR5G_MAC_DL_TB_Report_v3(uint8_t *hex_data, size_t length, int *inde
             if (rval_dl_mce.code != RC_OK)
             {
                 printf("rval_dl_mce decode error\n");
-                DECODE_FAIL_RETURN();
+                exit(65);
             }
             xer_fprint(stdout, &asn_DEF_NR5G_MAC_DL_TB_Report_DL_MCE, t_dl_mce);
         }
     }
-    printf("decode success!\n");
+    printf("decode over\n");
 }

@@ -10,7 +10,7 @@ RLC-DL-AM-CONTROL-PDU-S-HEADER ::=SEQUENCE
 
 RLC-DL-AM-CONTROL-PDU-PDU ::=SEQUENCE
 {
-    sys-time                     RLC-DL-AM-Control-PDU-Sys-Time,
+    sys-time                     Sys-Time-LTE-RLC-DL-AM-Control-PDU,
 
     skip5                        INTEGER (0..255),
 
@@ -22,7 +22,7 @@ RLC-DL-AM-CONTROL-PDU-PDU ::=SEQUENCE
     payload                      Payload
 }
 
-RLC-DL-AM-Control-PDU-Sys-Time ::=SEQUENCE
+Sys-Time-LTE-RLC-DL-AM-Control-PDU ::=SEQUENCE
 {
     skip2                        BIT STRING(SIZE (4)),
     sub-fn                       INTEGER(0..15),
@@ -45,11 +45,12 @@ AM-PDU ::=SEQUENCE
 
 Control-PDU ::=SEQUENCE
 {
+    -- byte 7 of the entry is reserved (0 in all samples); the RLC STATUS PDU (36.322 6.2.1.6) starts at byte 8:
+    -- D/C(1) CPT(3) ACK_SN(10, printed as ack-part = 4 MSB and rlcdl-ctrl-dck-sn = 6 LSB) E1(1) ...
+    -- D/C and CPT used to be read from the reserved byte 7.
+    skip7                       BIT STRING(SIZE (8)),
     d-c                         INTEGER(0..1),
     cpt                         Cpt,
-    skip7                       BIT STRING(SIZE (4)),
-
-    skip8                       BIT STRING(SIZE (4)),
     ack-part                    INTEGER(0..15),
 
     rlcdl-ctrl-dck-sn           INTEGER(0..63),

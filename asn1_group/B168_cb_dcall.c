@@ -12,11 +12,11 @@ void convert_S_H_B168(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 4);
     //9 10
     convert_endianess(hex_data, index, 2);
-    //11 12
-    *index += 2;
+    //11 12: Timing Advance (11 bits, little-endian)
+    convert_endianess(hex_data, index, 2);
 }
 
-void decode_LTE_ML1_Random_Access_Response_MSG2_Report_v24(uint8_t *hex_data, size_t length, int *index)
+void decode_B168(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Random_Access_Response_MSG2_Report_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -28,8 +28,9 @@ void decode_LTE_ML1_Random_Access_Response_MSG2_Report_v24(uint8_t *hex_data, si
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_Random_Access_Response_MSG2_Report_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      DECODE_FAIL_RETURN();
+      exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Random_Access_Response_MSG2_Report_S_H, t_S_H); 
-    printf("decode success!\n");
+    printf("decode_B168 over!!!!\n");
+    printf("index=%d\n",*index);
 }

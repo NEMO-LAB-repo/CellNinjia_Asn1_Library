@@ -7,19 +7,34 @@ NR5G-LL1-FW-RX-Control-AGC-v131072-S-H ::= SEQUENCE
     skip                        OCTET STRING(SIZE(8))
 }
 
--- AGC Record -- 
+-- AGC Record: 3 little-endian words after the 4-byte record header, each converted --
 NR5G-LL1-FW-RX-Control-AGC-v131072-AGC-Record ::= SEQUENCE
 {
-    variant-id               INTEGER(0..15),
-    version                    INTEGER(0..15),
+    skip0                       BIT STRING(SIZE(24)),
+    version                     INTEGER(0..15),
+    variant-id                  INTEGER(0..15),
 
-    skip0                      BIT STRING(SIZE(25)),
-
-    log-size                   INTEGER(0..127),
-    skip1                    BIT STRING(SIZE(4)),
-    system-frame-number       INTEGER(0..1023),
+    mode                        ENUMERATED{iNIT-ACQ, cONNECTED},  -- guess: 1 bit, 0 seen as INIT_ACQ
+    log-size                    INTEGER(0..127),
+    carrier-index               INTEGER(0..15),
+    system-frame-number         INTEGER(0..1023),
     fractional-unit-slot-number INTEGER(0..127),
-    log2-slot-to-unit-slot     INTEGER(0..7)
+    log2-slot-to-unit-slot      INTEGER(0..7),
+
+    rx-bit3                     INTEGER(0..1),
+    rx-bit2                     INTEGER(0..1),
+    rx-bit1                     INTEGER(0..1),
+    rx-bit0                     INTEGER(0..1),
+    skip1                       BIT STRING(SIZE(28))
+}
+
+-- AGC RX Sub6 entry (32 bytes), first 8 bytes converted as one 64-bit word --
+NR5G-LL1-FW-RX-Control-AGC-v131072-Sub6 ::= SEQUENCE
+{
+    skip0                       BIT STRING(SIZE(20)),
+    inband-rssi-raw             INTEGER(0..65535),
+    skip1                       BIT STRING(SIZE(24)),
+    current-lna-gain-state      INTEGER(0..15)
 }
 
 END

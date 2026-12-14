@@ -2,8 +2,8 @@ NR5G-L2-DL-Config DEFINITIONS ::=BEGIN
 NR5G-L2-DL-Config-S-H ::=SEQUENCE
 {
     version                    INTEGER(0..4294967295),
-    skip0                      OCTET STRING(SIZE(1)),
-    conig-mask                 INTEGER(0..255),
+    submit-reason-value        INTEGER(0..255),
+    config-mask                INTEGER(0..255),
     skip1                      BIT STRING(SIZE(4)),
     num-rb-logged              INTEGER(0..15),
     skip2                      OCTET STRING(SIZE(1)),
@@ -19,7 +19,7 @@ NR5G-L2-DL-Config-S-H ::=SEQUENCE
 
     pdcp-drb-changed-mask      INTEGER(0..4294967295),
     rlc-drb-changed-mask       INTEGER(0..4294967295),
-    pdcp-srb-hanged-mask       INTEGER(0..255),
+    pdcp-srb-changed-mask       INTEGER(0..255),
     rlc-srb-changed-mask       INTEGER(0..255),
 
     skip4                      OCTET STRING(SIZE(2))
@@ -34,73 +34,57 @@ NR5G-L2-DL-Config-MCG ::=SEQUENCE
     skip6                      BIT STRING(SIZE(6)),
     srb-cipher-algo            Srb-Cipher-Algo,
     srb-cipher-key-index       INTEGER(0..255),
-    srb-cipher-raw1                       INTEGER(0..4294967295),
-    srb-cipher-raw2                       INTEGER(0..4294967295),
-    srb-cipher-raw3                       INTEGER(0..4294967295),
-    srb-cipher-raw4                       INTEGER(0..4294967295),
+    srb-cipher-key                     Key-NR5G-L2-DL-Config,
 
     skip7                      BIT STRING(SIZE(6)),
     srb-integrity-algo         Srb-Integrity-Algo,
     srb-integrity-key-index    INTEGER(0..255),
-    srb-integrity-raw1                       INTEGER(0..4294967295),
-    srb-integrity-raw2                       INTEGER(0..4294967295),
-    srb-integrity-raw3                       INTEGER(0..4294967295),
-    srb-integrity-raw4                       INTEGER(0..4294967295),
+    srb-integrity-key                     Key-NR5G-L2-DL-Config,
 
     skip8                      BIT STRING(SIZE(6)),
     drb-cipher-algo            Drb-Cipher-Algo,
     drb-cipher-key-index       INTEGER(0..255),
-    drb-cipher-raw1                       INTEGER(0..4294967295),
-    drb-cipher-raw2                       INTEGER(0..4294967295),
-    drb-cipher-raw3                       INTEGER(0..4294967295),
-    drb-cipher-raw4                       INTEGER(0..4294967295),
+    drb-cipher-key                     Key-NR5G-L2-DL-Config,
 
     skip9                      BIT STRING(SIZE(6)),
     drb-integrity-algo         Drb-Integrity-Algo,
     drb-integrity-key-index    INTEGER(0..255),
-    drb-integrity-raw1                       INTEGER(0..4294967295),
-    drb-integrity-raw2                       INTEGER(0..4294967295),
-    drb-integrity-raw3                       INTEGER(0..4294967295),
-    drb-integrity-raw4                       INTEGER(0..4294967295)
+    drb-integrity-key                     Key-NR5G-L2-DL-Config
 }
 
 NR5G-L2-DL-Config-SCG ::=SEQUENCE
 {
     drb-id-bmask               INTEGER(0..255),
     skip5                      OCTET STRING(SIZE(3)),
-    srb-id-bitmask             INTEGER(0..255),
+    srb-id-bmask               INTEGER(0..255),
 
     skip6                      BIT STRING(SIZE(6)),
     srb-cipher-algo            Srb-Cipher-Algo,
     srb-cipher-key-index       INTEGER(0..255),
-    srb-cipher-raw1                       INTEGER(0..4294967295),
-    srb-cipher-raw2                       INTEGER(0..4294967295),
-    srb-cipher-raw3                       INTEGER(0..4294967295),
-    srb-cipher-raw4                       INTEGER(0..4294967295),
+    srb-cipher-key                     Key-NR5G-L2-DL-Config,
 
     skip7                      BIT STRING(SIZE(6)),
     srb-integrity-algo         Srb-Integrity-Algo,
     srb-integrity-key-index    INTEGER(0..255),
-    srb-integrity-raw1                       INTEGER(0..4294967295),
-    srb-integrity-raw2                       INTEGER(0..4294967295),
-    srb-integrity-raw3                       INTEGER(0..4294967295),
-    srb-integrity-raw4                       INTEGER(0..4294967295),
+    srb-integrity-key                     Key-NR5G-L2-DL-Config,
 
     skip8                      BIT STRING(SIZE(6)),
     drb-cipher-algo            Drb-Cipher-Algo,
     drb-cipher-key-index       INTEGER(0..255),
-    drb-cipher-raw1                       INTEGER(0..4294967295),
-    drb-cipher-raw2                       INTEGER(0..4294967295),
-    drb-cipher-raw3                       INTEGER(0..4294967295),
-    drb-cipher-raw4                       INTEGER(0..4294967295),
+    drb-cipher-key                     Key-NR5G-L2-DL-Config,
 
     skip9                      BIT STRING(SIZE(6)),
     drb-integrity-algo         Drb-Integrity-Algo,
     drb-integrity-key-index    INTEGER(0..255),
-    drb-integrity-raw1                       INTEGER(0..4294967295),
-    drb-integrity-raw2                       INTEGER(0..4294967295),
-    drb-integrity-raw3                       INTEGER(0..4294967295),
-    drb-integrity-raw4                       INTEGER(0..4294967295)
+    drb-integrity-key                     Key-NR5G-L2-DL-Config
+}
+
+Key-NR5G-L2-DL-Config ::=SEQUENCE
+{
+    raw1                       INTEGER(0..4294967295),
+    raw2                       INTEGER(0..4294967295),
+    raw3                       INTEGER(0..4294967295),
+    raw4                       INTEGER(0..4294967295)
 }
 
 Srb-Cipher-Algo ::=ENUMERATED

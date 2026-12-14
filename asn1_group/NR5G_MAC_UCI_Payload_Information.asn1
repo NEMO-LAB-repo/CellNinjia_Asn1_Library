@@ -11,13 +11,13 @@ NR5G-MAC-UCI-Payload-Information-S-H ::= SEQUENCE
 --R-H--
 NR5G-MAC-UCI-Payload-Information-R-H ::= SEQUENCE
 {
-    system-time                System-Time,
+    system-time                System-Time-NR5G-MAC-UCI-Payload-Information,
     skip0                     BIT STRING(SIZE(4)),
     num-channels              INTEGER(0..15),
     skip1                     OCTET STRING(SIZE(3))
 
 }
-System-Time ::= SEQUENCE
+System-Time-NR5G-MAC-UCI-Payload-Information ::= SEQUENCE
 {
     slot                       INTEGER(0..255),
     skip0                     OCTET STRING(SIZE(1)),

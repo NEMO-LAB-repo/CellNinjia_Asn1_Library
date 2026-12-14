@@ -63,17 +63,18 @@ NR5G-MAC-UL-Physical-Channel-Schedule-Report-v196623-PUSCH ::= SEQUENCE
     skip0                 BIT STRING(SIZE(2)),
     mcs                   INTEGER(0..31),
     rv-index           INTEGER(0..3),
-    skip1                 BIT STRING(SIZE(1)),
-    harq-id            INTEGER(0..7),
+    harq-id            INTEGER(0..15),  -- 4 bits (NR HARQ ids up to 15 seen)
     skip2           BIT STRING(SIZE(10)),
 
     num-rb                INTEGER(0..255),
 
     tx-slot-offset      INTEGER(0..15),
     num-symbols          INTEGER(0..15),
-    skip3                BIT STRING(SIZE(5)),
+    skip3                BIT STRING(SIZE(8)),
+    -- payload byte 7: UCI request mask in bits 1-2 (checked on the validation samples)
+    skip4               BIT STRING(SIZE(5)),
     uci-request-mask     INTEGER(0..3),
-    skip4               BIT STRING(SIZE(9)),
+    skip4b              BIT STRING(SIZE(1)),
 
     tb-size             INTEGER(0..65535),
 
@@ -169,8 +170,8 @@ NR5G-MAC-UL-Physical-Channel-Schedule-Report-v196623-PUCCH-Payload ::= SEQUENCE
     pucch-format         PUCCH-Format,
     skip1                BIT STRING(SIZE(8)),
 
-    starting-rb        INTEGER(0..1023),
-    skip2               BIT STRING(SIZE(11)),
+    starting-rb        INTEGER(0..511),  -- 9 bits (bits 19-27 of the payload; was 10 bits and read twice the value)
+    skip2               BIT STRING(SIZE(12)),
 
     num-harq-ack-bits  INTEGER(0..7),
     second-hop-rb   INTEGER(0..511),
@@ -179,10 +180,10 @@ NR5G-MAC-UL-Physical-Channel-Schedule-Report-v196623-PUCCH-Payload ::= SEQUENCE
 
     num-uci-p1-bits  INTEGER(0..255),
 
-    skip4              BIT STRING(SIZE(9)),
+    -- M0 and Time OCC Index are in payload byte 12 (checked on the validation samples)
+    skip4              BIT STRING(SIZE(25)),
     time-occ-index  INTEGER(0..7),
     m0                INTEGER(0..15),
-    skip5              OCTET STRING(SIZE(2)),
     dft-occ-index INTEGER(0..7),
     dft-occ-length INTEGER(0..7),
     skip6              BIT STRING(SIZE(18))
