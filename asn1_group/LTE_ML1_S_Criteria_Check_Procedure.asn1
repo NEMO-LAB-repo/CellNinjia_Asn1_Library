@@ -28,7 +28,7 @@ SubPacket-Idle-Meas-Cell-Select-Request ::=SEQUENCE
     
     qrxlevmin-Offset-Data                       INTEGER(0..65525),   
 
-    qrxlevmin-Data                              INTEGER(0..255),  -- whole byte (values 8, 9 seen)
+    qrxlevmin-Data                              INTEGER(0..255),
 
     p-max-Data                                  INTEGER(0..255),
 
@@ -36,7 +36,9 @@ SubPacket-Idle-Meas-Cell-Select-Request ::=SEQUENCE
 
     srxlev-Data                                 INTEGER(0..255),
 
-    release-9-Info                              Release-9-Info
+    release-9-Info                              Release-9-Info,
+
+    skip8                                       BIT STRING(SIZE(16))
 } 
 
 Versions-Standards-Version ::=ENUMERATED
@@ -46,11 +48,9 @@ Versions-Standards-Version ::=ENUMERATED
     unknown2                                    (2)
 }
 
--- 32-bit little-endian word: offset bits 0-3, min bits 4-7, S Qual bits 10-17 (127 seen, needs 7+ bits)
 Release-9-Info ::=SEQUENCE
 {
-    skip8                                       BIT STRING(SIZE(14)),
-    s-Qual-Data                                 INTEGER(0..255),
+    s-Qual-Data                                 INTEGER(0..63),
     skip7                                       BIT STRING(SIZE(2)),
     q-Qual-Min-Data                             INTEGER(0..15),
     q-Qual-Min-Offset                           INTEGER(0..15)

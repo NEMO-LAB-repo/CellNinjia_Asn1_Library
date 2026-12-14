@@ -78,6 +78,6 @@ void decode_NR5G_PDCP_UL_Stats_v9(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_NR5G_PDCP_UL_Stats_Record, t_Record);
     }
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
     return;
 }

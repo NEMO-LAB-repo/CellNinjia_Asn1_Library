@@ -63,7 +63,7 @@ void convert_RBS_B0B6(uint8_t *hex_data, int *index)
     *index+=10;
 }
 
-void decode_B0B6(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_PDCP_UL_Delay_Statistics_v56(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_PDCP_UL_Delay_Statistics_S_HEADER_t *t_S_H=0;
     asn_dec_rval_t rval_S_H;
@@ -78,7 +78,7 @@ void decode_B0B6(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_LTE_PDCP_UL_Delay_Statistics_S_HEADER, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_PDCP_UL_Delay_Statistics_S_HEADER, t_S_H); 
 
@@ -103,9 +103,9 @@ void decode_B0B6(uint8_t *hex_data, size_t length, int *index)
         rval_RBs = uper_decode(0, &asn_DEF_LTE_PDCP_UL_Delay_Statistics_RBs, (void **)&t_RBs, hex_data+start_rbs, RBS_length, 0, 0);
         if(rval_RBs.code != RC_OK) {
         printf("rval_RBs decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_PDCP_UL_Delay_Statistics_RBs, t_RBs); 
     }
-    printf("decode_B0B6 over!!!!\n");
+    printf("decode success!\n");
 }

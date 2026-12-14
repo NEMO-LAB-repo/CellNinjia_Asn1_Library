@@ -4,7 +4,7 @@ LTE-ML1-Idle-Measurement-Request DEFINITIONS ::= BEGIN
 LTE-ML1-Idle-Measurement-Request-S-H ::=SEQUENCE
 {
     version                                     INTEGER (0..255),
-    versions-Number-of-SubPackets               INTEGER (0..255),  -- was mislabelled subpacket-size
+    subpacket-size                              INTEGER (0..255),
     skip0                                       BIT STRING(SIZE(16))
 }
 
@@ -63,24 +63,23 @@ SubPacket-Idle-Meas-Serving-Frequency-Resel-Info ::=SEQUENCE
     versions-Standards-Version                 INTEGER (0..65535),      
     skip3                                      BIT STRING(SIZE(16)),
 
-    -- 32-bit little-endian word: priority bits 0-3, S non-intra search bits 4-9, thresh serving low bits 12-16
-    -- (checked on the validation samples: 50 and 16 occur, which did not fit the old 4-bit fields)
-    skip4                                      BIT STRING(SIZE(15)),
-    thresh-Serving-Low                         INTEGER (0..31),
-    skip4a                                     BIT STRING(SIZE(2)),
-    s-Non-Intra-Search                         INTEGER (0..63),
     serving-Cell-Priority                      INTEGER (0..15),
+    s-Non-Intra-Search                         INTEGER (0..15),
+
+    thresh-Serving-Low                         INTEGER (0..15),
+    skip4                                      BIT STRING(SIZE(20)),  
 
     rel-9-Info                                 Rel-9-Info
 }
 
--- 32-bit little-endian word: S non-intra search Q bits 0-4, thresh serving low Q bits 6-10
 Rel-9-Info ::=SEQUENCE
 {
-    skip5                                      BIT STRING(SIZE(21)),
-    thres-Serving-Low-Q                        INTEGER (0..31),
-    skip6                                      BIT STRING(SIZE(1)),
-    s-Non-Intra-Search-Q                       INTEGER (0..31)
+    skip5                                      BIT STRING(SIZE(6)),
+    s-Non-Intra-Search-Q                       INTEGER (0..15),
+    skip6                                      BIT STRING(SIZE(2)),
+    thres-Serving-Low-Q                        INTEGER (0..15),
+
+    skip8                                      BIT STRING(SIZE(16))
 }
 
 --pkt 6
@@ -118,8 +117,8 @@ SubPacket-Idle-Meas-Intra-Frequency-Common-Config-Resel-Info ::=SEQUENCE
 
 Rel-9-Info-subpkt-6 ::=SEQUENCE
 {
-    skip12                                     BIT STRING(SIZE(5)),
-    q-Qual-Min-Data                            INTEGER (0..31),  -- bits 6-10 (15 and 31 seen)
+    skip12                                     BIT STRING(SIZE(7)),
+    q-Qual-Min-Data                            INTEGER (0..7),
     s-Intra-Search-Q                           INTEGER (0..63),
 
     skip13                                     BIT STRING(SIZE(16))  
@@ -136,7 +135,8 @@ LTE-ML1-Idle-Measurement-Request-Sub-Pkt-7 ::=SEQUENCE
 
 SubPacket-Idle-Meas-Intra-Frequency-Whitelist-Info ::=SEQUENCE
 {
-    versions-Num-White-Listed-Cells             INTEGER (0..65535)
+    skip15                                      BIT STRING(SIZE(13)),
+    versions-Num-White-Listed-Cells             INTEGER (0..7)        
 }
 
 --pkt 7 cell structure

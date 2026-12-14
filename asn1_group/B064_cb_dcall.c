@@ -1,12 +1,10 @@
 #include <stdio.h>
 #include <stdint.h>
-#include <stdlib.h>
-#include <string.h>
 #include "change_byte_sequence.h"
 #include "LTE-MAC-Ul-Transport-Block-S-H.h"
 #include "LTE-MAC-Ul-Transport-Block-Subpkt-H.h"
 #include "LTE-MAC-Ul-Transport-Block-Sample-H.h"
-#include "B064_cb_dcall.h"
+#include "host.h"
 
 void convert_S_H_B064(uint8_t *hex_data, int *index)
 {
@@ -78,61 +76,7 @@ void getBsrTrigString(int num, char *output) {
     }
 }
 
-/* Print the MAC sub-headers of one UL transport block (LTE MAC, 36.321 6.1.2) the way the text log shows them:
- * one entry per sub-header (E bit, LCID, fixed-size flag; for a variable-size SDU that is not the last one also the
- * F bit and the length: F=0 -> 7-bit length; F=1 -> the text log prints the 15-bit length split as "7BitsLen" =
- * upper 7 bits and "15BitsLen" = lower 8 bits, and we print both the same way plus the combined length), then the
- * remaining header bytes (MAC control element contents) as "un-decoded fields". */
-static void print_mac_subheaders_B064(const uint8_t *h, int hdrlen)
-{
-    int i = 0;
-    printf("<LTE-MAC-Ul-Transport-Block-Processed-Hdr>\n");
-    while (i < hdrlen)
-    {
-        int e = (h[i] >> 5) & 1;
-        int lcid = h[i] & 31;
-        int fixed = lcid <= 10 ? 0 : 1;
-        i++;
-        printf("    <subheader>\n");
-        printf("        <ebit>%d</ebit>\n", e);
-        printf("        <lcid-data>%d</lcid-data>\n", lcid);
-        printf("        <lc-fixedid-type>%d</lc-fixedid-type>\n", fixed);
-        if (!fixed && e == 1 && i < hdrlen)
-        {
-            int f = (h[i] >> 7) & 1;
-            printf("        <fbit>%d</fbit>\n", f);
-            if (f == 0)
-            {
-                printf("        <len-7bits>%d</len-7bits>\n", h[i] & 127);
-                i += 1;
-            }
-            else if (i + 1 < hdrlen)
-            {
-                printf("        <len-7bits>%d</len-7bits>\n", h[i] & 127);
-                printf("        <len-15bits>%d</len-15bits>\n", h[i + 1]);
-                printf("        <length>%d</length>\n", ((h[i] & 127) << 8) | h[i + 1]);
-                i += 2;
-            }
-            else
-            {
-                i = hdrlen;
-            }
-        }
-        printf("    </subheader>\n");
-        if (e == 0)
-            break;
-    }
-    if (i < hdrlen)
-    {
-        printf("    <un-decoded-fields>");
-        for (int k = i; k < hdrlen; k++)
-            printf("%02X", h[k]);
-        printf("</un-decoded-fields>\n");
-    }
-    printf("</LTE-MAC-Ul-Transport-Block-Processed-Hdr>\n");
-}
-
-void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
+void decode_LTE_MAC_UL_Transport_Block(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
 {
     LTE_MAC_Ul_Transport_Block_S_H_t *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -140,7 +84,6 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
     asn_dec_rval_t rval_Subpkt_H;
     LTE_MAC_Ul_Transport_Block_Sample_H_t *t_Sample_H = 0;
     asn_dec_rval_t rval_Sample_H;
-    (void)time_in_us_total; (void)logcode;
 
     /*S_H*/
     int start_S_H = *index;
@@ -151,13 +94,12 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_S_H, t_S_H);
 
     for (int i = 0; i < t_S_H->num_subpkt; i++)
     {
-        /* Subpacket header: id, version, size (whole subpacket incl. header and alignment padding), num samples */
         int start_Subpkt_H = *index;
         convert_Subpkt_H_B064(hex_data, index);
         int Subpkt_H_length = *index - start_Subpkt_H;
@@ -166,13 +108,17 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
         if (rval_Subpkt_H.code != RC_OK)
         {
             printf("rval_Subpkt_H decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_Subpkt_H, t_Subpkt_H);
-        int subpkt_size = t_Subpkt_H->subpacket_size;
-        int num_samples = t_Subpkt_H->num_samples;
 
-        for (int j = 0; j < num_samples; j++)
+        int num_sample = hex_data[start_Subpkt_H + 4];
+        printf("num_sample=%d\n", num_sample);
+
+        int first_sub_frame_number = 0;
+        int first_sys_frame_number = 0;
+        
+        for (int j = 0; j < t_Subpkt_H->num_samples; j++)
         {
             printf("Samples [%d]\n", j);
             int start_Sample_H = *index;
@@ -183,18 +129,102 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
             if (rval_Sample_H.code != RC_OK)
             {
                 printf("rval_Sample_H decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_Sample_H, t_Sample_H);
-
-            /* MAC header of the transport block (hdr-len bytes) */
+            
+            if(j==0)
+            {
+                first_sub_frame_number = t_Sample_H->sub_fn;
+                first_sys_frame_number = t_Sample_H->sfn;
+            }
             int hdrlen = t_Sample_H->hdr_len;
-            print_mac_subheaders_B064(hex_data + *index, hdrlen);
-            *index += hdrlen;
+
+            /*element*/
+            int lcg = -1;
+            int bsr_type = 0;
+            int step = 0;
+            int start_element=*index;
+            int E = -1;
+            int LCID_data = -1;
+            int F = -1;
+            int L = -1;
+            int buffer_size[4] = {0, 0, 0, 0};
+            while (step < hdrlen)
+            {
+                E = (hex_data[start_element+step] >> 5) & 1;
+                //printf("E=%d\n", E);
+                LCID_data = (hex_data[start_element+step]) & 31;
+                //printf("LCID_data=%d\n", LCID_data);
+
+                if (LCID_data == 29)
+                {
+                    //printf("***** Short BSR *****\n");
+                    bsr_type = 1;
+                }
+                else if (LCID_data == 30)
+                {
+                    //printf("***** Long BSR *****\n");
+                    bsr_type = 2;
+                }
+                else if (LCID_data == 31)
+                {
+                    if (bsr_type == 0)
+                    {
+                        //printf("***** Padding *****\n");
+                        bsr_type = 3;
+                    }
+                }
+
+
+                if (E == 1 && LCID_data <= 11)
+                {
+                    step += 1;
+                    F = (hex_data[start_element+step] >> 7) & 1;
+                    //printf("F=%d\n", F);
+                    if (F == 0)
+                    {
+                        L = (hex_data[start_element+step]) & 127;
+                        //printf("L=%d\n", L);
+                    }
+                    else if (F != 0)
+                    {
+                        step += 1;
+                    }
+                }
+                else if (E == 0)
+                {
+                    step += 1;
+                    if (bsr_type == 1)
+                    {
+                        lcg = (hex_data[start_element+step] >> 6) & 3;
+                        buffer_size[lcg] = (hex_data[start_element+step] & 63);
+                        //printf("BSR index saved\n");
+                    }
+                    else if (bsr_type == 2)
+                    {
+                        buffer_size[0] = (hex_data[start_element+step] & 0xFC) >> 2;
+                        buffer_size[1] = ((hex_data[start_element+step] & 3) << 4) | ((hex_data[start_element+step + 1] & 0xF0) >> 4);
+                        buffer_size[2] = ((hex_data[start_element+step + 1] & 15) << 2) | ((hex_data[start_element+step + 2] & 0xC0) >> 6);
+                        buffer_size[3] = (hex_data[start_element+step + 2] & 63);
+                        //printf("BSR index saved\n");
+                        step += 2;
+                    }
+                    if (step + 1 > (hdrlen))
+                    {
+                        bsr_type -= bsr_type;
+                    }
+                    break;
+                }
+                step += 1;
+            }
+            *index += (hdrlen) ;
+
+            char bsr_event[50];
+            getBsrEventString(t_Sample_H->bsr_event, bsr_event);
+            char bsr_trig[50];
+            getBsrTrigString(t_Sample_H->bsr_trig, bsr_trig);
         }
-        /* skip the alignment padding at the end of the subpacket */
-        if (subpkt_size >= *index - start_Subpkt_H)
-            *index = start_Subpkt_H + subpkt_size;
     }
-    printf("B064 over!!!!\n");
+    printf("decode success!\n");
 }

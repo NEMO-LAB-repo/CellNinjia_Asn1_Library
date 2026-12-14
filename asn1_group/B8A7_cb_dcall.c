@@ -36,7 +36,8 @@ void convert_CSI_B8A7(uint8_t *hex_data, int *index)
 {
     convert_endianess(hex_data, index, 3);
     *index += 45;
-    convert_endianess(hex_data, index, 4);   /* bit widths: one 32-bit word */
+    convert_endianess(hex_data, index, 3);
+    *index += 1;
 }
 
 void decode_NR5G_MAC_CSF_Report_v131073(uint8_t *hex_data, size_t length, int *index)
@@ -126,5 +127,5 @@ void decode_NR5G_MAC_CSF_Report_v131073(uint8_t *hex_data, size_t length, int *i
             }
         }
     }
-    printf("decode_B8A7 over!!!\n");
+    printf("decode success!\n");
 }

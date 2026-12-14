@@ -89,19 +89,9 @@ void decode_NR5G_L2_DL_Config_v5(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_NR5G_L2_DL_Config_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      // exit(65);
+      // DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_L2_DL_Config_S_H, t_S_H); 
-    {
-        /* submit reason: byte 4 (0 = RRC_REQ); config reason: bits 4-15 of bytes 6-7 (little-endian).
-           Mapping seen in the samples: 4 = RECFG, 16 = RELEASE (guess for other values) */
-        int submit = hex_data[start_S_H + 4];
-        int cfg = (hex_data[start_S_H + 6] | (hex_data[start_S_H + 7] << 8)) >> 4;
-        if (submit == 0) printf("Submit_Reason=RRC_REQ\n"); else printf("Submit_Reason=Unknown(%d)\n", submit);
-        if (cfg == 4) printf("Config_Reason=RECFG\n");
-        else if (cfg == 16) printf("Config_Reason=RELEASE\n");
-        else printf("Config_Reason=Unknown(%d)\n", cfg);
-    }
 
     int num_nrb = (hex_data[start_S_H+6] & 0x0F);
 
@@ -116,9 +106,9 @@ void decode_NR5G_L2_DL_Config_v5(uint8_t *hex_data, size_t length, int *index)
         rval_RB = uper_decode(0, &asn_DEF_NR5G_L2_DL_Config_RB_Config, (void **)&t_RB, hex_data+start_RB, RB_length, 0, 0);
         if(rval_RB.code != RC_OK) {
           printf("rval_RB decode error\n");
-          // exit(65);
+          // DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_L2_DL_Config_RB_Config, t_RB); 
     }
-    printf("decode_B84B over!!!!\n");
+    printf("decode success!\n");
 }

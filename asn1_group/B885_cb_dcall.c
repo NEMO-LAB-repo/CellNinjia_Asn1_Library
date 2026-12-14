@@ -139,6 +139,6 @@ void decode_NR5G_MAC_DCI_Info_v131077(uint8_t *hex_data, size_t length, int *ind
 
         }
     }
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
     return;
 }

@@ -13,14 +13,14 @@ NR5G-MAC-PDSCH-Status-R-H ::=SEQUENCE
 {
     slot                  INTEGER(0..255),
     skip1                 BIT STRING(SIZE(6)),
-    numerology            Numerology-NR5G-MAC-PDSCH-Status,
+    numerology            Numerology,
 
     skip3                 BIT STRING(SIZE(6)),
     frame                 INTEGER(0..1023),
     num-pdsch               INTEGER(0..255),
     skip2                 OCTET STRING(SIZE(3))
 }
-Numerology-NR5G-MAC-PDSCH-Status ::=ENUMERATED
+Numerology ::=ENUMERATED
 {
     unknown0                    (0),        
     n-30khz                       (1),

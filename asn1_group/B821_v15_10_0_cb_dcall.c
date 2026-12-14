@@ -24,52 +24,34 @@ void convert_S_H_B821_RRC_V15_10_0(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 2);
 }
 
-
-/* NR5G RRC OTA packet header.  The layout depends on the packet version (checked against the text logs of
-   v9, v12 and v17 packets):
-     all:      0-3 version, 4-5 RRC release, 7-8 physical cell id (16 bits)
-     v<=9:     9-12 frequency, 13-16 SFN (32 bits), 17 PDU number, 18-21 SIB mask, 22-23 length, 24.. message
-     v10-12:   9-12 frequency, 13-15 SFN (24 bits), 16 PDU number, 17-20 SIB mask, 21-22 length, 23.. message
-     v>=13:    9-16 NR global cell identity (64 bits), 17-20 frequency, 21-23 SFN (24 bits), 24 PDU number,
-               25-28 SIB mask, 29-30 length, 31.. message
-   Values are read little-endian straight from the packet; *index is moved to the message. */
-static uint64_t b821_le(const uint8_t *p, int n)
-{
-    uint64_t v = 0;
-    for(int i = n - 1; i >= 0; i--) v = (v << 8) | p[i];
-    return v;
-}
-
-static int b821_parse_header(uint8_t *hex_data, int *index, int *pdu_type, int *content_length)
-{
-    const uint8_t *h = hex_data + *index;
-    int version = h[0];
-    int has_cgi = version >= 13;
-    int freq_off = has_cgi ? 17 : 9;
-    int sfn_off = freq_off + 4;
-    int sfn_len = (version <= 9) ? 4 : 3;
-    int pdu_off = sfn_off + sfn_len;
-    int len_off = pdu_off + 5;
-    printf("version : %d\n", version);
-    printf("RRC version : %d.%d.%d\n", h[4], (h[5] & 0xF0) >> 4, h[5] & 0x0F);
-    printf("physicall_cell_id : %d\n", (int)b821_le(h + 7, 2));
-    if(has_cgi)
-        printf("NR Global Cell Identity : %llu\n", (unsigned long long)b821_le(h + 9, 8));
-    printf("Frequency : %llu\n", (unsigned long long)b821_le(h + freq_off, 4));
-    printf("Sfn : %llu\n", (unsigned long long)b821_le(h + sfn_off, sfn_len));
-    *pdu_type = h[pdu_off];
-    *content_length = (int)b821_le(h + len_off, 2);
-    printf("pdu_type = %d\n", *pdu_type);
-    printf("content_length = %d\n", *content_length);
-    *index += len_off + 2;
-    return version;
-}
-
 void decode_NR5G_RRC_OTA_Packet_V15_10_0(uint8_t *hex_data, size_t length, int *index)
 {
     /*S_H*/
-    int pdu_type = 0, content_length = 0;
-    b821_parse_header(hex_data, index, &pdu_type, &content_length);
+    int start_S_H = *index;
+    convert_S_H_B821_RRC_V15_10_0(hex_data, index);
+    int S_H_length = *index - start_S_H;
+    int version = hex_data[start_S_H];
+    int rrc_ver1 = hex_data[start_S_H+4];
+    int rrc_ver2 = (hex_data[start_S_H+5] & 0xF0) >> 4;
+    int rrc_ver3 = (hex_data[start_S_H+5] & 0x0F);
+    int physicall_cell_id = hex_data[start_S_H+7];
+    int Frequency = hex_data[start_S_H+17]<<16 | hex_data[start_S_H+18]<<8 | hex_data[start_S_H+19];
+    long long Sfn = (hex_data[start_S_H+20]<<24) | (hex_data[start_S_H+21]<<16) | (hex_data[start_S_H+22]<<8) | (hex_data[start_S_H+23]);
+    int pdu_type = hex_data[start_S_H+24];
+    int content_length = (hex_data[start_S_H+29]<<8) | (hex_data[start_S_H+30]);
+    
+
+    printf("version : %d\n", version);
+    printf("RRC version : %d.%d.%d\n", rrc_ver1, rrc_ver2, rrc_ver3);
+    printf("physicall_cell_id : %d\n", physicall_cell_id);
+    printf("NR Global Cell Identity : %02X%02X%02X%02X%02X%02X%02X%02X%02X\n", 
+        hex_data[start_S_H+8], hex_data[start_S_H+9], hex_data[start_S_H+10], 
+        hex_data[start_S_H+11], hex_data[start_S_H+12], hex_data[start_S_H+13], 
+        hex_data[start_S_H+14], hex_data[start_S_H+15], hex_data[start_S_H+16]);
+    printf("Frequency : %d\n", Frequency);
+    printf("Sfn : %lld\n", Sfn);
+    printf("pdu_type : %d\n", pdu_type);
+    printf("content_length : %d\n", content_length);
 
     if(pdu_type == 1)
     {
@@ -195,5 +177,5 @@ void decode_NR5G_RRC_OTA_Packet_V15_10_0(uint8_t *hex_data, size_t length, int *
         printf("Unknown pdu_type: %d\n", pdu_type);
         return;
     }
-    printf("Decoded RRC OTA packet V15_10_0 successfully.\n");
+    printf("decode success!\n");
 }

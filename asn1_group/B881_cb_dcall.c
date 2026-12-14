@@ -71,5 +71,5 @@ void decode_NR5G_MAC_UL_TB_Stats_v196609(uint8_t *hex_data, size_t length, int *
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_UL_TB_Stats_Record, t_Record);
     }
 
-    printf("decode over!!!\n");
+    printf("decode success!\n");
 }

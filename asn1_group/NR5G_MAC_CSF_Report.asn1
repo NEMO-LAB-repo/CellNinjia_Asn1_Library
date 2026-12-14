@@ -15,7 +15,7 @@ NR5G-MAC-CSF-Report-R-H ::= SEQUENCE
     slot                        INTEGER (0..255),
 
     skip0                        BIT STRING (SIZE(6)),
-    numerology                  Numerology-NR5G-MAC-CSF-Report,
+    numerology                  Numerology,
 
     skip1                       BIT STRING (SIZE(6)),
     frame                       INTEGER (0..1023),
@@ -24,7 +24,7 @@ NR5G-MAC-CSF-Report-R-H ::= SEQUENCE
 
     skip2                        OCTET STRING (SIZE(3))
 }
-Numerology-NR5G-MAC-CSF-Report ::=ENUMERATED
+Numerology ::=ENUMERATED
 {
     unknown (0),
     n-30khz (1),
@@ -71,11 +71,12 @@ NR5G-MAC-CSF-Report-Record-RSRP ::= SEQUENCE
 -- CSI -- 
 NR5G-MAC-CSF-Report-Record-CSI ::= SEQUENCE
 {
-    csi-metrics            CSI-Metrics-NR5G-MAC-CSF-Report,
+    csi-metrics            CSI-Metrics,
     skip0                  OCTET STRING (SIZE(44)),
-    csi-bit-width          CSI-Bit-Width-B8A7
+    csi-bit-width          CSI-Bit-Width,
+    skip1                  OCTET STRING (SIZE(1))
 }
-CSI-Metrics-NR5G-MAC-CSF-Report ::=SEQUENCE
+CSI-Metrics ::=SEQUENCE
 {
     skip0                        BIT STRING (SIZE(7)),
     pmi-wb-x1                    INTEGER (0..255),
@@ -86,11 +87,9 @@ CSI-Metrics-NR5G-MAC-CSF-Report ::=SEQUENCE
     pmi-wb-x2                    INTEGER (0..1),
     skip2                        BIT STRING (SIZE(3))
 }
-CSI-Bit-Width-B8A7 ::=SEQUENCE
+CSI-Bit-Width ::=SEQUENCE
 {
-    skip0                        BIT STRING (SIZE(6)),
-    pmi-wb-x2                    INTEGER (0..7),      -- bits 23-25 of the little-endian word
-    skip0a                       BIT STRING (SIZE(6)),
+    skip0                        BIT STRING (SIZE(7)),
     pmi-wb-x1                    INTEGER (0..15),
     wb-cqi                    INTEGER (0..7),
     skip1                        BIT STRING (SIZE(5)),

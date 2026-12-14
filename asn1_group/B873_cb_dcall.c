@@ -117,5 +117,5 @@ void decode_NR5G_L2_UL_BSR_v196611(uint8_t *hex_data, size_t length, int *index)
             *index+=2;
         }
     }
-    printf("decode over!!!\n");
+    printf("decode success!\n");
 }

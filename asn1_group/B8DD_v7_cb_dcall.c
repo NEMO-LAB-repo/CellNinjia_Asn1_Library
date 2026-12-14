@@ -72,5 +72,5 @@ void decode_NR5G_LL1_FW_Serving_FTL_v7(uint8_t *hex_data, size_t length, int *in
     }
     xer_fprint(stdout, &asn_DEF_NR5G_LL1_FW_Serving_FTL_v7_Content, t_Content);
 
-    printf("Decode B8DD_v7 complete.\n");
+    printf("decode success!\n");
 }

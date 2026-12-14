@@ -62,5 +62,5 @@ void decode_NR5G_ML1_Search_HO_Acq_Confirm_v131079(uint8_t *hex_data, size_t len
     ASN_STRUCT_FREE(asn_DEF_NR5G_ML1_Search_HO_Acq_Confirm_S_H_v131079, t_S_H);
     ASN_STRUCT_FREE(asn_DEF_NR5G_ML1_Search_HO_Acq_Confirm_HO_ACQ_Pas_Result_v131079, t_HO_ACQ_Pas_Result);
 
-    printf("Decoding NR5G_ML1_Search_HO_Acq_Confirm_v131079 completed successfully.\n");
+    printf("decode success!\n");
 }

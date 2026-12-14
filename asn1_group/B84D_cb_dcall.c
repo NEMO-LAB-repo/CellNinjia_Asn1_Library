@@ -95,5 +95,5 @@ void decode_NR5G_RLC_DL_Stats_v196608(uint8_t *hex_data, size_t length, int *ind
         }
         xer_fprint(stdout, &asn_DEF_NR5G_RLC_DL_Stats_RB, t_RB);
     }
-    printf("decode_B84D over!!!!\n");
+    printf("decode success!\n");
 }

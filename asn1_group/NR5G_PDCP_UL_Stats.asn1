@@ -5,7 +5,7 @@ NR5G-PDCP-UL-Stats-S-H ::= SEQUENCE
 {
     version                     INTEGER(0..4294967295),
     skip                        BIT STRING(SIZE(5)),
-    reason                      Reason-NR5G-PDCP-UL-Stats,
+    reason                      Reason,
 
     cumulative-srb-bmask       INTEGER(0..7),
     num-rb-logged              INTEGER(0..31),
@@ -29,7 +29,7 @@ NR5G-PDCP-UL-Stats-S-H ::= SEQUENCE
     count-non-empty         INTEGER(0..255),
     skip5                   OCTET STRING(SIZE(34))
 }
-Reason-NR5G-PDCP-UL-Stats ::=ENUMERATED
+Reason ::=ENUMERATED
 {
     unknown0                   (0),
     periodic1                   (1),

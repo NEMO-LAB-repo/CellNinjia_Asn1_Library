@@ -86,5 +86,5 @@ void decode_NR5G_MAC_PDSCH_Status_v196611(uint8_t *hex_data, size_t length, int 
             xer_fprint(stdout, &asn_DEF_NR5G_MAC_PDSCH_Status_Info_v196611, t_PDSCH_Status_Info);
         }
     }
-    printf("decode_B887_v196611 over!!!!\n");
+    printf("decode success!\n");
 }

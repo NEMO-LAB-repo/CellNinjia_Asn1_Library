@@ -51,5 +51,5 @@ void decode_NR5G_ML1_Antenna_Switch_Diversity_v131074(uint8_t *hex_data, size_t 
     }
     xer_fprint(stdout, &asn_DEF_NR5G_ML1_Antenna_Switch_Diversity_v131074_CC_Data, t_CC_Data);
 
-    printf("Decode B98F_v131074 complete.\n");
+    printf("decode success!\n");
 }

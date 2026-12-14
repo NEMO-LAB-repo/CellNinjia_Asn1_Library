@@ -36,7 +36,7 @@ void decode_NR5G_NAS_MM5G_State_v1(uint8_t *hex_data, size_t length, int *index)
     }
     xer_fprint(stdout, &asn_DEF_NR5G_NAS_MM5G_State_Content, t_content);
 
-    printf("decode_B80C over!!!!\n");
+    printf("decode success!\n");
     free(t_content);
 
 }

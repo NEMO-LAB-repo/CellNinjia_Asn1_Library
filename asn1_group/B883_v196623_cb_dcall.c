@@ -236,5 +236,5 @@ void decode_NR5G_MAC_UL_Physical_Channel_Schedule_Report_v196623(uint8_t *hex_da
             }
         }
     }
-    printf("decode_NR5G_MAC_UL_Physical_Channel_Schedule_Report_v196623 completed\n");
+    printf("decode success!\n");
 }

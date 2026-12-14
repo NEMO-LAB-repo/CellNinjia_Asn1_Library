@@ -88,26 +88,14 @@ LTE-ML1-Intra-Frequency-Cell-Reselection-pkt-11-layer ::=SEQUENCE
     skip9                        OCTET STRING(SIZE(3))
 }
 
---pkt 11 layer cell: 16 bytes.  Layout fitted against 104 cells in 100 QXDM text samples (validation set
---0xB181_v1), every field equal to QXDM in 104/104: bytes 0-3, 4-7 are little-endian 32-bit words and
---bytes 8-9 a 16-bit word, printed MSB first here after convert_endianess.
---  word0: qoffset(31..27) rssi-inst(26..16) srxlev(15..9) physical-cell-id(8..0)
---  word1: rsrq-average(31..22) rsrp-inst(21..11) rsrp-average(10..0)
---  word2: reserved(15..10) rsrq-inst(9..0)
---Physical values (printed by B181_cb_dcall.c): Srxlev = raw-30 dB, RSRP = raw/16-140 dBm,
---RSSI = raw/16-140 dBm, RSRQ = raw/16-30 dB.  qoffset is a q-OffsetRange index (15 = 0 dB); it is 0 dB in
---all samples, so its position is not verified by non-zero values.
+--pkt 11 layer cell no idea now
 LTE-ML1-Intra-Frequency-Cell-Reselection-pkt-11-layer-cell ::=SEQUENCE
 {
-    qoffset                     INTEGER(0..31),
-    rssi-inst                   INTEGER(0..2047),
-    srxlev                      INTEGER(0..127),
-    physical-cell-id            INTEGER(0..511),
-    rsrq-average                INTEGER(0..1023),
-    rsrp-inst                   INTEGER(0..2047),
-    rsrp-average                INTEGER(0..2047),
-    skip10                      BIT STRING(SIZE(6)),
-    rsrq-inst                   INTEGER(0..1023),
+    skip10                      BIT STRING(SIZE(24)),
+    physical-cell-id            INTEGER(0..255),
+
+    decimal-part                OCTET STRING(SIZE(6)),
+
     treselection                INTEGER(0..65535),
     skip11                      OCTET STRING(SIZE(2)),
     rank-integer                INTEGER(0..255),
