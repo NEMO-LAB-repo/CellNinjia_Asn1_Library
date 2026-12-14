@@ -31,10 +31,10 @@ LTE-ML1-GM-TX-Report-R-H ::=SEQUENCE
     skip3                       BIT STRING(SIZE(4)),
 
     cell-index                  INTEGER(0..3),
-    srs-ue-cell-specific        INTEGER(0..1),  -- bit 5 (was swapped with srs-present-flag)
+    srs-present-flag            INTEGER(0..1),
     skip4                       BIT STRING(SIZE(3)),
     ca-mode-enabled             Ca-mode-enabled,
-    srs-present-flag            INTEGER(0..1)
+    srs-ue-cell-specific        INTEGER(0..1)
 }
 
 Ack-nak-reporting-mode ::=ENUMERATED
@@ -62,7 +62,7 @@ Ca-mode-enabled ::=ENUMERATED
 LTE-ML1-GM-TX-Report-R-H-Exd ::=SEQUENCE
 {
     skip5                       BIT STRING(SIZE(2)),
-    total-tx-power              INTEGER(-128..127),  -- signed (sign bit flipped in B16D_cb_dcall.c)
+    total-tx-power              INTEGER(0..255),--not sure
     eca-ack-reporting-mode      Eca-ack-reporting-mode,
     w-ul-dai                    INTEGER(0..1),
     skip6                       BIT STRING(SIZE(4))
@@ -97,7 +97,8 @@ LTE-ML1-GM-TX-Report-R-H-PUCCH ::=SEQUENCE
     n-4-pucch                   INTEGER(0..15),
     n-2-pucch                   INTEGER(0..15),
 
-    n-3-pucch                   INTEGER(0..63),  -- 6 bits (values up to 35 seen)
+    skip10                      BIT STRING(SIZE(4)),
+    n-3-pucch                   INTEGER(0..3),
     skip11                      BIT STRING(SIZE(2)),
 
     n-pucch-4-rb                INTEGER(0..15),

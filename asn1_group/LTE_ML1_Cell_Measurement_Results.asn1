@@ -3,7 +3,7 @@ LTE-ML1-Cell-Measurement-Results DEFINITIONS ::=BEGIN
 LTE-ML1-Cell-Measurement-Results-S-H ::=SEQUENCE
 {
     version                      INTEGER (0..255),
-    num-cells                   INTEGER (0..255),
+    num-scells                   INTEGER (0..255),
     is-1rx-mode                  INTEGER (0..255),
     skip0                        OCTET STRING(SIZE(1))
 }
@@ -15,7 +15,7 @@ LTE-ML1-Cell-Measurement-Results-cell-measurement ::=SEQUENCE
 
     skip1                        BIT STRING(SIZE(5)),
     valid-rx-data                Valid-rx-data,      
-    physical-cell-id            INTEGER(0..511),
+    physicall-cell-id            INTEGER(0..511),
 
     skip3                        OCTET STRING(SIZE(6)),
 

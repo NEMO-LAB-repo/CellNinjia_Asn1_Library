@@ -26,8 +26,7 @@ Carrier-Index ::=ENUMERATED
 {
     pcc                         (0),
     scc                         (1),
-    scc2                        (2),
-    scc3                        (3)         -- 2-bit field: 4th CC seen in 4CC CA logs (Canada 2026-12-09), was a decode error
+    scc2                        (2)         
 }
 
 LTE-LL1-PCFICH-Decoding-Results-Record ::=SEQUENCE

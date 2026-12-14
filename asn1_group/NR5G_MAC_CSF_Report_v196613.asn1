@@ -76,7 +76,8 @@ NR5G-MAC-CSF-Report-Record-CSI-v196613 ::= SEQUENCE
 {
     csi-metrics            CSI-Metrics,
     skip0                  OCTET STRING (SIZE(44)),
-    csi-bit-width          CSI-Bit-Width-B8A7-v196613
+    csi-bit-width          CSI-Bit-Width,
+    skip1                  OCTET STRING (SIZE(1))
 }
 CSI-Metrics ::=SEQUENCE
 {
@@ -89,11 +90,9 @@ CSI-Metrics ::=SEQUENCE
     pmi-wb-x2                    INTEGER (0..3),
     skip2                        BIT STRING (SIZE(3))
 }
-CSI-Bit-Width-B8A7-v196613 ::=SEQUENCE
+CSI-Bit-Width ::=SEQUENCE
 {
-    skip0                        BIT STRING (SIZE(6)),
-    pmi-wb-x2                    INTEGER (0..7),      -- bits 23-25 of the little-endian word
-    skip0a                       BIT STRING (SIZE(6)),
+    skip0                        BIT STRING (SIZE(7)),
     pmi-wb-x1                    INTEGER (0..15),
     wb-cqi                    INTEGER (0..7),
     skip1                        BIT STRING (SIZE(5)),

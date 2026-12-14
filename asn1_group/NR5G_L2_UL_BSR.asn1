@@ -22,7 +22,7 @@ NR5G-L2-UL-BSR-TTI ::= SEQUENCE
     num-lcid            INTEGER (0..15),
     lcg-bitmask           INTEGER (0..255),
     bsr-length           INTEGER (0..15),
-    bsr-type             BSR-Type-NR5G-L2-UL-BSR,
+    bsr-type             BSR-Type,
     bsr-trigger-reason   BSR-Trigger-Reason,
 
     skip2                  OCTET STRING (SIZE(3))
@@ -37,7 +37,7 @@ Sys-Time ::= SEQUENCE
     skip0                  BIT STRING (SIZE(14)),
     fn                   INTEGER (0..1023)
 }
-BSR-Type-NR5G-L2-UL-BSR ::=ENUMERATED
+BSR-Type ::=ENUMERATED
 {
     unknown (0),
     short-bsr (1),

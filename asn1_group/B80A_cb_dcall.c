@@ -70,6 +70,7 @@ void decode_NAS_80A_v1(uint8_t *hex_data, size_t length, int *index, int msg_len
 
     fclose(pcap_file);
     printf("Pcap file B80A.pcap updated successfully\n");
+    printf("decode success!\n");
 }
 
 

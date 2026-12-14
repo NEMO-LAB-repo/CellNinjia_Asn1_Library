@@ -95,6 +95,10 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
 
         long long num_logged_subheaders = ((hex_data[start_TB + 12] << 24) | (hex_data[start_TB + 13] << 16) | (hex_data[start_TB + 14] << 8) | (hex_data[start_TB + 15]));
 
+        printf("num_logged_subheaders = %lld\n", num_logged_subheaders);
+        printf("Raw bytes: %02X %02X %02X %02X\n", 
+            hex_data[start_TB + 12], hex_data[start_TB + 13], 
+            hex_data[start_TB + 14], hex_data[start_TB + 15]);
 
         /* Combined Headers */
         for (int k = 0; k < num_logged_subheaders; k++)
@@ -111,7 +115,7 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
                 if (first_byte_rlc_header == 0)
                 {
                     // 
-                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L8>%d</L8>\n\t<First_Byte_RLC_Header>%d</First_Byte_RLC_Header>\n\t<Last_4_Bytes_Raw>%02X%02X%02X%02X</Last_4_Bytes_Raw>\n\t<First_Byte_PDCP_Header>%d</First_Byte_PDCP_Header>\n", 
+                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L8>%d</L8>\n\t<First Byte RLC Header>%d</First Byte RLC Header>\n\t<Last 4 Bytes Raw>%02X%02X%02X%02X</Last 4 Bytes Raw>\n\t<First Byte PDCP Header>%d</First Byte PDCP Header>\n", 
                         fill, lcid, L8, first_byte_rlc_header, 
                         hex_data[start_combined_H + 3], hex_data[start_combined_H + 4], 
                         hex_data[start_combined_H + 5], hex_data[start_combined_H + 6], 
@@ -120,14 +124,14 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
                     if (hex_data[start_combined_H + 7] == 0)
                     {
                         // L8 0 0
-                        printf("\t<Last_2_Bytes_Raw>%02X%02X</Last_2_Bytes_Raw>\n", 
+                        printf("\t<Last 2 Bytes Raw>%02X%02X</Last 2 Bytes Raw>\n", 
                             hex_data[start_combined_H + 8], hex_data[start_combined_H + 9]);
                     }
                     else
                     {
                         // L8 0 1
                         int pdcp_sn_18_bits = (hex_data[start_combined_H + 8] << 8) | (hex_data[start_combined_H + 9]);
-                        printf("\t<SN_18_Bits>%d</SN_18_Bits>\n", pdcp_sn_18_bits);
+                        printf("\t<PDCP SN 18 Bits>%d</PDCP SN 18 Bits>\n", pdcp_sn_18_bits);
                     }
                 }
                 else
@@ -135,20 +139,20 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
                     //L8 1
                     int RLC_sn_18_bits = ((hex_data[start_combined_H + 2] & 0x03) << 16) | (hex_data[start_combined_H + 3] << 8) | (hex_data[start_combined_H + 4]);
                     int first_byte_pdcp_header = hex_data[start_combined_H + 5];
-                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L8>%d</L8>\n\t<First_Byte_RLC_Header>%d</First_Byte_RLC_Header>\n\t<SN_18_Bits>%d</SN_18_Bits>\n\t<First_Byte_PDCP_Header>%d</First_Byte_PDCP_Header>\n", 
+                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L8>%d</L8>\n\t<First Byte RLC Header>%d</First Byte RLC Header>\n\t<RLC SN 18 Bits>%d</RLC SN 18 Bits>\n\t<First Byte PDCP Header>%d</First Byte PDCP Header>\n", 
                         fill, lcid, L8, first_byte_rlc_header, RLC_sn_18_bits, first_byte_pdcp_header);
                     
                     if (first_byte_pdcp_header == 0)
                     {
                         // L8 1 0
-                        printf("\t<Last_2_Bytes_Raw>%02X%02X</Last_2_Bytes_Raw>\n", 
+                        printf("\t<Last 2 Bytes Raw>%02X%02X</Last 2 Bytes Raw>\n", 
                             hex_data[start_combined_H + 6], hex_data[start_combined_H + 7]);
                     }
                     else
                     {
                         // L8 1 1
                         int pdcp_sn_18_bits = (hex_data[start_combined_H + 6] << 8) | (hex_data[start_combined_H + 7]);
-                        printf("\t<SN_18_Bits>%d</SN_18_Bits>\n", pdcp_sn_18_bits);
+                        printf("\t<PDCP SN 18 Bits>%d</PDCP SN 18 Bits>\n", pdcp_sn_18_bits);
                     }
                 }
             }
@@ -159,7 +163,7 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
                 // L16 0
                 if (first_byte_rlc_header == 0)
                 {
-                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L16>%d</L16>\n\t<First_Byte_RLC_Header>%d</First_Byte_RLC_Header>\n\t<Last_4_Bytes_Raw>%02X%02X%02X%02X</Last_4_Bytes_Raw>\n\t<First_Byte_PDCP_Header>%d</First_Byte_PDCP_Header>\n", 
+                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L16>%d</L16>\n\t<First Byte RLC Header>%d</First Byte RLC Header>\n\t<Last 4 Bytes Raw>%02X%02X%02X%02X</Last 4 Bytes Raw>\n\t<First Byte PDCP Header>%d</First Byte PDCP Header>\n", 
                         fill, lcid, L16, first_byte_rlc_header, 
                         hex_data[start_combined_H + 4], hex_data[start_combined_H + 5], 
                         hex_data[start_combined_H + 6], hex_data[start_combined_H + 7], 
@@ -168,14 +172,14 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
                     if (hex_data[start_combined_H + 8] == 0)
                     {
                         // L16 0 0
-                        printf("\t<Last_2_Bytes_Raw>%02X%02X</Last_2_Bytes_Raw>\n", 
+                        printf("\t<Last 2 Bytes Raw>%02X%02X</Last 2 Bytes Raw>\n", 
                             hex_data[start_combined_H + 9], hex_data[start_combined_H + 10]);
                     }
                     else
                     {
                         // L16 0 1
                         int pdcp_sn_18_bits = (hex_data[start_combined_H + 9] << 8) | (hex_data[start_combined_H + 10]);
-                        printf("\t<SN_18_Bits>%d</SN_18_Bits>\n", pdcp_sn_18_bits);
+                        printf("\t<PDCP SN 18 Bits>%d</PDCP SN 18 Bits>\n", pdcp_sn_18_bits);
                     }
                 }
                 else
@@ -184,31 +188,26 @@ void decode_NR5G_L2_DL_DATA_PDU_v6(uint8_t *hex_data, size_t length, int *index)
                     int RLC_sn_18_bits = ((hex_data[start_combined_H + 3] & 0x03) << 16) | (hex_data[start_combined_H + 4] << 8) | (hex_data[start_combined_H + 5]);
                     int first_byte_pdcp_header = hex_data[start_combined_H + 6];
 
-                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L16>%d</L16>\n\t<First_Byte_RLC_Header>%d</First_Byte_RLC_Header>\n\t<SN_18_Bits>%d</SN_18_Bits>\n\t<First_Byte_PDCP_Header>%d</First_Byte_PDCP_Header>\n", 
+                    printf("\t<Fill>%d</Fill>\n\t<LCID>%d</LCID>\n\t<L16>%d</L16>\n\t<First Byte RLC Header>%d</First Byte RLC Header>\n\t<RLC SN 18 Bits>%d</RLC SN 18 Bits>\n\t<First Byte PDCP Header>%d</First Byte PDCP Header>\n", 
                         fill, lcid, L16, first_byte_rlc_header, RLC_sn_18_bits, first_byte_pdcp_header);
 
                     if (first_byte_pdcp_header == 0)
                     {
                         // L16 1 0
-                        printf("\t<Last_2_Bytes_Raw>%02X%02X</Last_2_Bytes_Raw>\n", 
+                        printf("\t<Last 2 Bytes Raw>%02X%02X</Last 2 Bytes Raw>\n", 
                             hex_data[start_combined_H + 7], hex_data[start_combined_H + 8]);
                     }
                     else
                     {
                         // L16 1 1
                         int pdcp_sn_18_bits = (hex_data[start_combined_H + 7] << 8) | (hex_data[start_combined_H + 8]);
-                        printf("\t<SN_18_Bits>%d</SN_18_Bits>\n", pdcp_sn_18_bits);
+                        printf("\t<PDCP SN 18 Bits>%d</PDCP SN 18 Bits>\n", pdcp_sn_18_bits);
                     }
                 }
-            }
-            {
-                /* byte 11: bit 0 mask, bits 1-5 CA ID, bit 6 poll bit */
-                int b11 = hex_data[start_combined_H + 11];
-                printf("\t<Mask>%d</Mask>\n\t<CA_ID>%d</CA_ID>\n\t<Poll_Bit>%d</Poll_Bit>\n", b11 & 1, (b11 >> 1) & 0x1F, (b11 >> 6) & 1);
             }
             printf("</Combined-Header>\n");
             *index += 12;
         }
     }
-    printf("decode over\n");
+    printf("decode success!\n");
 }

@@ -83,5 +83,5 @@ void decode_NR5G_RLC_UL_Stats_v4(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_NR5G_RLC_UL_Stats_LC, t_LC);
     }
-    printf("decode over!!!!\n");
+    printf("decode success!\n");
 }

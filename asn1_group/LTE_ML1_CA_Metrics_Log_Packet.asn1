@@ -19,31 +19,17 @@ LTE-ML1-CA-Metrics-Log-Packet-S-H ::=SEQUENCE
     skip3                        BIT STRING(SIZE(15))
 }
 
--- 0xB184 v50 event (4 bits). 0,2,3,4,6: names from QXDM text.
--- 2026-12-13 (Canada logs, 486 packets):
---   1: inferred SCC deconfig: in 84 of 87 packets num-scells is one less than in the previous B184.
---   7: inferred handover: each of the 6 B184 event 7 packets comes right before one of the
---      6 dedicated-preamble (handover) RACH MSG2 packets.
---   5: still unknown (12 packets, always in pairs, num-scells 1).
---   9-15 added so that every 4-bit value decodes.
 Event ::=ENUMERATED
 {
     sCC-CONFIG                  (0),
-    sCC-DECONFIG                (1),  --inferred, see above
+    unknown1                    (1),
     sCC-ACTIVATE                (2),
     sCC-DEACTIVATE              (3),
     sCC-VRLF-ACTIVATE           (4),
     unknown5                    (5),
     cONNECTION-RELEASE          (6),
-    hANDOVER                    (7),  --inferred, see above
-    unknown8                    (8),
-    unknown9                    (9),
-    unknown10                   (10),
-    unknown11                   (11),
-    unknown12                   (12),
-    unknown13                   (13),
-    unknown14                   (14),
-    unknown15                   (15)
+    unknown7                    (7),
+    unknown8                    (8)
 }
 
 Endc-mode-enabled ::=ENUMERATED

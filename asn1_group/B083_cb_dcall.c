@@ -28,7 +28,7 @@ void convert_E1_B083(uint8_t *hex_data, int *index)
 }
 
 
-void decode_B083(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_RLC_DL_AM_Control_PDU_v48(uint8_t *hex_data, size_t length, int *index)
 {
     /*introduce different sub structure*/
     RLC_DL_AM_CONTROL_PDU_S_HEADER_t *t_S_H =0;
@@ -47,7 +47,7 @@ void decode_B083(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_RLC_DL_AM_CONTROL_PDU_S_HEADER, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_RLC_DL_AM_CONTROL_PDU_S_HEADER, t_S_H);   
 
@@ -58,36 +58,15 @@ void decode_B083(uint8_t *hex_data, size_t length, int *index)
         /*PDU*/
         printf("[%d]\n",i);
         int start_PDU = *index;
-        /* each entry = 8-byte header + control-pdu-size bytes of RLC control PDU (byte 6 = size).
-           size 0 entries (no PDU) exist in real logs; reading a fixed 10 bytes misaligned the rest of the packet. */
-        int control_pdu_size = hex_data[start_PDU+6];
-        if(control_pdu_size == 0)
-        {
-            int e_subfn = hex_data[start_PDU] & 0x0F;
-            int e_sfn = ((hex_data[start_PDU+3] << 8) | hex_data[start_PDU+2]) & 0x3FF;
-            printf("<RLC-DL-AM-CONTROL-PDU-EMPTY>\n    <sub-fn>%d</sub-fn>\n    <sfn>%d</sfn>\n    <sn-length>%d</sn-length>\n    <control-pdu-size>0</control-pdu-size>\n</RLC-DL-AM-CONTROL-PDU-EMPTY>\n",
-                   e_subfn, e_sfn, hex_data[start_PDU+5] & 0x0F);
-            printf("empty control PDU (control-pdu-size = 0), no payload\n");
-            *index = start_PDU + 8;
-            continue;
-        }
         convert_pdu_B083(hex_data, index);
         int PDU_length = *index-start_PDU;
 
         rval_PDU = uper_decode(0, &asn_DEF_RLC_DL_AM_CONTROL_PDU_PDU, (void **)&t_PDU, hex_data+start_PDU, PDU_length, 0, 0);
         if(rval_PDU.code != RC_OK) {
         printf("rval_PDU decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_RLC_DL_AM_CONTROL_PDU_PDU, t_PDU); 
-        {
-            /* ACK_SN (10 bits) is split by the word conversion into ack-part (4 MSB) and the 6 LSB */
-            Control_PDU_t *c = &t_PDU->payload.am_pdu.pdu_based_on_dc_union;
-            printf("Control_PDU_AM_Status_PDU\n");
-            printf("ack_part=%ld\n", c->ack_part);
-            printf("RLCDL_CTRL-ACK_SN=%ld\n", (c->ack_part << 6) | c->rlcdl_ctrl_dck_sn);
-            printf("E1=%ld\n", c->e1_exist_flag);
-        }
 
         //E1 exist flag
         int E1_exist_flag =  ((hex_data[start_PDU+9] & 0x03) >> 1 );
@@ -105,7 +84,7 @@ void decode_B083(uint8_t *hex_data, size_t length, int *index)
             rval_E1 = uper_decode(0, &asn_DEF_RLC_DL_AM_Control_PDU_E1, (void **)&t_E1, hex_data+start_E1, E1_length, 0, 0);
             if(rval_E1.code != RC_OK) {
                 printf("rval_E1 decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_RLC_DL_AM_Control_PDU_E1, t_E1); 
         }
@@ -114,7 +93,6 @@ void decode_B083(uint8_t *hex_data, size_t length, int *index)
         {
             printf("warning E2 exist flag=1\n");
         }
-        *index = start_PDU + 8 + control_pdu_size;
     }
-    printf("decode_B083 over!!!!\n");
+    printf("decode success!\n");
 }

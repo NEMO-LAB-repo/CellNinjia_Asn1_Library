@@ -14,7 +14,7 @@ void convert_S_H_B116(uint8_t *hex_data, int *index)
     *index += 42;
 }
 
-void decode_B116(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_LL1_Serving_Cell_Measurement_Results_v21(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_LL1_Serving_Cell_Measurement_Results_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -27,9 +27,8 @@ void decode_B116(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_LTE_LL1_Serving_Cell_Measurement_Results_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_LL1_Serving_Cell_Measurement_Results_S_H, t_S_H); 
-    printf("decode_B116 over!!!!\n");
-    printf("index=%d\n",*index);
+    printf("decode success!\n");
 }

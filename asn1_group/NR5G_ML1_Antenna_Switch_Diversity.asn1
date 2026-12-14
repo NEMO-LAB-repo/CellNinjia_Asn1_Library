@@ -9,7 +9,7 @@ NR5G-ML1-Antenna-Switch-Diversity-v131074-S-H ::=SEQUENCE
 
     slot                 INTEGER (0..255),
     skip1                   BIT STRING (SIZE(5)),
-    scs                SCS-NR5G-ML1-Antenna-Switch-Diversity,
+    scs                SCS,
 
     skip2              OCTET STRING (SIZE(4)),
 
@@ -24,9 +24,9 @@ DL-Action-Time ::= SEQUENCE
     sfn                 INTEGER (0..1023),
     slot                INTEGER (0..255),
     skip1                  BIT STRING (SIZE(5)),
-    scs                 SCS-NR5G-ML1-Antenna-Switch-Diversity
+    scs                 SCS
 }
-SCS-NR5G-ML1-Antenna-Switch-Diversity ::= ENUMERATED
+SCS ::= ENUMERATED
 {
     scs15kHz (0),
     scs30kHz (1),

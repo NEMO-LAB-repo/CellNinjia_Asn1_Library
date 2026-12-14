@@ -34,7 +34,6 @@ asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-cho
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NR5G_L2_UL_Data_PDU_v196611.asn1
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NR5G_L2_UL_TB.asn1
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NR5G_L2_UL_TB_v196616.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NR5G_L2_UL_TB_v131073.asn1
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NR5G_LL1_FW_RX_Control_AGC_v131072.asn1
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NR5G_LL1_FW_Serving_FTL.asn1
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NR5G_MAC_CDRX_Events_Info.asn1
@@ -78,57 +77,5 @@ asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-cho
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto -fprefix=RRC_V15_10_0_ rrc_fa0.asn1
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto -fprefix=RRC_V17_2_0_ rrc_h20.asn1
 asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto rrc_g60.asn1
-
-# New message versions (new_version_decoders, NVD_*)
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B16C_v48.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B822_v131072.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B822_v3.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B823_v196608.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B825_v131072.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B825_v196611.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B840_v131073.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B840_v196608.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B842_v6.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B84B_v131073.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B84B_v196609.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B84D_v4.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B860_v131074.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B860_v196611.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B868_v131072.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B868_v196609.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B871_v131073.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B871_v196612.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B881_v131073.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B881_v131074.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B883_v131083.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B883_v131089.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B885_v131084.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B886_v131075.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B886_v131077.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B886_v196610.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B887_v131077.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B888_v131074.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B889_v131073.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B88A_v131079.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B88A_v131081.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B890_v131074.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B890_v196613.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B896_v131072.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B89B_v131074.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B89C_v196608.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B8A7_v131075.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B8DD_v131080.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B96F_v131073.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B97F_v131079.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B97F_v131080.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B139_v161.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto NVD_B992_v131074.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto LTE_ML1_GM_TX_Report_v51.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto LTE_ML1_Common_DC_Offset_v50.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto LTE_PDCP_DL_Data_PDU_v55.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto LTE_ML1_PDSCH_Stat_Indication_v50.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto LTE_ML1_Cell_Measurement_Results_v42.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto LTE_ML1_DCI_Information_Report_v50.asn1
-asn1c -S /usr/local/share/asn1c -fcompound-names -fskeletons-copy -findirect-choice -fincludes-quoted -fno-include-deps -pdu=auto LTE_ML1_AdvRx_IC_Cell_List_v57.asn1
 
 echo "All ASN.1 files compiled successfully!"

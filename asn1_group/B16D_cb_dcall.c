@@ -50,7 +50,7 @@ void convert_PUCCH_B16D(uint8_t *hex_data, int *index)
     *index+=2;
 }
 
-void decode_B16D(uint8_t *hex_data, size_t length, int *index)
+void decode_LTE_ML1_GM_TX_Report_v49(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_GM_TX_Report_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -71,7 +71,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      DECODE_FAIL_RETURN();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_S_H, t_S_H); 
 
@@ -91,7 +91,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
         rval_R_H = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H, (void **)&t_R_H, hex_data+start_R_H, R_H_length, 0, 0);
         if(rval_R_H.code != RC_OK) {
         printf("rval_R_H decode error\n");
-        exit(65);
+        DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H, t_R_H);
 
@@ -116,28 +116,22 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
         convert_R_H_Exd_B16D(hex_data, index);
         int R_H_Exd_length = *index - start_R_H_Exd;
 
-        //Total TX Power: signed 8 bits (bits 13..6 of the converted 16-bit word)
-        int Tota_Tx_Power = ((hex_data[start_R_H_Exd]&0x3F)<<2)|((hex_data[start_R_H_Exd+1]&0xC0)>>6);
-        if(Tota_Tx_Power>=128)
-        {
-            Tota_Tx_Power-=256;
-        }
-        /* flip its sign bit so that INTEGER(-128..127) decodes the two's complement value */
-        hex_data[start_R_H_Exd] ^= 0x20;
         rval_R_H_Exd = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_Exd, (void **)&t_R_H_Exd, hex_data+start_R_H_Exd, R_H_Exd_length, 0, 0);
         if(rval_R_H_Exd.code != RC_OK) {
             printf("rval_R_H_Exd decode error\n");
-            exit(65);
+            DECODE_FAIL_RETURN();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_Exd, t_R_H_Exd);
+
+        //Total TX Power
+        int Tota_Tx_Power = ((hex_data[start_R_H_Exd]&0x3F)<<2)|((hex_data[start_R_H_Exd+1]&0xC0)>>6);
+        if(Tota_Tx_Power>128)
+        {
+            Tota_Tx_Power-=256;
+        }
         printf("Tota_Tx_Power=%d\n",Tota_Tx_Power);
 
-        /* Channel Type is bit 0 of record byte 4 (1 = PUSCH, 0 = PUCCH); it used to be guessed from the sign of
-           Total TX Power, which sends PUSCH records with negative power to the PUCCH layout. */
-        int channel_is_pusch = hex_data[start_R_H+4+2] & 0x01;
-        printf("channel_type=%s\n", channel_is_pusch ? "PUSCH" : "PUCCH");
-
-        if(channel_is_pusch)
+        if(Tota_Tx_Power>=0)
         {
             /*PUSCH*/
             int start_R_H_PUSCH = *index;
@@ -147,7 +141,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
             rval_R_H_PUSCH = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUSCH, (void **)&t_R_H_PUSCH, hex_data+start_R_H_PUSCH, R_H_PUSCH_length, 0, 0);
             if(rval_R_H_PUSCH.code != RC_OK) {
                 printf("rval_R_H_PUSCH decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUSCH, t_R_H_PUSCH);
         }
@@ -161,10 +155,10 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
             rval_R_H_PUCCH = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUCCH, (void **)&t_R_H_PUCCH, hex_data+start_R_H_PUCCH, R_H_PUCCH_length, 0, 0);
             if(rval_R_H_PUCCH.code != RC_OK) {
                 printf("rval_R_H_PUCCH decode error\n");
-                exit(65);
+                DECODE_FAIL_RETURN();
             }
             xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUCCH, t_R_H_PUCCH);
         }
     }
-    printf("decode_B16D over!!!!\n");
+    printf("decode success!\n");
 }

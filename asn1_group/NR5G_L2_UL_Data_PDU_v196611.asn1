@@ -4,76 +4,139 @@ NR5G-L2-UL-Data-PDU-v196611 DEFINITIONS ::= BEGIN
 NR5G-L2-UL-Data-PDU-v196611-S-H ::= SEQUENCE
 {
     version                     INTEGER(0..4294967295),
-    num-lcid-configured         INTEGER(0..15),
-    num-tti                     INTEGER(0..15),
+    num-lcid-configured          INTEGER(0..15),
+    num-tti                    INTEGER(0..15),
     skip                        OCTET STRING(SIZE(3))
 }
 
--- Per LC (32 bytes): first 8 bytes converted as one 64-bit little-endian word --
+-- LC --
 NR5G-L2-UL-Data-PDU-v196611-LC ::= SEQUENCE
 {
-    skip0                       BIT STRING(SIZE(8)),
-    tx-next                     INTEGER(0..262143),
+    skip0                      BIT STRING(SIZE(5)),
+    lcid                        INTEGER(0..7),
+
+    skip1                       BIT STRING(SIZE(1)),
+    rlc-sn-length               RLC-SN-Length,
+    skip2                       BIT STRING(SIZE(6)),
+
     tx-next-ack                 INTEGER(0..262143),
-    pdcp-sn-length-value        INTEGER(0..7),
-    rlc-sn-length-value         INTEGER(0..7),
-    rb-mode-value               ENUMERATED{unknown0, aM, unknown2, unknown3},  -- only AM (1) seen
-    skip1                       BIT STRING(SIZE(6)),
-    lcid                        INTEGER(0..63),
-    skip2                       OCTET STRING(SIZE(24))
+    tx-next                     INTEGER(0..262143),
+    skip3                      BIT STRING(SIZE(4)),
+    skip4                     OCTET STRING(SIZE(25))
+}
+RLC-SN-Length ::= ENUMERATED
+{
+    len-12 (0),
+    len-18 (1)
 }
 
--- TTI Info header (8 bytes, one 64-bit word) --
+-- TTI --
+-- TTI Info Header -- 
 NR5G-L2-UL-Data-PDU-v196611-TTI-H ::= SEQUENCE
 {
-    skip0                       BIT STRING(SIZE(16)),
-    num-tb                      INTEGER(0..7),
-    skip1                       BIT STRING(SIZE(13)),
-    fn                          INTEGER(0..65535),
-    slot-number                 INTEGER(0..65535)
+    slot-number              INTEGER(0..255),
+    skip1                   BIT STRING(SIZE(14)),
+    fn                     INTEGER(0..1023),
+
+    skip2                   OCTET STRING(SIZE(1)),
+
+    num-tb               INTEGER(0..7),
+    num-tb-entrys        INTEGER(0..15),
+
+    skip3                   BIT STRING(SIZE(17))
 }
 
--- TB header (4 bytes, one 32-bit word) --
+-- TB Header -- 
 NR5G-L2-UL-Data-PDU-v196611-TB-H ::= SEQUENCE
 {
-    num-lc-packet-info-entries  INTEGER(0..255),
-    num-lc-built                INTEGER(0..63),
-    skip0                       BIT STRING(SIZE(1)),
-    numerology                  INTEGER(0..7),
-    skip1                       BIT STRING(SIZE(5)),
-    ca-id                       INTEGER(0..15),          -- guess: only 0 seen
-    bsr-type                    ENUMERATED{nO-BSR, sHORT-BSR, lONG-BSR, unknown3, unknown4, cANCELLED-BSR, unknown6, unknown7},
-    mce-built                   INTEGER(0..1),
-    pad                         ENUMERATED{f, t}
+    skip0                   BIT STRING(SIZE(3)),
+    bsr-type                BSR-Type,
+    mce-built               INTEGER(0..1),
+
+    skip1                   BIT STRING(SIZE(13)),
+    num-lc-built            INTEGER(0..3),
+    skip2                   BIT STRING(SIZE(7)),
+    num-lc-packet-info-entries INTEGER(0..7)
+}
+BSR-Type ::= ENUMERATED
+{
+    no-bsr                    (0),        
+    short-bsr                 (1),
+    long-bsr                  (2),
+    unknown3                  (3),
+    unknown4                  (4),
+    cancelled-bsr             (5)
 }
 
--- LC Packet Info (44 bytes): bytes 0-7 and 8-15 converted as two 64-bit words;
--- bytes 24-43 (PDCP/RLC headers, remaining bytes) are handled in C --
+-- LC Packet Info -- 
 NR5G-L2-UL-Data-PDU-v196611-LC-Packet-Info ::= SEQUENCE
 {
-    skip0                       BIT STRING(SIZE(18)),
-    last-poll-sn                INTEGER(0..262143),
-    is-poll-sn-valid            INTEGER(0..1),
+    skip0                   BIT STRING(SIZE(4)),
+    lcid                    INTEGER(0..7),
+    skip1                   BIT STRING(SIZE(1)),
+
+    pdcp-sn-length          INTEGER(0..3),
+    skip2                   BIT STRING(SIZE(6)),
+
+    rlc-start-sn            INTEGER(0..262143),
+    last-poll-sn            INTEGER(0..262143),
+    skip3                   BIT STRING(SIZE(1)),
     num-last-pkt-pdcp-hdr-bytes INTEGER(0..3),
     num-first-pkt-pdcp-hdr-bytes INTEGER(0..3),
-    skip1                       BIT STRING(SIZE(3)),
-    pdu-info-count              INTEGER(0..15),
-    pdcp-sn-length              INTEGER(0..3),
-    rlc-tx-type                 ENUMERATED{unknown0, rE-TX, unknown2, unknown3, unknown4, unknown5, unknown6, unknown7},
-    rb-mode                     INTEGER(0..3),
-    rb-type                     ENUMERATED{unknown0, sRB, dRB, unknown3},
-    lcid                        INTEGER(0..63),
-    skip2                       BIT STRING(SIZE(1)),
+    skip4                   BIT STRING(SIZE(3)),
+    pdu-info-count          INTEGER(0..15),
 
-    skip3                       BIT STRING(SIZE(13)),
-    entry                       INTEGER(0..15),        -- guess: only 0 seen
-    poll-reason                 ENUMERATED{bYTE-LIMIT, pKT-LIMIT, unknown2, bUFFER-EMPTY},
-    rlc-sn-length-value         INTEGER(0..7),
+    pdcp-start-count       INTEGER(0..65535),
+
+    skip5                  OCTET STRING(SIZE(2)),
+
+    num-rlc-status-pdus      INTEGER(0..15),
+    num-rlc-control-pdus     INTEGER(0..15),
+
+    skip6                  BIT STRING(SIZE(5)),
+    rlc-sn-length          RLC-SN-Length,
     first-pkt-pdcp-header-offset INTEGER(0..3),
-    num-pdcp-control-pdu        INTEGER(0..15),        -- guess: only 0 seen
-    num-rlc-status-pdus         INTEGER(0..15),
-    skip4                       BIT STRING(SIZE(14)),
-    rlc-start-sn                INTEGER(0..262143)
+
+    skip7                  OCTET STRING(SIZE(10)),
+
+    first-packet-pdcp-header FIRST-PACKET-PDCP-HEADER,
+    first-packet-rlc-header FIRST-PACKET-RLC-HEADER,
+    last-packet-pdcp-header LAST-PACKET-PDCP-HEADER,
+    last-packet-rlc-header LAST-PACKET-RLC-HEADER,
+
+    remaining-bytes-last-pkt  INTEGER(0..4095),
+    skip8                   BIT STRING(SIZE(20))
+}
+FIRST-PACKET-PDCP-HEADER ::= SEQUENCE
+{
+    skip0 BIT STRING(SIZE(6)),
+    sn-18bits INTEGER(0..262143)
+}
+FIRST-PACKET-RLC-HEADER ::= SEQUENCE
+{
+    skip0 BIT STRING(SIZE(6)),
+    sn-18bits INTEGER(0..262143),
+    un-decoded OCTET STRING(SIZE(2))
+}
+LAST-PACKET-PDCP-HEADER ::= SEQUENCE
+{
+    skip0 BIT STRING(SIZE(6)),
+    sn-18bits INTEGER(0..262143)
+}
+LAST-PACKET-RLC-HEADER ::= SEQUENCE
+{
+    skip0 BIT STRING(SIZE(6)),
+    sn-18bits INTEGER(0..262143),
+    un-decoded OCTET STRING(SIZE(2))
+}
+
+-- PDU Info -- 
+NR5G-L2-UL-Data-PDU-v196611-PDU-Info ::= SEQUENCE
+{
+    num-packets           INTEGER(0..255),
+    offset                INTEGER(0..255),
+    length             INTEGER(0..255),
+    skip0                OCTET STRING(SIZE(1))
 }
 
 END

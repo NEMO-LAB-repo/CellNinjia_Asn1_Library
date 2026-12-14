@@ -22,7 +22,7 @@ LTE-MAC-Ul-Transport-Block-Sample-H ::=SEQUENCE
     harq-id                           INTEGER (0..255),
 
     skip1                             BIT STRING(SIZE(4)),
-    rnti-type                         Rnti-Type-LTE-MAC-UL-Transport-Block,
+    rnti-type                         Rnti-Type,
 
     sfn                               INTEGER (0..4095),
     sub-fn                            INTEGER (0..15),
@@ -40,7 +40,7 @@ LTE-MAC-Ul-Transport-Block-Sample-H ::=SEQUENCE
 
     hdr-len                           INTEGER (0..255)
 }
-Rnti-Type-LTE-MAC-UL-Transport-Block ::=ENUMERATED
+Rnti-Type ::=ENUMERATED
 {
     c-rnti                          (0),
     sps-rnti                        (1),

@@ -8,7 +8,7 @@ NR5G-MAC-CDRX-Events-Info-S-H ::=SEQUENCE
     number-records             INTEGER(0..255),
 
     skip1                       BIT STRING(SIZE(7)),
-    drx-enable                  INTEGER(0..1),
+    drx-enabled                 INTEGER(0..1),
 
     skip2                       OCTET STRING(SIZE(1)),
     on-duration-time            INTEGER(0..255),
@@ -25,7 +25,7 @@ NR5G-MAC-CDRX-Events-Info-S-H ::=SEQUENCE
     skip7                       OCTET STRING(SIZE(3)),
     long-drx-cycle         INTEGER(0..255),
     skip8                       OCTET STRING(SIZE(1)),
-    short-drx-cycle-enable      INTEGER(0..255),
+    short-drx-cycle-enabled     INTEGER(0..255),
     short-drx-cycle-timer INTEGER(0..255),
     short-drx-cycle        INTEGER(0..255),
     skip9                       OCTET STRING(SIZE(1)),
@@ -43,13 +43,13 @@ NR5G-MAC-CDRX-Events-Info-Record ::=SEQUENCE
     reason                      REASON,
     current-state               Current-State,
 
-    current-ref-count           INTEGER(0..4294967295),
+    current-ref-counft          INTEGER(0..4294967295),
 
     on-duration-start           On-Duration-Start,
     short-cycle-timer           Short-Cycle-Timer,
     last-grant-timer         Last-Grant-Timer,
 
-    active-procedure            INTEGER(0..255),
+    active-procudure            INTEGER(0..255),
     skip3                     OCTET STRING(SIZE(3))
 }
 REASON ::=ENUMERATED
@@ -75,21 +75,21 @@ Current-State ::=ENUMERATED
 On-Duration-Start ::=SEQUENCE
 {
     skip0                       BIT STRING(SIZE(7)),
-    slot                      INTEGER(0..127),
+    slot-number               INTEGER(0..127),
     frame-number            INTEGER(0..1023),
     skip1                       OCTET STRING(SIZE(1))
 }
 Short-Cycle-Timer ::=SEQUENCE
 {
     skip0                       BIT STRING(SIZE(7)),
-    slot                      INTEGER(0..127),
+    slot-number               INTEGER(0..127),
     frame-number            INTEGER(0..1023),
     skip1                      OCTET STRING(SIZE(1))
 }
 Last-Grant-Timer ::=SEQUENCE
 {
     skip0                       BIT STRING(SIZE(7)),
-    slot                      INTEGER(0..127),
+    slot-number               INTEGER(0..127),
     frame-number            INTEGER(0..1023),
     skip1                      OCTET STRING(SIZE(1))
 }
