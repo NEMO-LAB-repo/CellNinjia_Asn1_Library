@@ -21,8 +21,8 @@ NR5G-MAC-DCI-Info-v196617-UL-DCI-Slot-Info ::= SEQUENCE
     skip0           BIT STRING(SIZE(5)),
     numerology      Numerology,
 
-    num-records     INTEGER(0..15),
     skip1           BIT STRING(SIZE(2)),
+    num-records     INTEGER(0..15),  -- bits 10-13 (was read from bits 12-15)
     system-frame-number INTEGER(0..1023)
 }
 Numerology ::=ENUMERATED
@@ -122,8 +122,8 @@ NR5G-MAC-DCI-Info-v196617-DL-DCI-C-TC-CS-Slot-Info ::= SEQUENCE
     skip0           BIT STRING(SIZE(5)),
     numerology      Numerology,
 
-    num-records     INTEGER(0..15),
     skip1           BIT STRING(SIZE(2)),
+    num-records     INTEGER(0..15),  -- bits 10-13 (was read from bits 12-15)
     system-frame-number INTEGER(0..1023)
 }
 NR5G-MAC-DCI-Info-v196617-DL-DCI-C-TC-CS ::= SEQUENCE
@@ -169,8 +169,8 @@ NR5G-MAC-DCI-Info-v196617-DL-DCI-P-RA-SI-Slot-Info ::= SEQUENCE
     skip0           BIT STRING(SIZE(5)),
     numerology      Numerology,
 
-    num-records     INTEGER(0..15),
     skip1           BIT STRING(SIZE(2)),
+    num-records     INTEGER(0..15),  -- bits 10-13 (was read from bits 12-15)
     system-frame-number INTEGER(0..1023)
 }
 

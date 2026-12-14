@@ -13,13 +13,13 @@ NR5G-MAC-DL-TB-Report-Record ::=SEQUENCE
 {
     slot                    INTEGER(0..255),
     skip1                 BIT STRING(SIZE(6)),
-    numerology            Numerology,
+    numerology            Numerology-NR5G-MAC-DL-TB-Report,
     skip2                 BIT STRING(SIZE(6)),
     frame                  INTEGER(0..1023),
     num-ca                INTEGER(0..255),
     skip3                 OCTET STRING(SIZE(3))
 }
-Numerology ::=ENUMERATED
+Numerology-NR5G-MAC-DL-TB-Report ::=ENUMERATED
 {
     unknown0                    (0),        
     n-30khz                       (1),

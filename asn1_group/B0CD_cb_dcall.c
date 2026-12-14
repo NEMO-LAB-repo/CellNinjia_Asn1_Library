@@ -27,7 +27,7 @@ void convert_BW_Class_B0CD(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 1);
 }
 
-void decode_LTE_RRC_Supported_CA_Combos_v41(uint8_t *hex_data, size_t length, int *index)
+void decode_B0CD(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_RRC_Supported_CA_Combos_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -44,7 +44,7 @@ void decode_LTE_RRC_Supported_CA_Combos_v41(uint8_t *hex_data, size_t length, in
     rval_S_H = uper_decode(0, &asn_DEF_LTE_RRC_Supported_CA_Combos_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      DECODE_FAIL_RETURN();
+      exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_RRC_Supported_CA_Combos_S_H, t_S_H); 
 
@@ -70,11 +70,12 @@ void decode_LTE_RRC_Supported_CA_Combos_v41(uint8_t *hex_data, size_t length, in
             rval_bw_class = uper_decode(0, &asn_DEF_LTE_RRC_Supported_CA_Combos_Bw_Class, (void **)&t_BW_Class, hex_data+start_bw_class, bw_class_length, 0, 0);
             if(rval_bw_class.code != RC_OK) {
             printf("rval_bw_class decode error\n");
-            DECODE_FAIL_RETURN();
+            exit(65);
             }
             xer_fprint(stdout, &asn_DEF_LTE_RRC_Supported_CA_Combos_Bw_Class, t_BW_Class);
         }
     }
-    printf("decode success!\n");
+    printf("decode_B0CD over!!!!\n");
+    printf("index=%d\n",*index);
 }
 

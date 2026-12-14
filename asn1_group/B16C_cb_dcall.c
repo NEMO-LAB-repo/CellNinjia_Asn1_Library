@@ -45,7 +45,7 @@ void convert_DL_B16C(uint8_t *hex_data, int *index)
 
 
 
-void decode_LTE_ML1_DCI_Information_Report_v49(uint8_t *hex_data, size_t length, int *index)
+void decode_B16C(uint8_t *hex_data, size_t length, int *index)
 {
     DCIReport_t *t =0;
     asn_dec_rval_t rval; /* Decoder return value  */
@@ -67,7 +67,7 @@ void decode_LTE_ML1_DCI_Information_Report_v49(uint8_t *hex_data, size_t length,
     rval = uper_decode(0, &asn_DEF_DCIReport, (void **)&t, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval.code != RC_OK) {
         printf("rval_S_H decode error\n");
-        DECODE_FAIL_RETURN();
+        exit(65); /* better, EX_DATAERR */
     }
 
     xer_fprint(stdout, &asn_DEF_DCIReport, t);
@@ -85,7 +85,7 @@ void decode_LTE_ML1_DCI_Information_Report_v49(uint8_t *hex_data, size_t length,
         rval1 = uper_decode(0, &asn_DEF_RecordHeader, (void **)&t1, hex_data+temp_start_R_H, R_H_length, 0, 0);
         if(rval1.code != RC_OK) {
             printf("rval_R_H decode error\n");
-            DECODE_FAIL_RETURN();
+            exit(66); /* better, EX_DATAERR */
         }
         xer_fprint(stdout, &asn_DEF_RecordHeader, t1);
 
@@ -103,7 +103,7 @@ void decode_LTE_ML1_DCI_Information_Report_v49(uint8_t *hex_data, size_t length,
             rval2 = uper_decode(0, &asn_DEF_DCIUL, (void **)&t2, hex_data+temp_start_UL, U_L_length, 0, 0);
             if(rval2.code != RC_OK) {
                 printf("rval_UL decode error\n");
-                DECODE_FAIL_RETURN();
+                exit(67); /* better, EX_DATAERR */
             }
             xer_fprint(stdout, &asn_DEF_DCIUL, t2);
         }
@@ -117,10 +117,11 @@ void decode_LTE_ML1_DCI_Information_Report_v49(uint8_t *hex_data, size_t length,
             rval3 = uper_decode(0, &asn_DEF_DCIDL, (void **)&t3, hex_data+temp_start_DL, D_L_length, 0, 0);
             if(rval3.code != RC_OK) {
                 printf("rval_DL decode error\n");
-                DECODE_FAIL_RETURN();
+                exit(68); /* better, EX_DATAERR */
             }
             xer_fprint(stdout, &asn_DEF_DCIDL, t3);
         }
     }
-    printf("decode success!\n");
+    printf("decode_B16C over!!!!\n");
+    printf("index=%d\n",*index);
 }

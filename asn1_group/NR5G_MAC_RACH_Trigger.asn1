@@ -8,7 +8,7 @@ NR5G-MAC-RACH-Trigger-S-H ::= SEQUENCE
     skip0                  OCTET STRING (SIZE(3)),
     num-record              INTEGER (0..255),
 
-    system-time      System-Time,
+    system-time      System-Time-NR5G-MAC-RACH-Trigger,
     c-rnti           INTEGER (0..65535),
     
     skip2                   BIT STRING (SIZE(5)),
@@ -20,7 +20,7 @@ NR5G-MAC-RACH-Trigger-S-H ::= SEQUENCE
     dl-rach-rsrc-present INTEGER (0..255),
     skip3                   OCTET STRING (SIZE(36))
 }
-System-Time ::= SEQUENCE
+System-Time-NR5G-MAC-RACH-Trigger ::= SEQUENCE
 {
     skip1                   BIT STRING (SIZE(2)),
     subframe         INTEGER (0..15),

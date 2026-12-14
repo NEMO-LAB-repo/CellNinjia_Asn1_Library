@@ -14,14 +14,14 @@ NR5G-MAC-UCI-Information-R-H ::= SEQUENCE
 {
     slot                  INTEGER(0..255),
     skip1                 BIT STRING(SIZE(6)),
-    numerology            Numerology,
+    numerology            Numerology-NR5G-MAC-UCI-Information,
 
     skip3                 BIT STRING(SIZE(6)),
     frame                 INTEGER(0..1023),
     num-uci-tx            INTEGER(0..255),
     skip2                 OCTET STRING(SIZE(3))
 }
-Numerology ::=ENUMERATED
+Numerology-NR5G-MAC-UCI-Information ::=ENUMERATED
 {
     unknown0                    (0),        
     n-30khz                       (1),
@@ -32,7 +32,7 @@ Numerology ::=ENUMERATED
 NR5G-MAC-UCI-Information-UCI-H ::= SEQUENCE
 {
     skip1                 BIT STRING(SIZE(5)),
-    channel-type          Channel-Type,
+    channel-type          Channel-Type-NR5G-MAC-UCI-Information,
 
     skip2                 BIT STRING(SIZE(3)),
     total-harq-ack-bits   INTEGER(0..7),
@@ -49,7 +49,7 @@ NR5G-MAC-UCI-Information-UCI-H ::= SEQUENCE
 
     skip5                 OCTET STRING(SIZE(3))
 }
-Channel-Type ::=ENUMERATED
+Channel-Type-NR5G-MAC-UCI-Information ::=ENUMERATED
 {
     unknown0                    (0),        
     pucch-fmt1                   (1),

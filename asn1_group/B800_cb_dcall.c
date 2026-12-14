@@ -70,7 +70,6 @@ void decode_NAS_800_v1(uint8_t *hex_data, size_t length, int *index, int msg_len
 
     fclose(pcap_file);
     printf("Pcap file B800.pcap updated successfully\n");
-    printf("decode success!\n");
 }
 
 

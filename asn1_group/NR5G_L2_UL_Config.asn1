@@ -3,18 +3,27 @@ NR5G-L2-UL-Config DEFINITIONS ::=BEGIN
 NR5G-L2-UL-Config-S-H ::=SEQUENCE
 {
     version                     INTEGER(0..4294967295),
-    meta                        META,
-    skip0                       OCTET STRING(SIZE(27)),
+    meta                        META-NR5G-L2-UL-Config,
+    skip0                       OCTET STRING(SIZE(3)),
+    lte-security-config         LTE-Security-Config-NR5G-L2-UL-Config,   -- guess: same layout as the NR5G block (all zero in the samples)
     nr5g-security-config      NR5G-Security-Config
 }
 
-META ::=SEQUENCE
+META-NR5G-L2-UL-Config ::=SEQUENCE
 {
     skip0                      OCTET STRING(SIZE(1)),
     configured-srb-bitmask    INTEGER(0..3),
     num-rb-logged            INTEGER(0..63),
     skip1                      OCTET STRING(SIZE(2)),
     configured-drb-bitmask    INTEGER(0..255)
+}
+LTE-Security-Config-NR5G-L2-UL-Config ::=SEQUENCE
+{
+    drb-id-bitmask                INTEGER(0..4294967295),
+    drb-cipher-key-index          INTEGER(0..15),
+    drb-cipher-algo               DRB-Cipher-Algo,
+    skip0                         OCTET STRING(SIZE(3)),
+    drb-cipher-key                DRB-Cipher-Key
 }
 NR5G-Security-Config ::=SEQUENCE
 {
@@ -129,16 +138,27 @@ NR5G-L2-UL-Config-RB ::=SEQUENCE
     rb-id                    INTEGER(0..3),
     lcid                   INTEGER(0..63),
     eps-id                  INTEGER(0..15),
-    skip0                   BIT STRING(SIZE(42)),
+    skip0                   BIT STRING(SIZE(16)),
+    rlc-sn-length           RLC-SN-Length-NR5G-L2-UL-Config,   -- guess: bits 26-27, 1 = 12 bit (SRB), 2 = 18 bit (DRB)
+    skip0a                  BIT STRING(SIZE(3)),
+    status-report-required  DRB-IP,                            -- bit 38
+    skip0b                  BIT STRING(SIZE(20)),
     drb-ip                  DRB-IP,
     skip1                   BIT STRING(SIZE(9)),
 
-    poll-bytes            INTEGER(0..4294967295),
+    poll-byte             INTEGER(0..4294967295),
     poll-pdu             INTEGER(0..65535),
     t-poll-retx         INTEGER(0..65535),
     max-retx-threshold  INTEGER(0..65535),
     t-pdcp-discard    INTEGER(0..65535),
     skip2                   OCTET STRING(SIZE(4))
+}
+RLC-SN-Length-NR5G-L2-UL-Config ::=ENUMERATED
+{
+    unknown0                    (0),
+    rLC-SN-12                   (1),
+    rLC-SN-18                   (2),
+    unknown3                    (3)
 }
 DRB-IP ::=ENUMERATED
 {

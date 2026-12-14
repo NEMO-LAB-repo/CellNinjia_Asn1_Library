@@ -8,7 +8,13 @@
 void convert_S_H_B871(uint8_t *hex_data, int *index)
 {
     convert_endianess(hex_data, index, 4);
-    *index+=32;
+    *index+=8;                                   /* meta, 3 spare bytes */
+    convert_endianess(hex_data, index, 4);       /* LTE security: DRB id bitmask */
+    *index+=4;                                   /* LTE security: key index / algo byte */
+    convert_endianess(hex_data, index, 4);       /* LTE security: DRB cipher key */
+    convert_endianess(hex_data, index, 4);
+    convert_endianess(hex_data, index, 4);
+    convert_endianess(hex_data, index, 4);
     convert_endianess(hex_data, index, 4);
     convert_endianess(hex_data, index, 4);
     *index+=4;
@@ -65,6 +71,15 @@ void decode_NR5G_L2_UL_Config_v5(uint8_t *hex_data, size_t length, int *index)
         return;
     }
     xer_fprint(stdout, &asn_DEF_NR5G_L2_UL_Config_S_H, t_S_H);
+    {
+        /* Meta byte 0: submit reason; bytes 2-3 (little-endian) >> 1: config reason */
+        int submit = hex_data[start_S_H + 4];
+        int cfg = (hex_data[start_S_H + 6] | (hex_data[start_S_H + 7] << 8)) >> 1;
+        if (submit == 0) printf("Submit_Reason=RRC_REQ\n"); else printf("Submit_Reason=Unknown(%d)\n", submit);
+        if (cfg == 1) printf("Config_Reason=RECFG\n");
+        else if (cfg == 4) printf("Config_Reason=RELEASE\n");
+        else printf("Config_Reason=Unknown(%d)\n", cfg);
+    }
 
     int num_rb = ((hex_data[start_S_H + 5] &0x3F));
 
@@ -84,5 +99,5 @@ void decode_NR5G_L2_UL_Config_v5(uint8_t *hex_data, size_t length, int *index)
         }
         xer_fprint(stdout, &asn_DEF_NR5G_L2_UL_Config_RB, t_RB);
     }
-    printf("decode success!\n");
+    printf("decode over!!!!\n");
 }

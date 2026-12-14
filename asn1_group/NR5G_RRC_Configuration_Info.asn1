@@ -54,13 +54,13 @@ NR5G-RRC-Configuration-Info-Contiguous-CC-Info ::=SEQUENCE
     band-number                     INTEGER(0..65535),
     
     skip4                           BIT STRING(SIZE(7)),
-    dl-bw-class                     Dl-Bw-Class,
+    dl-bw-class                     Dl-Bw-Class-NR5G-RRC-Configuration-Info,
 
     skip5                           BIT STRING(SIZE(7)),
-    ul-bw-class                     Dl-Bw-Class
+    ul-bw-class                     Dl-Bw-Class-NR5G-RRC-Configuration-Info
 }
 
-Dl-Bw-Class ::=ENUMERATED
+Dl-Bw-Class-NR5G-RRC-Configuration-Info ::=ENUMERATED
 {
     unknown0                        (0),
     nr5g-rrc-bwc-a                  (1)

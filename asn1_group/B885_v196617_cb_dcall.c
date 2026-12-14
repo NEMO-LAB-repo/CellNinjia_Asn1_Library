@@ -120,16 +120,21 @@ void decode_NR5G_MAC_DCI_Info_v196617(uint8_t *hex_data, size_t length, int *ind
             printf("rval_UL_DCI_Slot_Info decode error\n");
         }
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_UL_DCI_Slot_Info, t_UL_DCI_Slot_Info);
-
-        int start_UL_DCI = *index;
-        convert_UL_DCI_B885_v196617(hex_data, index);
-        int UL_DCI_length = *index - start_UL_DCI;
-        rval_UL_DCI = uper_decode(0, &asn_DEF_NR5G_MAC_DCI_Info_v196617_UL_DCI, (void **)&t_UL_DCI, hex_data + start_UL_DCI, UL_DCI_length, 0, 0);
-        if (rval_UL_DCI.code != RC_OK)
+        /* one slot can carry several DCIs: Num Records of the slot info */
+        int n_UL_DCI = (rval_UL_DCI_Slot_Info.code == RC_OK && t_UL_DCI_Slot_Info) ? (int)t_UL_DCI_Slot_Info->num_records : 1;
+        for(int j=0;j<n_UL_DCI;j++)
         {
-            printf("rval_UL_DCI decode error\n");
+
+            int start_UL_DCI = *index;
+            convert_UL_DCI_B885_v196617(hex_data, index);
+            int UL_DCI_length = *index - start_UL_DCI;
+            rval_UL_DCI = uper_decode(0, &asn_DEF_NR5G_MAC_DCI_Info_v196617_UL_DCI, (void **)&t_UL_DCI, hex_data + start_UL_DCI, UL_DCI_length, 0, 0);
+            if (rval_UL_DCI.code != RC_OK)
+            {
+                printf("rval_UL_DCI decode error\n");
+            }
+            xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_UL_DCI, t_UL_DCI);
         }
-        xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_UL_DCI, t_UL_DCI);
     }
 
     for(int i=0;i<num_dl_dci_c_tc_cs;i++)
@@ -144,17 +149,22 @@ void decode_NR5G_MAC_DCI_Info_v196617(uint8_t *hex_data, size_t length, int *ind
             printf("rval_DL_DCI_C_TC_CS_Slot_Info decode error\n");
         }
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_C_TC_CS_Slot_Info, t_DL_DCI_C_TC_CS_Slot_Info);
-
-        int start_DL_DCI_C_TC_CS = *index;
-        convert_DL_DCI_C_TC_CS_B885_v196617(hex_data, index);
-        int DL_DCI_C_TC_CS_length = *index - start_DL_DCI_C_TC_CS;
-
-        rval_DL_DCI_C_TC_CS = uper_decode(0, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_C_TC_CS, (void **)&t_DL_DCI_C_TC_CS, hex_data + start_DL_DCI_C_TC_CS, DL_DCI_C_TC_CS_length, 0, 0);
-        if (rval_DL_DCI_C_TC_CS.code != RC_OK)
+        /* one slot can carry several DCIs: Num Records of the slot info */
+        int n_DL_DCI_C_TC_CS = (rval_DL_DCI_C_TC_CS_Slot_Info.code == RC_OK && t_DL_DCI_C_TC_CS_Slot_Info) ? (int)t_DL_DCI_C_TC_CS_Slot_Info->num_records : 1;
+        for(int j=0;j<n_DL_DCI_C_TC_CS;j++)
         {
-            printf("rval_DL_DCI_C_TC_CS decode error\n");
+
+            int start_DL_DCI_C_TC_CS = *index;
+            convert_DL_DCI_C_TC_CS_B885_v196617(hex_data, index);
+            int DL_DCI_C_TC_CS_length = *index - start_DL_DCI_C_TC_CS;
+
+            rval_DL_DCI_C_TC_CS = uper_decode(0, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_C_TC_CS, (void **)&t_DL_DCI_C_TC_CS, hex_data + start_DL_DCI_C_TC_CS, DL_DCI_C_TC_CS_length, 0, 0);
+            if (rval_DL_DCI_C_TC_CS.code != RC_OK)
+            {
+                printf("rval_DL_DCI_C_TC_CS decode error\n");
+            }
+            xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_C_TC_CS, t_DL_DCI_C_TC_CS);
         }
-        xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_C_TC_CS, t_DL_DCI_C_TC_CS);
     }
 
     for(int i=0;i<num_dl_dci_p_ra_si;i++)
@@ -169,18 +179,23 @@ void decode_NR5G_MAC_DCI_Info_v196617(uint8_t *hex_data, size_t length, int *ind
             printf("rval_DL_DCI_P_RA_SI_Slot_Info decode error\n");
         }
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_P_RA_SI_Slot_Info, t_DL_DCI_P_RA_SI_Slot_Info);
-
-        int start_DL_DCI_P_RA_SI = *index;
-        convert_DL_DCI_P_RA_SI_B885_v196617(hex_data, index);
-        int DL_DCI_P_RA_SI_length = *index - start_DL_DCI_P_RA_SI;
-
-        rval_DL_DCI_P_RA_SI = uper_decode(0, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_P_RA_SI, (void **)&t_DL_DCI_P_RA_SI, hex_data + start_DL_DCI_P_RA_SI, DL_DCI_P_RA_SI_length, 0, 0);
-        if (rval_DL_DCI_P_RA_SI.code != RC_OK)
+        /* one slot can carry several DCIs: Num Records of the slot info */
+        int n_DL_DCI_P_RA_SI = (rval_DL_DCI_P_RA_SI_Slot_Info.code == RC_OK && t_DL_DCI_P_RA_SI_Slot_Info) ? (int)t_DL_DCI_P_RA_SI_Slot_Info->num_records : 1;
+        for(int j=0;j<n_DL_DCI_P_RA_SI;j++)
         {
-            printf("rval_DL_DCI_P_RA_SI decode error\n");
+
+            int start_DL_DCI_P_RA_SI = *index;
+            convert_DL_DCI_P_RA_SI_B885_v196617(hex_data, index);
+            int DL_DCI_P_RA_SI_length = *index - start_DL_DCI_P_RA_SI;
+
+            rval_DL_DCI_P_RA_SI = uper_decode(0, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_P_RA_SI, (void **)&t_DL_DCI_P_RA_SI, hex_data + start_DL_DCI_P_RA_SI, DL_DCI_P_RA_SI_length, 0, 0);
+            if (rval_DL_DCI_P_RA_SI.code != RC_OK)
+            {
+                printf("rval_DL_DCI_P_RA_SI decode error\n");
+            }
+            xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_P_RA_SI, t_DL_DCI_P_RA_SI);
         }
-        xer_fprint(stdout, &asn_DEF_NR5G_MAC_DCI_Info_v196617_DL_DCI_P_RA_SI, t_DL_DCI_P_RA_SI);
     }
 
-    printf("decode success!\n");
+    printf("decode_B885_v196617 over!!!\n");
 }

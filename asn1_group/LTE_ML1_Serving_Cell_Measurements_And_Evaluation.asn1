@@ -26,17 +26,18 @@ LTE-ML1-Serving-Cell-Measurements-And-Evaluation-S-H ::=SEQUENCE
 
     skip6                                                   BIT STRING(SIZE(12)),
     measured-rssi                                           INTEGER(0..1023),--need process
-    skip7                                                   BIT STRING(SIZE(4)),
-    p-max                                                   INTEGER(0..63),
+    skip7                                                   BIT STRING(SIZE(10)),
 
-    skip8                                                   OCTET STRING(SIZE(2)),
-
+    -- bytes 28-32 as one 40-bit little-endian word (positions checked on 100 validation samples):
+    -- Qrxlevmin bits 0-5, P Max bits 6-12, Max UE Tx Power bits 13-18, Srxlev bits 19-25 (all raw, see B17F_cb_dcall.c)
     s-non-intra-search                                      INTEGER(0..7),
     s-intra-search                                          INTEGER(0..63),
     consecutive-drx-cycles                                  INTEGER(0..1),
     skip9                                                   BIT STRING(SIZE(4)),
-    srxlev                                                  INTEGER(0..127),--need process
-    skip10                                                  BIT STRING(SIZE(3)),
+    srxlev                                                  INTEGER(0..127),--need process: dB = raw - 30
+    max-ue-tx-power                                         INTEGER(0..63),--need process: dBm = raw - 30
+    p-max                                                   INTEGER(0..127),--need process: dBm = raw - 30
+    qrxlevmin                                               INTEGER(0..63),--need process: dBm = (raw - 70) * 2
 
     skip11                                                  BIT STRING(SIZE(7)),
     measurement-rules                                       Measurement-rules,
@@ -65,7 +66,14 @@ Measurement-rules ::=ENUMERATED
     unknown6                                                (6),
     unknown7                                                (7),
     unknown8                                                (8),
-    unknown9                                                (9)
+    unknown9                                                (9),
+    -- 4-bit field: values 10..15 were a decode error (15 seen in Canada 2026-12-09 logs)
+    unknown10                                               (10),
+    unknown11                                               (11),
+    unknown12                                               (12),
+    unknown13                                               (13),
+    unknown14                                               (14),
+    unknown15                                               (15)
 }
 
 Measurement-rules-updated ::=ENUMERATED

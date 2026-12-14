@@ -14,7 +14,7 @@ void convert_S_H_B1B2(uint8_t *hex_data, int *index)
 }
 
 
-void decode_LTE_ML1_Common_DC_Offset_v49(uint8_t *hex_data, size_t length, int *index)
+void decode_B1B2(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Common_DC_Offset_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -27,7 +27,7 @@ void decode_LTE_ML1_Common_DC_Offset_v49(uint8_t *hex_data, size_t length, int *
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_Common_DC_Offset_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      DECODE_FAIL_RETURN();
+      exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Common_DC_Offset_S_H, t_S_H); 
 

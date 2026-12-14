@@ -20,7 +20,7 @@ void convert_Record_B12A(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 4);
 }
 
-void decode_LTE_LL1_PCFICH_Decoding_Results_v161(uint8_t *hex_data, size_t length, int *index)
+void decode_B12A(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_LL1_PCFICH_Decoding_Results_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -35,7 +35,7 @@ void decode_LTE_LL1_PCFICH_Decoding_Results_v161(uint8_t *hex_data, size_t lengt
     rval_S_H = uper_decode(0, &asn_DEF_LTE_LL1_PCFICH_Decoding_Results_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      DECODE_FAIL_RETURN();
+      exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_LL1_PCFICH_Decoding_Results_S_H, t_S_H); 
 
@@ -51,9 +51,10 @@ void decode_LTE_LL1_PCFICH_Decoding_Results_v161(uint8_t *hex_data, size_t lengt
         rval_Record = uper_decode(0, &asn_DEF_LTE_LL1_PCFICH_Decoding_Results_Record, (void **)&t_Record, hex_data+start_record, Record_length, 0, 0);
         if(rval_Record.code != RC_OK) {
             printf("rval_Record decode error\n");
-            DECODE_FAIL_RETURN();
+            exit(65);
         }
         xer_fprint(stdout, &asn_DEF_LTE_LL1_PCFICH_Decoding_Results_Record, t_Record);   
     }
-    printf("decode success!\n");
+    printf("decode_B0CD over!!!!\n");
+    printf("index=%d\n",*index);
 }

@@ -56,17 +56,26 @@ void convert_pkt_11_layer_B181(uint8_t *hex_data, int *index)
 
 void convert_pkt_11_layer_cell_B181(uint8_t *hex_data, int *index)
 {
-    //1-4
+    //1-4: qoffset / rssi-inst / srxlev / pci
     convert_endianess(hex_data, index, 4);
-    //5-10
-    *index+=6;
-    //11-12
+    //5-8: rsrq-average / rsrp-inst / rsrp-average
+    convert_endianess(hex_data, index, 4);
+    //9-10: rsrq-inst
+    convert_endianess(hex_data, index, 2);
+    //11-12: treselection
     convert_endianess(hex_data, index, 2);
     //13-16
     *index+=4;
 }
 
-void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_data, size_t length, int *index)
+/* 3GPP 36.331 Q-OffsetRange: index 0..30 = dB-24 ... dB24 (index 15 = 0 dB) */
+static int q_offset_range_db_B181(int idx)
+{
+    static const int tab[31] = {-24,-22,-20,-18,-16,-14,-12,-10,-8,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,8,10,12,14,16,18,20,22,24};
+    return (idx >= 0 && idx < 31) ? tab[idx] : 9999;
+}
+
+void decode_B181(uint8_t *hex_data, size_t length, int *index)
 {
     LTE_ML1_Intra_Frequency_Cell_Reselection_S_H_t  *t_S_H = 0;
     asn_dec_rval_t rval_S_H;
@@ -91,7 +100,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      DECODE_FAIL_RETURN();
+      exit(65);
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_S_H, t_S_H); 
 
@@ -109,7 +118,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
         rval_Payload_H = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_H, (void **)&t_Payload_H, hex_data+start_Payload_H, Payload_length, 0, 0);
         if(rval_Payload_H.code != RC_OK) {
             printf("rval_Payload_H decode error\n");
-            DECODE_FAIL_RETURN();
+            exit(65);
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_H, t_Payload_H); 
 
@@ -125,7 +134,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                 rval_pkt_10 = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_10, (void **)&t_pkt_10, hex_data+start_pkt_10, pkt_10_length, 0, 0);
                 if(rval_pkt_10.code != RC_OK) {
                     printf("rval_pkt_10 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_10, t_pkt_10);
                 break; 
@@ -138,7 +147,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                 rval_pkt_5 = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_5, (void **)&t_pkt_5, hex_data+start_pkt_5, pkt_5_length, 0, 0);
                 if(rval_pkt_5.code != RC_OK) {
                     printf("rval_pkt_5 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_5, t_pkt_5); 
                 break;
@@ -151,7 +160,7 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                 rval_pkt_11 = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11, (void **)&t_pkt_11, hex_data+start_pkt_11, pkt_11_length, 0, 0);
                 if(rval_pkt_11.code != RC_OK) {
                     printf("rval_pkt_11 decode error\n");
-                    DECODE_FAIL_RETURN();
+                    exit(65);
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11, t_pkt_11); 
 
@@ -169,9 +178,11 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
                     rval_pkt_11_layer = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer, (void **)&t_pkt_11_layer, hex_data+start_pkt_11_layers, pkt_11_layer_length, 0, 0);
                     if(rval_pkt_11_layer.code != RC_OK) {
                         printf("rval_pkt_11_layer decode error\n");
-                        DECODE_FAIL_RETURN();
+                        exit(65);
                     }
                     xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer, t_pkt_11_layer); 
+                    /* qoffset-frequency is a Q-OffsetRange index; QXDM prints it in dB (index 15 -> 0, 19 -> 4 in the validation set) */
+                    printf("Qoffset_Frequency_dB = %d\n", q_offset_range_db_B181(hex_data[start_pkt_11_layers+4] >> 3));
 
                     //get num of cells
 
@@ -180,16 +191,23 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
 
                     for(int k=0;k<num_of_cells;k++)
                     {
-                        printf("cell : [%d]\n");
+                        printf("cell : [%d]\n", k);
                         int start_pkt_11_layers_cell = *index;
                         convert_pkt_11_layer_cell_B181(hex_data, index);
                         int pkt_11_layer_cell_length = *index-start_pkt_11_layers_cell;
                         rval_pkt_11_layer_cell = uper_decode(0, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer_cell, (void **)&t_pkt_11_layer_cell, hex_data+start_pkt_11_layers_cell, pkt_11_layer_cell_length, 0, 0);
                         if(rval_pkt_11_layer_cell.code != RC_OK) {
                             printf("rval_pkt_11_layer_cell decode error\n");
-                            DECODE_FAIL_RETURN();
+                            exit(65);
                         }
                         xer_fprint(stdout, &asn_DEF_LTE_ML1_Intra_Frequency_Cell_Reselection_pkt_11_layer_cell, t_pkt_11_layer_cell); 
+                        printf("Srxlev = %ld\n", t_pkt_11_layer_cell->srxlev - 30);
+                        printf("RSSI_Inst = %f\n", t_pkt_11_layer_cell->rssi_inst / 16.0 - 140);
+                        printf("Qoffset_dB = %d\n", q_offset_range_db_B181((int)t_pkt_11_layer_cell->qoffset));
+                        printf("RSRP_Average = %f\n", t_pkt_11_layer_cell->rsrp_average / 16.0 - 140);
+                        printf("RSRP_Inst = %f\n", t_pkt_11_layer_cell->rsrp_inst / 16.0 - 140);
+                        printf("RSRQ_Average = %f\n", t_pkt_11_layer_cell->rsrq_average / 16.0 - 30);
+                        printf("RSRQ_Inst = %f\n", t_pkt_11_layer_cell->rsrq_inst / 16.0 - 30);
                     }
                 }
                 break;
@@ -201,5 +219,5 @@ void decode_LTE_ML1_Intra_Frequency_Cell_Reselection_Payload_v1(uint8_t *hex_dat
             }
         }
     }
-    printf("decode success!\n");
+    printf("decode_B181 over!!!!\n");
 }

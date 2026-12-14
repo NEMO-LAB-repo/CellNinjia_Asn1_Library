@@ -16,7 +16,7 @@ NumInfoMetaHeaderStructure ::= SEQUENCE
 {
     duplexmode              DuplexMode,
     skip1                   INTEGER (0..15),
-    numofrecords            INTEGER (0..31),
+    number-of-records            INTEGER (0..31),
     subframecfg             INTEGER (0..15),
     skip2                   INTEGER (0..3)
 }
@@ -47,12 +47,12 @@ TpcDciRntiType ::= ENUMERATED
 DCIUL ::= SEQUENCE
 {
     kofdci0                  INTEGER(0..7),
-    ulinedxdai               INTEGER(0..3),
+    ul-index-dai               INTEGER(0..3),
     cellIndex                CELLINDEX,
     tpc                      INTEGER(0..3),
     harqid                   INTEGER(0..7),
     ndi                      INTEGER(0..1),
-    rntitype                 INTEGER(0..7),
+    rntitype                 RntiType-UL-B16C,
 
     tbsindex                 INTEGER(0..63),
     mcsindex                 INTEGER(0..31),
@@ -60,9 +60,9 @@ DCIUL ::= SEQUENCE
     skip5                    INTEGER(0..7),
 
     resourceallocationtype   INTEGER(0..1),
-    srsquest                 SRSQUEST,
+    srs-request                 SRSQUEST,
     cqirequest               INTEGER(0..7),
-    modulationtype           ModulationType,
+    modulationtype           ModulationType-LTE-ML1-DCI-Information-Report,
 
     numberofresourceblocks   INTEGER(0..63),
     startofresourceblock     INTEGER(0..127),
@@ -99,7 +99,7 @@ SRSQUEST ::= ENUMERATED
     no          (0),
     unknown     (1)
 }
-ModulationType ::= ENUMERATED
+ModulationType-LTE-ML1-DCI-Information-Report ::= ENUMERATED
 {
     unknown0    (0),
     qpsk        (1),
@@ -119,18 +119,29 @@ HOPPINGFLAG ::= ENUMERATED
 DCIDL ::= SEQUENCE
 {
     rntitype            RntiType,
-    dlggregationlevel   INTEGER(0..1),
-    dlsearchspace       INTEGER(0..1),
-    dldai               INTEGER(0..1),
+    aggregationlevel    INTEGER(0..1),
+    searchspace         INTEGER(0..1),
+    dai               INTEGER(0..1),
     skip12              BIT STRING(SIZE (1)),
-    dlgranttpccmd       INTEGER(0..3),
-    numacknackbits      INTEGER(0..3),
+    dl-grant-tpc-command       INTEGER(0..3),
+    num-ack-nak-bits      INTEGER(0..3),
     dlgrantformattype   DlGrantFormatType,
     skip13              BIT STRING(SIZE (2)),
     dlgrantcellindex    DlGrantCellIndex,
     
     dlgrantncce         INTEGER(0..255),
     skip14              OCTET STRING (SIZE (5))
+}
+RntiType-UL-B16C ::= ENUMERATED
+{
+    crnti      (0),
+    unknown1   (1),
+    unknown2   (2),
+    unknown3   (3),
+    unknown4   (4),
+    unknown5   (5),
+    unknown6   (6),
+    unknown7   (7)
 }
 RntiType ::= ENUMERATED
 {
