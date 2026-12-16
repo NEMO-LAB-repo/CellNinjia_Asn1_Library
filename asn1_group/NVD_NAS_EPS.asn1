@@ -1,0 +1,438 @@
+NVD-NAS-EPS DEFINITIONS ::= BEGIN
+
+-- Hand-written for the LTE NAS plain OTA log packets 0xB0E2/0xB0E3 (ESM incoming/outgoing) and
+-- 0xB0EC/0xB0ED (EMM incoming/outgoing), version 1, and the security protected NAS packets 0xB0E1/0xB0EA/0xB0EB v1
+-- (raw NAS octets + security header + the inner plain EMM message when it is not ciphered).  The packet body after the 4-byte header is a NAS
+-- message as sent over the air (TS 24.301, big-endian bit fields), so the C decoder hands the octets to
+-- uper_decode() as they are; values that need BCD or swapped-BCD conversion (digits, time, time zone)
+-- are converted in C first and re-encoded for the types marked "decoded".  Every optional IE is printed as
+-- Iei [+ Len/LenE] + its contents type(s); IEs and messages without a breakdown are printed as Raw.
+
+-- Log packet header: version, then the NAS release the UE implements (major.minor.patch)
+NVD-NAS-Hdr ::= SEQUENCE
+{
+    version INTEGER (0..255),
+    release-major INTEGER (0..255),
+    release-minor INTEGER (0..255),
+    release-patch INTEGER (0..255)
+}
+
+-- Direction, fixed by the log code (0xB0E2/0xB0EC = 1, 0xB0E3/0xB0ED = 0)
+NVD-NAS-Dir ::= SEQUENCE
+{
+    direction INTEGER (0..1)  -- 0=UE to Network, 1=Network to UE
+}
+
+-- TS 24.301 9.3.1 / 24.007 11.2.3.1.1: first octet of an EMM message
+NVD-NAS-EmmHdr ::= SEQUENCE
+{
+    security-header-type INTEGER (0..15),  -- 0=plain NAS message, 1=integrity protected, 2=integrity protected and ciphered, 3/4=... with new EPS security context, 12=security header for the SERVICE REQUEST message
+    protocol-discriminator INTEGER (0..15)  -- 7=EPS mobility management
+}
+
+-- TS 24.301 9.3.2: first two octets of an ESM message
+NVD-NAS-EsmHdr ::= SEQUENCE
+{
+    eps-bearer-identity INTEGER (0..15),
+    protocol-discriminator INTEGER (0..15),  -- 2=EPS session management
+    procedure-transaction-identity INTEGER (0..255)
+}
+
+-- TS 24.301 9.8: message type
+NVD-NAS-MsgType ::= SEQUENCE
+{
+    message-type INTEGER (0..255)
+}
+
+-- TS 24.301 9.5/9.6: security protected NAS message header (after the first octet)
+NVD-NAS-SecHdr ::= SEQUENCE
+{
+    message-authentication-code OCTET STRING (SIZE(4)),
+    sequence-number INTEGER (0..255)
+}
+
+-- TS 24.301 9.9.3.19: KSI and sequence number (SERVICE REQUEST)
+NVD-NAS-KsiSeq ::= SEQUENCE
+{
+    ksi INTEGER (0..7),
+    sequence-number INTEGER (0..31)
+}
+
+-- TS 24.301 9.9.3.28: short MAC
+NVD-NAS-ShortMac ::= SEQUENCE
+{
+    short-mac-value OCTET STRING (SIZE(2))
+}
+
+-- Information element identifier of an optional IE (for a type 1 IE: the IEI half octet)
+NVD-NAS-Iei ::= SEQUENCE
+{
+    iei INTEGER (0..255)
+}
+
+-- Length octet of an LV/TLV IE
+NVD-NAS-Len ::= SEQUENCE
+{
+    length INTEGER (0..255)
+}
+
+-- Length of a TLV-E IE
+NVD-NAS-LenE ::= SEQUENCE
+{
+    length INTEGER (0..65535)
+}
+
+-- Contents not broken down further (unknown IE, unknown message, PCO container contents)
+NVD-NAS-Raw ::= SEQUENCE
+{
+    value OCTET STRING (SIZE(0..65535))
+}
+
+-- Value half octet of a type 1 IE that is not broken down further
+NVD-NAS-Half ::= SEQUENCE
+{
+    value INTEGER (0..15)
+}
+
+-- TS 24.301 9.9.3.21 NAS key set identifier + 9.9.3.14 EPS update type (TAU REQUEST octet)
+NVD-NAS-NeksiUpdType ::= SEQUENCE
+{
+    tsc INTEGER (0..1),  -- 0=native security context, 1=mapped security context
+    nas-ksi INTEGER (0..7),
+    active-flag INTEGER (0..1),  -- 0=no bearer establishment requested, 1=bearer establishment requested
+    eps-update-type-value INTEGER (0..7)  -- 0=TA updating, 1=combined TA/LA updating, 2=combined TA/LA updating with IMSI attach, 3=periodic updating
+}
+
+-- TS 24.301 9.9.3.13 EPS update result (TAU ACCEPT octet; high half octet is spare)
+NVD-NAS-EpsUpdateResult ::= SEQUENCE
+{
+    spare INTEGER (0..15),
+    spare2 INTEGER (0..1),
+    eps-update-result-value INTEGER (0..7)  -- 0=TA updated, 1=combined TA/LA updated, 4=TA updated and ISR activated, 5=combined TA/LA updated and ISR activated
+}
+
+-- TS 24.301 9.9.3.12 EPS mobile identity, octet 3
+NVD-NAS-IdHdr ::= SEQUENCE
+{
+    identity-digit1 INTEGER (0..15),  -- 0xF for a GUTI
+    odd-even-indicator INTEGER (0..1),  -- 0=even, 1=odd
+    type-of-identity INTEGER (0..7)  -- 1=IMSI, 3=IMEI, 6=GUTI
+}
+
+-- TS 24.008 10.5.1.13 PLMN identity (BCD digits, 0xF = no third MNC digit)
+NVD-NAS-Plmn ::= SEQUENCE
+{
+    mcc-digit2 INTEGER (0..15),
+    mcc-digit1 INTEGER (0..15),
+    mnc-digit3 INTEGER (0..15),
+    mcc-digit3 INTEGER (0..15),
+    mnc-digit2 INTEGER (0..15),
+    mnc-digit1 INTEGER (0..15)
+}
+
+-- TS 24.301 9.9.3.12: rest of a GUTI after the PLMN
+NVD-NAS-GutiTail ::= SEQUENCE
+{
+    mme-group-id INTEGER (0..65535),
+    mme-code INTEGER (0..255),
+    m-tmsi OCTET STRING (SIZE(4))
+}
+
+-- Decimal digits decoded from BCD (IMSI/IMEI digits, emergency number digits)
+NVD-NAS-Digits ::= SEQUENCE
+{
+    digits IA5String (SIZE(0..63))
+}
+
+-- TS 24.008 10.5.7.3 GPRS timer (T3412, T3402, T3423)
+NVD-NAS-GprsTimer ::= SEQUENCE
+{
+    unit INTEGER (0..7),  -- 0=2 seconds, 1=1 minute, 2=decihours, 7=timer deactivated
+    timer-value INTEGER (0..31)
+}
+
+-- TS 24.301 9.9.3.33 tracking area identity list, partial list header
+NVD-NAS-TaiListHdr ::= SEQUENCE
+{
+    spare INTEGER (0..1),
+    type-of-list INTEGER (0..3),  -- 0=one PLMN, non-consecutive TACs; 1=one PLMN, consecutive TACs; 2=TAIs of different PLMNs
+    number-of-elements INTEGER (0..31)  -- number of elements - 1
+}
+
+-- Tracking area code
+NVD-NAS-Tac ::= SEQUENCE
+{
+    tac INTEGER (0..65535)
+}
+
+-- TS 24.301 9.9.2.1 EPS bearer context status (1=BEARER CONTEXT-ACTIVE)
+NVD-NAS-BearerStatus ::= SEQUENCE
+{
+    ebi-7 INTEGER (0..1),
+    ebi-6 INTEGER (0..1),
+    ebi-5 INTEGER (0..1),
+    ebi-4 INTEGER (0..1),
+    ebi-3 INTEGER (0..1),
+    ebi-2 INTEGER (0..1),
+    ebi-1 INTEGER (0..1),
+    ebi-0 INTEGER (0..1),
+    ebi-15 INTEGER (0..1),
+    ebi-14 INTEGER (0..1),
+    ebi-13 INTEGER (0..1),
+    ebi-12 INTEGER (0..1),
+    ebi-11 INTEGER (0..1),
+    ebi-10 INTEGER (0..1),
+    ebi-9 INTEGER (0..1),
+    ebi-8 INTEGER (0..1)
+}
+
+-- TS 24.008 10.5.3.13 emergency number list entry: length + service category
+NVD-NAS-EmergNumHdr ::= SEQUENCE
+{
+    length INTEGER (0..255),
+    spare INTEGER (0..7),
+    mountain-rescue INTEGER (0..1),
+    marine-guard INTEGER (0..1),
+    fire-brigade INTEGER (0..1),
+    ambulance INTEGER (0..1),
+    police INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.12A EPS network feature support, octet 3
+NVD-NAS-EpsNfs1 ::= SEQUENCE
+{
+    cp-ciot INTEGER (0..1),
+    erw-opdn INTEGER (0..1),
+    esrps INTEGER (0..1),
+    cs-lcs INTEGER (0..3),  -- 0=no information, 1=supported, 2=not supported
+    epc-lcs INTEGER (0..1),
+    emc-bs INTEGER (0..1),
+    ims-vops INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.12A EPS network feature support, octet 4
+NVD-NAS-EpsNfs2 ::= SEQUENCE
+{
+    bearers-15 INTEGER (0..1),
+    iwk-n26 INTEGER (0..1),
+    restrict-dcnr INTEGER (0..1),
+    restrict-ec INTEGER (0..1),
+    epco INTEGER (0..1),
+    hc-cp-ciot INTEGER (0..1),
+    s1-u-data INTEGER (0..1),
+    up-ciot INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.34 UE network capability, octet 3
+NVD-NAS-UeNetCap1 ::= SEQUENCE
+{
+    eea0 INTEGER (0..1),
+    eea1 INTEGER (0..1),
+    eea2 INTEGER (0..1),
+    eea3 INTEGER (0..1),
+    eea4 INTEGER (0..1),
+    eea5 INTEGER (0..1),
+    eea6 INTEGER (0..1),
+    eea7 INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.34 UE network capability, octet 4
+NVD-NAS-UeNetCap2 ::= SEQUENCE
+{
+    eia0 INTEGER (0..1),
+    eia1 INTEGER (0..1),
+    eia2 INTEGER (0..1),
+    eia3 INTEGER (0..1),
+    eia4 INTEGER (0..1),
+    eia5 INTEGER (0..1),
+    eia6 INTEGER (0..1),
+    eia7 INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.34 UE network capability, octet 5
+NVD-NAS-UeNetCap3 ::= SEQUENCE
+{
+    uea0 INTEGER (0..1),
+    uea1 INTEGER (0..1),
+    uea2 INTEGER (0..1),
+    uea3 INTEGER (0..1),
+    uea4 INTEGER (0..1),
+    uea5 INTEGER (0..1),
+    uea6 INTEGER (0..1),
+    uea7 INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.34 UE network capability, octet 6
+NVD-NAS-UeNetCap4 ::= SEQUENCE
+{
+    ucs2 INTEGER (0..1),
+    uia1 INTEGER (0..1),
+    uia2 INTEGER (0..1),
+    uia3 INTEGER (0..1),
+    uia4 INTEGER (0..1),
+    uia5 INTEGER (0..1),
+    uia6 INTEGER (0..1),
+    uia7 INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.34 UE network capability, octet 7
+NVD-NAS-UeNetCap5 ::= SEQUENCE
+{
+    prose-dd INTEGER (0..1),
+    prose INTEGER (0..1),
+    h245-ash INTEGER (0..1),
+    acc-csfb INTEGER (0..1),
+    lpp INTEGER (0..1),
+    lcs INTEGER (0..1),
+    srvcc-1x INTEGER (0..1),
+    nf INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.34 UE network capability, octet 8
+NVD-NAS-UeNetCap6 ::= SEQUENCE
+{
+    epco INTEGER (0..1),
+    hc-cp-ciot INTEGER (0..1),
+    erw-opdn INTEGER (0..1),
+    s1-u-data INTEGER (0..1),
+    up-ciot INTEGER (0..1),
+    cp-ciot INTEGER (0..1),
+    prose-relay INTEGER (0..1),
+    prose-dc INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.34 UE network capability, octet 9
+NVD-NAS-UeNetCap7 ::= SEQUENCE
+{
+    bearers-15 INTEGER (0..1),
+    sgc INTEGER (0..1),
+    n1mode INTEGER (0..1),
+    dcnr INTEGER (0..1),
+    cp-backoff INTEGER (0..1),
+    restrict-ec INTEGER (0..1),
+    v2x-pc5 INTEGER (0..1),
+    multiple-drb INTEGER (0..1)
+}
+
+-- TS 24.008 10.5.5.28 voice domain preference and UE usage setting
+NVD-NAS-VoiceDomain ::= SEQUENCE
+{
+    spare INTEGER (0..31),
+    ue-usage-setting INTEGER (0..1),  -- 0=voice centric, 1=data centric
+    voice-domain-preference INTEGER (0..3)  -- 0=CS voice only, 1=IMS PS voice only, 2=CS voice preferred, 3=IMS PS voice preferred
+}
+
+-- TS 24.301 9.9.3.45 GUTI type (value half octet)
+NVD-NAS-GutiType ::= SEQUENCE
+{
+    spare INTEGER (0..7),
+    guti-type INTEGER (0..1)  -- 0=native GUTI, 1=mapped GUTI
+}
+
+-- TS 24.008 10.5.1.15 MS network feature support (value half octet)
+NVD-NAS-MsNfs ::= SEQUENCE
+{
+    spare INTEGER (0..7),
+    extended-periodic-timers INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.53 UE additional security capability (5G-EA0..15, 5G-IA0..15)
+NVD-NAS-UeAddSecCap ::= SEQUENCE
+{
+    nr-ea0 INTEGER (0..1),
+    nr-ea1 INTEGER (0..1),
+    nr-ea2 INTEGER (0..1),
+    nr-ea3 INTEGER (0..1),
+    nr-ea4 INTEGER (0..1),
+    nr-ea5 INTEGER (0..1),
+    nr-ea6 INTEGER (0..1),
+    nr-ea7 INTEGER (0..1),
+    nr-ea8 INTEGER (0..1),
+    nr-ea9 INTEGER (0..1),
+    nr-ea10 INTEGER (0..1),
+    nr-ea11 INTEGER (0..1),
+    nr-ea12 INTEGER (0..1),
+    nr-ea13 INTEGER (0..1),
+    nr-ea14 INTEGER (0..1),
+    nr-ea15 INTEGER (0..1),
+    nr-ia0 INTEGER (0..1),
+    nr-ia1 INTEGER (0..1),
+    nr-ia2 INTEGER (0..1),
+    nr-ia3 INTEGER (0..1),
+    nr-ia4 INTEGER (0..1),
+    nr-ia5 INTEGER (0..1),
+    nr-ia6 INTEGER (0..1),
+    nr-ia7 INTEGER (0..1),
+    nr-ia8 INTEGER (0..1),
+    nr-ia9 INTEGER (0..1),
+    nr-ia10 INTEGER (0..1),
+    nr-ia11 INTEGER (0..1),
+    nr-ia12 INTEGER (0..1),
+    nr-ia13 INTEGER (0..1),
+    nr-ia14 INTEGER (0..1),
+    nr-ia15 INTEGER (0..1)
+}
+
+-- TS 24.301 9.9.3.54 UE status
+NVD-NAS-UeStatus ::= SEQUENCE
+{
+    spare INTEGER (0..63),
+    n1-mode-reg INTEGER (0..1),
+    s1-mode-reg INTEGER (0..1)
+}
+
+-- TS 24.008 10.5.3.8 time zone, decoded from the swapped BCD octet
+NVD-NAS-TimeZone ::= SEQUENCE
+{
+    sign INTEGER (0..1),  -- 0=+, 1=-
+    quarter-hours INTEGER (0..127)  -- offset from GMT in units of 15 minutes
+}
+
+-- TS 24.008 10.5.3.9 universal time (decoded from swapped BCD)
+NVD-NAS-UniversalTime ::= SEQUENCE
+{
+    year INTEGER (0..255),  -- two digits
+    month INTEGER (0..255),
+    day INTEGER (0..255),
+    hour INTEGER (0..255),
+    minute INTEGER (0..255),
+    second INTEGER (0..255)
+}
+
+-- TS 24.301 9.9.4.2 APN aggregate maximum bit rate, octets 3-4 (coded values)
+NVD-NAS-ApnAmbr ::= SEQUENCE
+{
+    apn-ambr-dl INTEGER (0..255),
+    apn-ambr-ul INTEGER (0..255)
+}
+
+-- TS 24.301 9.9.4.2 APN-AMBR octets 5-6 (extended)
+NVD-NAS-ApnAmbrExt ::= SEQUENCE
+{
+    apn-ambr-dl-ext INTEGER (0..255),
+    apn-ambr-ul-ext INTEGER (0..255)
+}
+
+-- TS 24.301 9.9.4.2 APN-AMBR octets 7-8 (extended-2)
+NVD-NAS-ApnAmbrExt2 ::= SEQUENCE
+{
+    apn-ambr-dl-ext2 INTEGER (0..255),
+    apn-ambr-ul-ext2 INTEGER (0..255)
+}
+
+-- TS 24.008 10.5.6.3 protocol configuration options, octet 3
+NVD-NAS-PcoHdr ::= SEQUENCE
+{
+    ext INTEGER (0..1),
+    spare INTEGER (0..15),
+    configuration-protocol INTEGER (0..7)  -- 0=PPP for use with IP PDP type
+}
+
+-- TS 24.008 10.5.6.3 protocol/container identifier + length
+NVD-NAS-PcoItem ::= SEQUENCE
+{
+    protocol-id INTEGER (0..65535),  -- 0xFF00-0xFFFF=operator specific use
+    length INTEGER (0..255)
+}
+
+END

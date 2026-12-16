@@ -1,0 +1,90 @@
+NVD-B092-v1 DEFINITIONS ::= BEGIN
+
+-- Hand-written for LTE RLC UL AM All PDU (0xB092) version 1, subpacket 70 ("RLCUL PDU") version 4.
+-- Log fields are little-endian: the C decoder byte-reverses each multi-byte word before uper_decode.
+-- The RLC header bytes copied into the log (logged_bytes) are big-endian bit fields (TS 36.322) and are
+-- decoded as they are (no byte reversal); LI / NACK entries are re-aligned to a byte boundary first.
+
+NVD-B092-v1-Hdr ::= SEQUENCE
+{
+    version INTEGER (0..255),
+    number-of-subpackets INTEGER (0..255),
+    skip0 OCTET STRING (SIZE(2))
+}
+
+NVD-B092-v1-SubHdr ::= SEQUENCE
+{
+    subpacket-id INTEGER (0..255),  -- 70=RLCUL PDU
+    subpacket-version INTEGER (0..255),
+    subpacket-size INTEGER (0..65535)
+}
+
+NVD-B092-v1-RB ::= SEQUENCE
+{
+    rb-cfg-idx INTEGER (0..255),
+    rb-mode INTEGER (0..255),  -- 1=AM
+    sn-length INTEGER (0..255),  -- bits
+    skip0 OCTET STRING (SIZE(1)),
+    enabled-pdu-log-packets INTEGER (0..65535),
+    vt-a INTEGER (0..65535),
+    vt-s INTEGER (0..65535),
+    pdu-without-poll INTEGER (0..65535),
+    byte-without-poll INTEGER (0..4294967295),
+    poll-sn INTEGER (0..65535),
+    number-of-pdus INTEGER (0..65535)
+}
+
+NVD-B092-v1-PDU ::= SEQUENCE
+{
+    reserved-fn INTEGER (0..3),
+    sys-fn INTEGER (0..1023),
+    sub-fn INTEGER (0..15),
+    pdu-bytes INTEGER (0..65535),
+    logged-bytes INTEGER (0..65535),
+    skip0 OCTET STRING (SIZE(1))
+}
+
+NVD-B092-v1-DataHdr ::= SEQUENCE
+{
+    d-c INTEGER (0..1),
+    rf INTEGER (0..1),
+    p INTEGER (0..1),
+    fi INTEGER (0..3),
+    e INTEGER (0..1),
+    sn INTEGER (0..1023)
+}
+
+NVD-B092-v1-LsfSo ::= SEQUENCE
+{
+    lsf INTEGER (0..1),
+    so INTEGER (0..32767)
+}
+
+NVD-B092-v1-Li ::= SEQUENCE
+{
+    e1 INTEGER (0..1),
+    li INTEGER (0..2047)
+}
+
+NVD-B092-v1-CtrlHdr ::= SEQUENCE
+{
+    d-c INTEGER (0..1),
+    cpt INTEGER (0..7),  -- 0=STATUS
+    ack-sn INTEGER (0..1023),
+    e1 INTEGER (0..1)
+}
+
+NVD-B092-v1-Nack ::= SEQUENCE
+{
+    nack-sn INTEGER (0..1023),
+    e1 INTEGER (0..1),
+    e2 INTEGER (0..1)
+}
+
+NVD-B092-v1-So ::= SEQUENCE
+{
+    so-start INTEGER (0..32767),
+    so-end INTEGER (0..32767)  -- 32767=END_OF_PDU
+}
+
+END

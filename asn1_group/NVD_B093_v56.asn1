@@ -1,0 +1,52 @@
+NVD-B093-v56 DEFINITIONS ::= BEGIN
+
+-- Hand-written for LTE RLC UL AM Control PDU (0xB093) version 56.
+-- Log fields are little-endian: the C decoder byte-reverses each multi-byte word before uper_decode.
+-- The RLC control PDU bytes copied into the log (Control PDU Size bytes) are big-endian bit fields (TS 36.322 STATUS PDU)
+-- and are decoded as they are; NACK / SO entries are re-aligned to a byte boundary first.
+
+NVD-B093-v56-Hdr ::= SEQUENCE
+{
+    version INTEGER (0..255),
+    skip0 OCTET STRING (SIZE(3)),
+    num-pdus INTEGER (0..65535)
+}
+
+NVD-B093-v56-PDU ::= SEQUENCE
+{
+    rb-cfg-idx INTEGER (0..255),  -- not printed by QXDM
+    sn-length INTEGER (0..255),  -- 2 = 10 bits (the only value in the logs)
+    control-pdu-size INTEGER (0..65535),
+    sub-fn INTEGER (0..255),
+    skip1 INTEGER (0..255),
+    skip2 INTEGER (0..63),
+    sfn INTEGER (0..1023)
+}
+
+NVD-B093-v56-CtrlHdr ::= SEQUENCE
+{
+    d-c INTEGER (0..1),
+    cpt INTEGER (0..7),  -- 0=STATUS
+    ack-sn INTEGER (0..1023),
+    e1 INTEGER (0..1)
+}
+
+NVD-B093-v56-Nack ::= SEQUENCE
+{
+    nack-sn INTEGER (0..1023),
+    e1 INTEGER (0..1),
+    e2 INTEGER (0..1)
+}
+
+NVD-B093-v56-So ::= SEQUENCE
+{
+    so-start INTEGER (0..32767),
+    so-end INTEGER (0..32767)  -- 32767=END_OF_PDU
+}
+
+NVD-B093-v56-Raw ::= SEQUENCE
+{
+    value OCTET STRING (SIZE(0..65535))  -- control PDU bytes that are not a 10-bit-SN STATUS PDU
+}
+
+END

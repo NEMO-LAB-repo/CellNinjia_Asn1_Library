@@ -116,6 +116,179 @@ In [asn1_group/host.c](asn1_group/host.c), add a dispatch entry that maps the lo
 | 34 | LTE ML1 Cell Measurement Results | 0xB196 | 42 (2026-12-11) |
 | 35 | LTE ML1 Common DC Offset | 0xB1B2 | 50 (2026-12-11) |
 | 36 | LTE RRC OTA Packet | 0xB0C0 | packet v30 header (2026-12-11) |
+| 37 | LTE MAC DL Transport Block | 0xB063 | 49 (2026-12-14) |
+| 38 | LTE MAC DL Transport Block | 0xB063 | 50 (2026-12-14) |
+| 39 | LTE RLC DL AM All PDU | 0xB082 | 48 (2026-12-14) |
+| 40 | LTE RLC UL AM All PDU | 0xB092 | 1 (2026-12-14) |
+| 41 | LTE RLC UL AM All PDU | 0xB092 | 56 (2026-12-14) |
+| 42 | LTE RRC Serving Cell Info | 0xB0C2 | 3 (2026-12-14) |
+| 43 | LTE LL1 PDCCH Decoding Results | 0xB130 | 163 (2026-12-14) |
+| 44 | LTE LL1 PUCCH CSF Log | 0xB14D | 162 (2026-12-14) |
+| 45 | LTE LL1 PUCCH CSF Log | 0xB14D | 163 (2026-12-14) |
+| 46 | LTE LL1 PUSCH CSF | 0xB14E | 163 (2026-12-14) |
+| 47 | LTE ML1 Serving Cell Meas Response | 0xB193 | 1 (2026-12-14) |
+| 48 | LTE ML1 Connected Mode Neighbor Meas Req/Resp | 0xB195 | 1 (2026-12-14) |
+| 49 | LTE MAC RACH Trigger | 0xB061 | 1 (2026-12-14) |
+| 50 | LTE MAC RACH Attempt | 0xB062 | 1 (2026-12-14) |
+| 51 | LTE MAC UL Tx Statistics | 0xB067 | 1 (2026-12-14) |
+| 52 | LTE RLC DL Config Log packet | 0xB081 | 49 (2026-12-14) |
+| 53 | LTE RLC DL Config Log packet | 0xB081 | 50 (2026-12-14) |
+| 54 | LTE RLC DL Statistics | 0xB087 | 49 (2026-12-14) |
+| 55 | LTE RLC DL Statistics | 0xB087 | 50 (2026-12-14) |
+| 56 | LTE RLC UL Config Log packet | 0xB091 | 1 (2026-12-14) |
+| 57 | LTE RLC UL Config Log packet | 0xB091 | 59 (2026-12-14) |
+| 58 | LTE RLC UL Statistics | 0xB097 | 1 (2026-12-14) |
+| 59 | LTE RLC UL Statistics | 0xB097 | 56 (2026-12-14) |
+| 60 | LTE PDCP DL Statistics | 0xB0A4 | 51 (2026-12-14) |
+| 61 | LTE PDCP DL Statistics | 0xB0A4 | 52 (2026-12-14) |
+| 62 | LTE PDCP UL Data PDU | 0xB0B1 | 59 (2026-12-14) |
+| 63 | LTE PDCP UL Ctrl PDU | 0xB0B2 | 56 (2026-12-15) |
+| 64 | LTE PDCP UL Statistics | 0xB0B4 | 1 (2026-12-15) |
+| 65 | LTE PDCP UL Statistics | 0xB0B4 | 59 (2026-12-15) |
+| 66 | LTE PDCP UL SRB Integrity Data PDU | 0xB0B5 | 1 (2026-12-15) |
+| 67 | LTE PDCP UL SRB Integrity Data PDU | 0xB0B5 | 56 (2026-12-15) |
+| 68 | LTE LL1 PDSCH Demapper Configuration | 0xB126 | 144 (2026-12-15) |
+| 69 | LTE LL1 PDSCH Demapper Configuration | 0xB126 | 163 (2026-12-15) |
+| 70 | LTE ML1 Connected Mode LTE Intra-Frequency Measurement Results | 0xB179 | 4 (2026-12-15) |
+| 71 | LTE ML1 Connected Mode LTE Intra-Frequency Measurement Results | 0xB179 | 56 (2026-12-15) |
+| 72 | LTE ML1 PUSCH Power Control | 0xB16E | 48 (2026-12-15) |
+| 73 | LTE Grant Manager Dedicated Configuration | 0xB165 | 5 (2026-12-15) |
+| 74 | LTE Grant Manager Common Configuration | 0xB164 | 40 (2026-12-15) |
+| 75 | LTE Downlink Common Configuration | 0xB160 | 2 (2026-12-15) |
+| 76 | LTE Uplink Dedicated Configuration | 0xB163 | 3 (2026-12-15) |
+| 77 | LTE ML1 Coex State Info | 0xB1B9 | 2 (2026-12-15) |
+| 78 | LTE ML1 Inter Frequency Log | 0xB19E | 2 (2026-12-15) |
+| 79 | LTE ML1 Idle Neighbor Cell Measurement Req/Resp | 0xB192 | 1 (2026-12-15) |
+| 80 | LTE ML1 Idle IRAT Measurement Request | 0xB187 | 1 (2026-12-15) |
+| 81 | LTE NAS EMM State | 0xB0EE | 2 (2026-12-15) |
+| 82 | LTE PDCP DL SRB Integrity Data PDU | 0xB0A5 | 1 (2026-12-15) |
+| 83 | LTE PDCP UL Config | 0xB0B0 | 1 (2026-12-15) |
+| 84 | LTE PDCP UL Cipher Data PDU | 0xB0B3 | 1 (2026-12-15) |
+| 85 | LTE RRC MIB Message Log Packet | 0xB0C1 | 2 (2026-12-15) |
+| 86 | LTE NAS ESM Plain OTA Incoming Message | 0xB0E2 | 1 (2026-12-15) |
+| 87 | LTE NAS ESM Plain OTA Outgoing Message | 0xB0E3 | 1 (2026-12-15) |
+| 88 | LTE NAS ESM Bearer Context Info | 0xB0E5 | 1 (2026-12-15) |
+| 89 | LTE NAS EMM Plain OTA Incoming Message | 0xB0EC | 1 (2026-12-15) |
+| 90 | LTE NAS EMM Plain OTA Outgoing Message | 0xB0ED | 1 (2026-12-15) |
+| 91 | LTE RLC UL AM Control PDU | 0xB093 | 56 (2026-12-15) |
+| 92 | LTE NAS ESM Security Protected Outgoing Msg | 0xB0E1 | 1 (2026-12-15) |
+| 93 | LTE NAS ESM Bearer Context State | 0xB0E4 | 1 (2026-12-15) |
+| 94 | LTE NAS EMM Security Protected Incoming Msg | 0xB0EA | 1 (2026-12-15) |
+| 95 | LTE NAS EMM Security Protected Outgoing Msg | 0xB0EB | 1 (2026-12-15) |
+| 96 | LTE ML1 SRS Power Control Report | 0xB171 | 24 (2026-12-15) |
+| 97 | LTE ML1 GSM Measurements | 0xB19D | 1 (2026-12-15) |
+| 98 | LTE ML1 TDD Configuration | 0xB1B0 | 1 (2026-12-15) |
+| 99 | LTE ML1 IRAT NR Meas Results | 0xB1F5 | 1 (2026-12-15) |
+| 100 | LTE MAC Configuration | 0xB060 | 1 (2026-12-15, MobileInsight port) |
+| 101 | LTE MAC UL Buffer Status Internal | 0xB066 | 1 (2026-12-15, MobileInsight port) |
+| 102 | LTE PDCP DL Config | 0xB0A0 | 1 (2026-12-15, MobileInsight port) |
+| 103 | LTE PDCP DL Ctrl PDU | 0xB0A2 | 1 (2026-12-15, MobileInsight port) |
+| 104 | LTE PDCP DL Cipher Data PDU | 0xB0A3 | 1 (2026-12-15, MobileInsight port) |
+| 105 | LTE PHY Serving Cell COM Loop | 0xB121 | 22 (2026-12-15, MobileInsight port) |
+| 106 | LTE PHY Serving Cell COM Loop | 0xB121 | 41 (2026-12-15, MobileInsight port) |
+| 107 | LTE PHY PDSCH Decoding Result | 0xB132 | 24 (2026-12-15, MobileInsight port) |
+| 108 | LTE PHY PDSCH Decoding Result | 0xB132 | 27 (2026-12-15, MobileInsight port) |
+| 109 | LTE PHY PDSCH Decoding Result | 0xB132 | 44 (2026-12-15, MobileInsight port) |
+| 110 | LTE PHY PDSCH Decoding Result | 0xB132 | 105 (2026-12-15, MobileInsight port) |
+| 111 | LTE PHY PDSCH Decoding Result | 0xB132 | 106 (2026-12-15, MobileInsight port) |
+| 112 | LTE PHY PDSCH Decoding Result | 0xB132 | 124 (2026-12-15, MobileInsight port) |
+| 113 | LTE PHY PDSCH Decoding Result | 0xB132 | 125 (2026-12-15, MobileInsight port) |
+| 114 | LTE PHY PDSCH Decoding Result | 0xB132 | 126 (2026-12-15, MobileInsight port) |
+| 115 | LTE PHY PDSCH Decoding Result | 0xB132 | 143 (2026-12-15, MobileInsight port) |
+| 116 | LTE PHY PUCCH Tx Report | 0xB13C | 21 (2026-12-15, MobileInsight port) |
+| 117 | LTE PHY PUCCH Tx Report | 0xB13C | 22 (2026-12-15, MobileInsight port) |
+| 118 | LTE PHY PUCCH Tx Report | 0xB13C | 43 (2026-12-15, MobileInsight port) |
+| 119 | LTE PHY PUCCH Tx Report | 0xB13C | 101 (2026-12-15, MobileInsight port) |
+| 120 | LTE PHY PUCCH Tx Report | 0xB13C | 121 (2026-12-15, MobileInsight port) |
+| 121 | LTE PHY PUCCH Tx Report | 0xB13C | 142 (2026-12-15, MobileInsight port) |
+| 122 | LTE PDCCH PHICH Indication Report | 0xB16B | 5 (2026-12-15, MobileInsight port) |
+| 123 | LTE PDCCH PHICH Indication Report | 0xB16B | 25 (2026-12-15, MobileInsight port) |
+| 124 | LTE PDCCH PHICH Indication Report | 0xB16B | 33 (2026-12-15, MobileInsight port) |
+| 125 | LTE PDCCH PHICH Indication Report | 0xB16B | 34 (2026-12-15, MobileInsight port) |
+| 126 | LTE PDCCH PHICH Indication Report | 0xB16B | 42 (2026-12-15, MobileInsight port) |
+| 127 | LTE PUCCH Power Control | 0xB16F | 4 (2026-12-15, MobileInsight port) |
+| 128 | LTE PUCCH Power Control | 0xB16F | 24 (2026-12-15, MobileInsight port) |
+| 129 | LTE PHY CDMA MEAS | 0xB185 | 1 (2026-12-15, MobileInsight port) |
+| 130 | LTE PHY IRAT MDB | 0xB188 | 1 (2026-12-15, MobileInsight port) |
+| 131 | LTE PHY RLM Report | 0xB18A | 1 (2026-12-15, MobileInsight port) |
+| 132 | LTE PHY System Scan Results | 0xB18E | 2 (2026-12-15, MobileInsight port) |
+| 133 | LTE PHY System Scan Results | 0xB18E | 32 (2026-12-15, MobileInsight port) |
+| 134 | LTE PHY CDRX Events Info | 0xB198 | 1 (2026-12-15, MobileInsight port) |
+| 135 | LTE PHY CDRX Events Info | 0xB198 | 2 (2026-12-15, MobileInsight port) |
+| 136 | LTE PHY BPLMN Cell Request | 0xB1A1 | 4 (2026-12-15, MobileInsight port) |
+| 137 | LTE PHY BPLMN Cell Confirm | 0xB1A2 | 4 (2026-12-15, MobileInsight port) |
+| 138 | LTE NB1 Random Access Request Report | 0xB240 | any — raw only (2026-12-15) |
+| 139 | LTE NB1 Random Access Response Report | 0xB241 | any — raw only (2026-12-15) |
+| 140 | LTE NB1 UE Identification Message Report | 0xB242 | any — raw only (2026-12-15) |
+| 141 | LTE NB1 Contention Resolution Message Report | 0xB243 | any — raw only (2026-12-15) |
+| 142 | LTE NB1 ML1 GM DCI Info | 0xB244 | 3 (2026-12-15, MobileInsight port) |
+| 143 | LTE NB1 ML1 GM TX Report | 0xB245 | 2 (2026-12-15, MobileInsight port) |
+| 144 | LTE NB1 ML1 GM PDSCH STAT Ind | 0xB246 | 2 (2026-12-15, MobileInsight port) |
+| 145 | LTE NB1 ML1 CDRX Events Info | 0xB248 | any — raw only (2026-12-15) |
+| 146 | LTE NB1 ML1 Sum Sys Info | 0xB24B | 1 (2026-12-15, MobileInsight port) |
+| 147 | LTE NB1 ML1 Cell Resel | 0xB24C | 4 (2026-12-15, MobileInsight port) |
+| 148 | LTE NB1 ML1 Serv Cell Meas Response | 0xB24D | any — raw only (2026-12-15) |
+| 149 | LTE NB1 NBR Cell Meas | 0xB24E | any — raw only (2026-12-15) |
+| 150 | LTE NB1 ML1 Search PBCH Decode | 0xB250 | 1 (2026-12-15, MobileInsight port) |
+| 151 | LTE NB1 ML1 DLM Decode Page | 0xB251 | any — raw only (2026-12-15) |
+
+The 2026-12-14 messages (rows 37-48) are decoded by `NVD_<code>_v<version>_cb_dcall.c` (ASN.1 `NVD_<code>_v<version>.asn1`;
+B063 v50 shares `NVD_B063_v49_cb_dcall.c`) and dispatched from the `S_D_V_decode` switch in `host.c` with the 1-byte LTE
+version, bounded by the end of the packet. Log code indexes 128-136. On held-out captures (whole log files left out of
+training) every version matches the QXDM text field by field (100%). Fields that never change in the samples, and so are
+not verified, are listed in `new_version_decoders/lte9_new_messages_20261214/fix_report.md` together with the specs,
+generator, hand-written decoders, verification scripts and the backup of the replaced files.
+
+Rows 49-57 (second 2026-12-14 batch, log code indexes 137-142) are generated the same way and dispatched from the
+`S_D_V_decode` switch with the 1-byte LTE version. Held-out captures: 100% field match against the QXDM text except
+B062 (51/53; one Rach result value never seen in training). Several QXDM renderings of B061/B062 exist in the logs;
+the mapping used for the check, the unverified fields, specs and backups are in
+`new_version_decoders/lte_batch2_20261214/` (`fix_report.md`).
+
+Rows 58-62 (third 2026-12-14 batch, log code indexes 143-145) are generated the same way. Held-out captures: 100% field
+match against the QXDM text for all five versions. B0B1 "Start PDCP Count" is not a field of the packet: QXDM prints
+the PDCP Count of the first LSM record. Fields that are always 0 in the samples (not verified), specs, verification
+scripts and backups are in `new_version_decoders/lte_batch3_20261214/` (`fix_report.md`).
+
+Rows 63-69 (2026-12-15 batch, log code indexes 146-149) are generated the same way. Held-out captures: 100% field
+match against the QXDM text for B0B4, B0B5 and B126. B0B2 v56 occurs only once in all the logs: that packet matches,
+but its NR PDCP STATUS PDU is printed as raw hex (QXDM's fmc / Ack bits breakdown is not reproduced). Details,
+unverified fields, specs and backups are in `new_version_decoders/lte_batch4_20261215/` (`fix_report.md`).
+
+Rows 70-76 (second 2026-12-15 batch, log code indexes 150-155) are generated the same way. Held-out captures: 100% field
+match against the QXDM text. B160, B163, B164 and B165 are bit-packed configuration records with few distinct packets in
+the logs (13, 24, 3 and 27); every field is decoded at its fixed bit position and printed even when its Present/Enable flag
+is 0 (QXDM hides those), and fields whose value never changes in the logs are placed by field order only. Details,
+unverified fields, specs and backups are in `new_version_decoders/lte_batch5_20261215/` (`fix_report.md`).
+
+Rows 77-90 (third 2026-12-15 batch, log code indexes 156-169): the 10 fixed-layout messages are generated the same way.
+The 4 NAS plain OTA messages (0xB0E2/B0E3/B0EC/B0ED) share one hand-written decoder, `NVD_NAS_EPS_cb_dcall.c`
+(ASN.1 module `NVD_NAS_EPS.asn1`): it walks the NAS message as TS 24.301 defines it (EMM / ESM header, security
+header, SERVICE REQUEST, mandatory IEs per message type, then optional IEs by IEI) and prints each IE with its own
+ASN.1 type; IEs and message types without a breakdown are printed as raw octets.  100% field match against the QXDM
+text on all 3,664 captured packets.  Details, unverified fields, specs and backups are in
+`new_version_decoders/lte_batch6_20261215/` (`fix_report.md`).
+
+Rows 91-99 (fourth 2026-12-15 batch, log code indexes 170-178) are messages that are not in the original 99-message
+LTE list but occur in the captured logs.  B0E4, B171, B19D, B1B0 and B1F5 are generated; 0xB093 is hand-written
+(`NVD_B093_v56_cb_dcall.c`, RLC STATUS PDU bit parsing like 0xB092); the security protected NAS packets
+0xB0E1/B0EA/B0EB are added to `NVD_NAS_EPS_cb_dcall.c` (raw NAS octets as QXDM shows them, plus the security header
+and the inner EMM message when it is not ciphered).  100% field match against the QXDM text on all 1,325 captured
+packets.  Details are in `new_version_decoders/lte_batch7_20261215/` (`fix_report.md`).
+
+Rows 100-151 (fifth 2026-12-15 batch, log code indexes 179-209) are the last 31 messages of the 99-message LTE list.
+None of them occurs in our captured logs, so there is no QXDM text to learn from or check against. The 23 decoded
+messages (44 versions) are ported from the MobileInsight 6.0.0 C decoders
+(`mobileinsight-core-6.0.0/dm_collector_c/`: `log_packet.cpp` and the per-message headers such as
+`lte_phy_pdsch_decoding_result.h`): each version is written as a spec and
+generated like the earlier batches (`NVD_<code>_v<version>.asn1` / `_cb_dcall.c`), dispatched from `S_D_V_decode` with
+the 1-byte LTE version, and bounded by the end of the packet. Field names and value texts follow MobileInsight.
+Verification: MobileInsight 6.0.0 itself was built and run on random packets generated from each layout (500 per version
+per seed, 2 seeds) and on the real packets in its sample logs; the compiled decoders match its output on 100% of the field
+values. B0A3 additionally prints the logged PDU bytes, which MobileInsight drops. The few places where MobileInsight's
+output is itself wrong are listed in the report. The 8 NB1 rows marked "raw only" (B240, B241, B242, B243, B248, B24D,
+B24E, B251) have no MobileInsight decoder; `NVD_<code>_v0` prints the version byte and the rest of the payload as hex
+for any version. Details are in `new_version_decoders/lte_batch8_20261215/` (`fix_report.md`).
 
 ### NR5G
 

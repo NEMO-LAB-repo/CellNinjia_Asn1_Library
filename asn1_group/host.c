@@ -173,6 +173,170 @@ int map_index_logcode(int log_index)
             return 0xB139;
         case 127:
             return 0xB992;
+        case 128:
+            return 0xB063;
+        case 129:
+            return 0xB082;
+        case 130:
+            return 0xB092;
+        case 131:
+            return 0xB0C2;
+        case 132:
+            return 0xB130;
+        case 133:
+            return 0xB14D;
+        case 134:
+            return 0xB14E;
+        case 135:
+            return 0xB193;
+        case 136:
+            return 0xB195;
+        case 137:
+            return 0xB061;
+        case 138:
+            return 0xB062;
+        case 139:
+            return 0xB067;
+        case 140:
+            return 0xB081;
+        case 141:
+            return 0xB087;
+        case 142:
+            return 0xB091;
+        case 143:
+            return 0xB097;
+        case 144:
+            return 0xB0A4;
+        case 145:
+            return 0xB0B1;
+        case 146:
+            return 0xB0B2;
+        case 147:
+            return 0xB0B4;
+        case 148:
+            return 0xB0B5;
+        case 149:
+            return 0xB126;
+        case 150:
+            return 0xB179;
+        case 151:
+            return 0xB16E;
+        case 152:
+            return 0xB165;
+        case 153:
+            return 0xB164;
+        case 154:
+            return 0xB160;
+        case 155:
+            return 0xB163;
+        case 156:
+            return 0xB1B9;
+        case 157:
+            return 0xB19E;
+        case 158:
+            return 0xB192;
+        case 159:
+            return 0xB187;
+        case 160:
+            return 0xB0EE;
+        case 161:
+            return 0xB0A5;
+        case 162:
+            return 0xB0B0;
+        case 163:
+            return 0xB0B3;
+        case 164:
+            return 0xB0C1;
+        case 165:
+            return 0xB0E2;
+        case 166:
+            return 0xB0E3;
+        case 167:
+            return 0xB0E5;
+        case 168:
+            return 0xB0EC;
+        case 169:
+            return 0xB0ED;
+        case 170:
+            return 0xB093;
+        case 171:
+            return 0xB0E1;
+        case 172:
+            return 0xB0E4;
+        case 173:
+            return 0xB0EA;
+        case 174:
+            return 0xB0EB;
+        case 175:
+            return 0xB171;
+        case 176:
+            return 0xB19D;
+        case 177:
+            return 0xB1B0;
+        case 178:
+            return 0xB1F5;
+        case 179:
+            return 0xB060;
+        case 180:
+            return 0xB066;
+        case 181:
+            return 0xB0A0;
+        case 182:
+            return 0xB0A2;
+        case 183:
+            return 0xB0A3;
+        case 184:
+            return 0xB121;
+        case 185:
+            return 0xB132;
+        case 186:
+            return 0xB13C;
+        case 187:
+            return 0xB16B;
+        case 188:
+            return 0xB16F;
+        case 189:
+            return 0xB185;
+        case 190:
+            return 0xB188;
+        case 191:
+            return 0xB18A;
+        case 192:
+            return 0xB18E;
+        case 193:
+            return 0xB198;
+        case 194:
+            return 0xB1A1;
+        case 195:
+            return 0xB1A2;
+        case 196:
+            return 0xB240;
+        case 197:
+            return 0xB241;
+        case 198:
+            return 0xB242;
+        case 199:
+            return 0xB243;
+        case 200:
+            return 0xB244;
+        case 201:
+            return 0xB245;
+        case 202:
+            return 0xB246;
+        case 203:
+            return 0xB248;
+        case 204:
+            return 0xB24B;
+        case 205:
+            return 0xB24C;
+        case 206:
+            return 0xB24D;
+        case 207:
+            return 0xB24E;
+        case 208:
+            return 0xB250;
+        case 209:
+            return 0xB251;
         default:
             return -1; // unknown msg type
     }
@@ -325,6 +489,170 @@ int map_logcode_index(int logcode)
             return 126;
         case 0xB992:
             return 127;
+        case 0xB063:
+            return 128;
+        case 0xB082:
+            return 129;
+        case 0xB092:
+            return 130;
+        case 0xB0C2:
+            return 131;
+        case 0xB130:
+            return 132;
+        case 0xB14D:
+            return 133;
+        case 0xB14E:
+            return 134;
+        case 0xB193:
+            return 135;
+        case 0xB195:
+            return 136;
+        case 0xB061:
+            return 137;
+        case 0xB062:
+            return 138;
+        case 0xB067:
+            return 139;
+        case 0xB081:
+            return 140;
+        case 0xB087:
+            return 141;
+        case 0xB091:
+            return 142;
+        case 0xB097:
+            return 143;
+        case 0xB0A4:
+            return 144;
+        case 0xB0B1:
+            return 145;
+        case 0xB0B2:
+            return 146;
+        case 0xB0B4:
+            return 147;
+        case 0xB0B5:
+            return 148;
+        case 0xB126:
+            return 149;
+        case 0xB179:
+            return 150;
+        case 0xB16E:
+            return 151;
+        case 0xB165:
+            return 152;
+        case 0xB164:
+            return 153;
+        case 0xB160:
+            return 154;
+        case 0xB163:
+            return 155;
+        case 0xB1B9:
+            return 156;
+        case 0xB19E:
+            return 157;
+        case 0xB192:
+            return 158;
+        case 0xB187:
+            return 159;
+        case 0xB0EE:
+            return 160;
+        case 0xB0A5:
+            return 161;
+        case 0xB0B0:
+            return 162;
+        case 0xB0B3:
+            return 163;
+        case 0xB0C1:
+            return 164;
+        case 0xB0E2:
+            return 165;
+        case 0xB0E3:
+            return 166;
+        case 0xB0E5:
+            return 167;
+        case 0xB0EC:
+            return 168;
+        case 0xB0ED:
+            return 169;
+        case 0xB093:
+            return 170;
+        case 0xB0E1:
+            return 171;
+        case 0xB0E4:
+            return 172;
+        case 0xB0EA:
+            return 173;
+        case 0xB0EB:
+            return 174;
+        case 0xB171:
+            return 175;
+        case 0xB19D:
+            return 176;
+        case 0xB1B0:
+            return 177;
+        case 0xB1F5:
+            return 178;
+        case 0xB060:
+            return 179;
+        case 0xB066:
+            return 180;
+        case 0xB0A0:
+            return 181;
+        case 0xB0A2:
+            return 182;
+        case 0xB0A3:
+            return 183;
+        case 0xB121:
+            return 184;
+        case 0xB132:
+            return 185;
+        case 0xB13C:
+            return 186;
+        case 0xB16B:
+            return 187;
+        case 0xB16F:
+            return 188;
+        case 0xB185:
+            return 189;
+        case 0xB188:
+            return 190;
+        case 0xB18A:
+            return 191;
+        case 0xB18E:
+            return 192;
+        case 0xB198:
+            return 193;
+        case 0xB1A1:
+            return 194;
+        case 0xB1A2:
+            return 195;
+        case 0xB240:
+            return 196;
+        case 0xB241:
+            return 197;
+        case 0xB242:
+            return 198;
+        case 0xB243:
+            return 199;
+        case 0xB244:
+            return 200;
+        case 0xB245:
+            return 201;
+        case 0xB246:
+            return 202;
+        case 0xB248:
+            return 203;
+        case 0xB24B:
+            return 204;
+        case 0xB24C:
+            return 205;
+        case 0xB24D:
+            return 206;
+        case 0xB24E:
+            return 207;
+        case 0xB250:
+            return 208;
+        case 0xB251:
+            return 209;
         default:
             return -1; // unknown logcode
     }
@@ -476,6 +804,170 @@ const char* map_index_msgtype(int index)
             return "LTE LL1 PUSCH Tx Report";
         case 127:
             return "NR5G ML1 AFC Services";
+        case 128:
+            return "LTE MAC DL Transport Block";
+        case 129:
+            return "LTE RLC DL AM All PDU";
+        case 130:
+            return "LTE RLC UL AM All PDU";
+        case 131:
+            return "LTE RRC Serving Cell Info";
+        case 132:
+            return "LTE LL1 PDCCH Decoding Results";
+        case 133:
+            return "LTE LL1 PUCCH CSF Log";
+        case 134:
+            return "LTE LL1 PUSCH CSF";
+        case 135:
+            return "LTE ML1 Serving Cell Meas Response";
+        case 136:
+            return "LTE ML1 Connected Mode Neighbor Meas Req/Resp";
+        case 137:
+            return "LTE MAC RACH Trigger";
+        case 138:
+            return "LTE MAC RACH Attempt";
+        case 139:
+            return "LTE MAC UL Tx Statistics";
+        case 140:
+            return "LTE RLC DL Config Log packet";
+        case 141:
+            return "LTE RLC DL Statistics";
+        case 142:
+            return "LTE RLC UL Config Log packet";
+        case 143:
+            return "LTE RLC UL Statistics";
+        case 144:
+            return "LTE PDCP DL Statistics";
+        case 145:
+            return "LTE PDCP UL Data PDU";
+        case 146:
+            return "LTE PDCP UL Ctrl PDU";
+        case 147:
+            return "LTE PDCP UL Statistics";
+        case 148:
+            return "LTE PDCP UL SRB Integrity Data PDU";
+        case 149:
+            return "LTE LL1 PDSCH Demapper Configuration";
+        case 150:
+            return "LTE ML1 Connected Mode LTE Intra-Frequency Measurement Results";
+        case 151:
+            return "LTE ML1 PUSCH Power Control";
+        case 152:
+            return "LTE Grant Manager Dedicated Configuration";
+        case 153:
+            return "LTE Grant Manager Common Configuration";
+        case 154:
+            return "LTE Downlink Common Configuration";
+        case 155:
+            return "LTE Uplink Dedicated Configuration";
+        case 156:
+            return "LTE ML1 Coex State Info";
+        case 157:
+            return "LTE ML1 Inter Frequency Log";
+        case 158:
+            return "LTE ML1 Idle Neighbor Cell Measurement Req/Resp";
+        case 159:
+            return "LTE ML1 Idle IRAT Measurement Request";
+        case 160:
+            return "LTE NAS EMM State";
+        case 161:
+            return "LTE PDCP DL SRB Integrity Data PDU";
+        case 162:
+            return "LTE PDCP UL Config";
+        case 163:
+            return "LTE PDCP UL Cipher Data PDU";
+        case 164:
+            return "LTE RRC MIB Message Log Packet";
+        case 165:
+            return "LTE NAS ESM Plain OTA Incoming Message";
+        case 166:
+            return "LTE NAS ESM Plain OTA Outgoing Message";
+        case 167:
+            return "LTE NAS ESM Bearer Context Info";
+        case 168:
+            return "LTE NAS EMM Plain OTA Incoming Message";
+        case 169:
+            return "LTE NAS EMM Plain OTA Outgoing Message";
+        case 170:
+            return "LTE RLC UL AM Control PDU";
+        case 171:
+            return "LTE NAS ESM Security Protected Outgoing Msg";
+        case 172:
+            return "LTE NAS ESM Bearer Context State";
+        case 173:
+            return "LTE NAS EMM Security Protected Incoming Msg";
+        case 174:
+            return "LTE NAS EMM Security Protected Outgoing Msg";
+        case 175:
+            return "LTE ML1 SRS Power Control Report";
+        case 176:
+            return "LTE ML1 GSM Measurements";
+        case 177:
+            return "LTE ML1 TDD Configuration";
+        case 178:
+            return "LTE ML1 IRAT NR Meas Results";
+        case 179:
+            return "LTE MAC Configuration";
+        case 180:
+            return "LTE MAC UL Buffer Status Internal";
+        case 181:
+            return "LTE PDCP DL Config";
+        case 182:
+            return "LTE PDCP DL Ctrl PDU";
+        case 183:
+            return "LTE PDCP DL Cipher Data PDU";
+        case 184:
+            return "LTE PHY Serving Cell COM Loop";
+        case 185:
+            return "LTE PHY PDSCH Decoding Result";
+        case 186:
+            return "LTE PHY PUCCH Tx Report";
+        case 187:
+            return "LTE PDCCH PHICH Indication Report";
+        case 188:
+            return "LTE PUCCH Power Control";
+        case 189:
+            return "LTE PHY CDMA MEAS";
+        case 190:
+            return "LTE PHY IRAT MDB";
+        case 191:
+            return "LTE PHY RLM Report";
+        case 192:
+            return "LTE PHY System Scan Results";
+        case 193:
+            return "LTE PHY CDRX Events Info";
+        case 194:
+            return "LTE PHY BPLMN Cell Request";
+        case 195:
+            return "LTE PHY BPLMN Cell Confirm";
+        case 196:
+            return "LTE NB1 Random Access Request Report";
+        case 197:
+            return "LTE NB1 Random Access Response Report";
+        case 198:
+            return "LTE NB1 UE Identification Message Report";
+        case 199:
+            return "LTE NB1 Contention Resolution Message Report";
+        case 200:
+            return "LTE NB1 ML1 GM DCI Info";
+        case 201:
+            return "LTE NB1 ML1 GM TX Report";
+        case 202:
+            return "LTE NB1 ML1 GM PDSCH STAT Ind";
+        case 203:
+            return "LTE NB1 ML1 CDRX Events Info";
+        case 204:
+            return "LTE NB1 ML1 Sum Sys Info";
+        case 205:
+            return "LTE NB1 ML1 Cell Resel";
+        case 206:
+            return "LTE NB1 ML1 Serv Cell Meas Response";
+        case 207:
+            return "LTE NB1 NBR Cell Meas";
+        case 208:
+            return "LTE NB1 ML1 Search PBCH Decode";
+        case 209:
+            return "LTE NB1 ML1 DLM Decode Page";
         default:
             return NULL; // unknown msg type
     }
@@ -554,6 +1046,88 @@ int map_msgtype_index(const char* msgtype)
     if (strcmp(msgtype, "LTE ML1 Common DC Offset") == 0) return 125;
     if (strcmp(msgtype, "LTE LL1 PUSCH Tx Report") == 0) return 126;
     if (strcmp(msgtype, "NR5G ML1 AFC Services") == 0) return 127;
+    if (strcmp(msgtype, "LTE MAC DL Transport Block") == 0) return 128;
+    if (strcmp(msgtype, "LTE RLC DL AM All PDU") == 0) return 129;
+    if (strcmp(msgtype, "LTE RLC UL AM All PDU") == 0) return 130;
+    if (strcmp(msgtype, "LTE RRC Serving Cell Info") == 0) return 131;
+    if (strcmp(msgtype, "LTE LL1 PDCCH Decoding Results") == 0) return 132;
+    if (strcmp(msgtype, "LTE LL1 PUCCH CSF Log") == 0) return 133;
+    if (strcmp(msgtype, "LTE LL1 PUSCH CSF") == 0) return 134;
+    if (strcmp(msgtype, "LTE ML1 Serving Cell Meas Response") == 0) return 135;
+    if (strcmp(msgtype, "LTE ML1 Connected Mode Neighbor Meas Req/Resp") == 0) return 136;
+    if (strcmp(msgtype, "LTE MAC RACH Trigger") == 0) return 137;
+    if (strcmp(msgtype, "LTE MAC RACH Attempt") == 0) return 138;
+    if (strcmp(msgtype, "LTE MAC UL Tx Statistics") == 0) return 139;
+    if (strcmp(msgtype, "LTE RLC DL Config Log packet") == 0) return 140;
+    if (strcmp(msgtype, "LTE RLC DL Statistics") == 0) return 141;
+    if (strcmp(msgtype, "LTE RLC UL Config Log packet") == 0) return 142;
+    if (strcmp(msgtype, "LTE RLC UL Statistics") == 0) return 143;
+    if (strcmp(msgtype, "LTE PDCP DL Statistics") == 0) return 144;
+    if (strcmp(msgtype, "LTE PDCP UL Data PDU") == 0) return 145;
+    if (strcmp(msgtype, "LTE PDCP UL Ctrl PDU") == 0) return 146;
+    if (strcmp(msgtype, "LTE PDCP UL Statistics") == 0) return 147;
+    if (strcmp(msgtype, "LTE PDCP UL SRB Integrity Data PDU") == 0) return 148;
+    if (strcmp(msgtype, "LTE LL1 PDSCH Demapper Configuration") == 0) return 149;
+    if (strcmp(msgtype, "LTE ML1 Connected Mode LTE Intra-Frequency Measurement Results") == 0) return 150;
+    if (strcmp(msgtype, "LTE ML1 PUSCH Power Control") == 0) return 151;
+    if (strcmp(msgtype, "LTE Grant Manager Dedicated Configuration") == 0) return 152;
+    if (strcmp(msgtype, "LTE Grant Manager Common Configuration") == 0) return 153;
+    if (strcmp(msgtype, "LTE Downlink Common Configuration") == 0) return 154;
+    if (strcmp(msgtype, "LTE Uplink Dedicated Configuration") == 0) return 155;
+    if (strcmp(msgtype, "LTE ML1 Coex State Info") == 0) return 156;
+    if (strcmp(msgtype, "LTE ML1 Inter Frequency Log") == 0) return 157;
+    if (strcmp(msgtype, "LTE ML1 Idle Neighbor Cell Measurement Req/Resp") == 0) return 158;
+    if (strcmp(msgtype, "LTE ML1 Idle IRAT Measurement Request") == 0) return 159;
+    if (strcmp(msgtype, "LTE NAS EMM State") == 0) return 160;
+    if (strcmp(msgtype, "LTE PDCP DL SRB Integrity Data PDU") == 0) return 161;
+    if (strcmp(msgtype, "LTE PDCP UL Config") == 0) return 162;
+    if (strcmp(msgtype, "LTE PDCP UL Cipher Data PDU") == 0) return 163;
+    if (strcmp(msgtype, "LTE RRC MIB Message Log Packet") == 0) return 164;
+    if (strcmp(msgtype, "LTE NAS ESM Plain OTA Incoming Message") == 0) return 165;
+    if (strcmp(msgtype, "LTE NAS ESM Plain OTA Outgoing Message") == 0) return 166;
+    if (strcmp(msgtype, "LTE NAS ESM Bearer Context Info") == 0) return 167;
+    if (strcmp(msgtype, "LTE NAS EMM Plain OTA Incoming Message") == 0) return 168;
+    if (strcmp(msgtype, "LTE NAS EMM Plain OTA Outgoing Message") == 0) return 169;
+    if (strcmp(msgtype, "LTE RLC UL AM Control PDU") == 0) return 170;
+    if (strcmp(msgtype, "LTE NAS ESM Security Protected Outgoing Msg") == 0) return 171;
+    if (strcmp(msgtype, "LTE NAS ESM Bearer Context State") == 0) return 172;
+    if (strcmp(msgtype, "LTE NAS EMM Security Protected Incoming Msg") == 0) return 173;
+    if (strcmp(msgtype, "LTE NAS EMM Security Protected Outgoing Msg") == 0) return 174;
+    if (strcmp(msgtype, "LTE ML1 SRS Power Control Report") == 0) return 175;
+    if (strcmp(msgtype, "LTE ML1 GSM Measurements") == 0) return 176;
+    if (strcmp(msgtype, "LTE ML1 TDD Configuration") == 0) return 177;
+    if (strcmp(msgtype, "LTE ML1 IRAT NR Meas Results") == 0) return 178;
+    if (strcmp(msgtype, "LTE MAC Configuration") == 0) return 179;
+    if (strcmp(msgtype, "LTE MAC UL Buffer Status Internal") == 0) return 180;
+    if (strcmp(msgtype, "LTE PDCP DL Config") == 0) return 181;
+    if (strcmp(msgtype, "LTE PDCP DL Ctrl PDU") == 0) return 182;
+    if (strcmp(msgtype, "LTE PDCP DL Cipher Data PDU") == 0) return 183;
+    if (strcmp(msgtype, "LTE PHY Serving Cell COM Loop") == 0) return 184;
+    if (strcmp(msgtype, "LTE PHY PDSCH Decoding Result") == 0) return 185;
+    if (strcmp(msgtype, "LTE PHY PUCCH Tx Report") == 0) return 186;
+    if (strcmp(msgtype, "LTE PDCCH PHICH Indication Report") == 0) return 187;
+    if (strcmp(msgtype, "LTE PUCCH Power Control") == 0) return 188;
+    if (strcmp(msgtype, "LTE PHY CDMA MEAS") == 0) return 189;
+    if (strcmp(msgtype, "LTE PHY IRAT MDB") == 0) return 190;
+    if (strcmp(msgtype, "LTE PHY RLM Report") == 0) return 191;
+    if (strcmp(msgtype, "LTE PHY System Scan Results") == 0) return 192;
+    if (strcmp(msgtype, "LTE PHY CDRX Events Info") == 0) return 193;
+    if (strcmp(msgtype, "LTE PHY BPLMN Cell Request") == 0) return 194;
+    if (strcmp(msgtype, "LTE PHY BPLMN Cell Confirm") == 0) return 195;
+    if (strcmp(msgtype, "LTE NB1 Random Access Request Report") == 0) return 196;
+    if (strcmp(msgtype, "LTE NB1 Random Access Response Report") == 0) return 197;
+    if (strcmp(msgtype, "LTE NB1 UE Identification Message Report") == 0) return 198;
+    if (strcmp(msgtype, "LTE NB1 Contention Resolution Message Report") == 0) return 199;
+    if (strcmp(msgtype, "LTE NB1 ML1 GM DCI Info") == 0) return 200;
+    if (strcmp(msgtype, "LTE NB1 ML1 GM TX Report") == 0) return 201;
+    if (strcmp(msgtype, "LTE NB1 ML1 GM PDSCH STAT Ind") == 0) return 202;
+    if (strcmp(msgtype, "LTE NB1 ML1 CDRX Events Info") == 0) return 203;
+    if (strcmp(msgtype, "LTE NB1 ML1 Sum Sys Info") == 0) return 204;
+    if (strcmp(msgtype, "LTE NB1 ML1 Cell Resel") == 0) return 205;
+    if (strcmp(msgtype, "LTE NB1 ML1 Serv Cell Meas Response") == 0) return 206;
+    if (strcmp(msgtype, "LTE NB1 NBR Cell Meas") == 0) return 207;
+    if (strcmp(msgtype, "LTE NB1 ML1 Search PBCH Decode") == 0) return 208;
+    if (strcmp(msgtype, "LTE NB1 ML1 DLM Decode Page") == 0) return 209;
     else
     {
         return -1; // unknown msg name
@@ -719,6 +1293,80 @@ static int lte_version_supported(int logcode, int version_4B)
     case 0xB197: return v == 2;
     case 0xB1B2: return v == 49 || v == 50;
     case 0xB139: return v == 161;
+    case 0xB063: return v == 49 || v == 50;
+    case 0xB082: return v == 48;
+    case 0xB092: return v == 1 || v == 56;
+    case 0xB0C2: return v == 3;
+    case 0xB130: return v == 163;
+    case 0xB14D: return v == 162 || v == 163;
+    case 0xB14E: return v == 163;
+    case 0xB193: return v == 1;
+    case 0xB195: return v == 1;
+    case 0xB061: return v == 1;
+    case 0xB062: return v == 1;
+    case 0xB067: return v == 1;
+    case 0xB081: return v == 49 || v == 50;
+    case 0xB087: return v == 49 || v == 50;
+    case 0xB091: return v == 1 || v == 59;
+    case 0xB097: return v == 1 || v == 56;
+    case 0xB0A4: return v == 51 || v == 52;
+    case 0xB0B1: return v == 59;
+    case 0xB0B2: return v == 56;
+    case 0xB0B4: return v == 1 || v == 59;
+    case 0xB0B5: return v == 1 || v == 56;
+    case 0xB126: return v == 144 || v == 163;
+    case 0xB179: return v == 4 || v == 56;
+    case 0xB16E: return v == 48;
+    case 0xB165: return v == 5;
+    case 0xB164: return v == 40;
+    case 0xB160: return v == 2;
+    case 0xB163: return v == 3;
+    case 0xB1B9: return v == 2;
+    case 0xB19E: return v == 2;
+    case 0xB192: return v == 1;
+    case 0xB187: return v == 1;
+    case 0xB0EE: return v == 2;
+    case 0xB0A5: return v == 1;
+    case 0xB0B0: return v == 1;
+    case 0xB0B3: return v == 1;
+    case 0xB0C1: return v == 2;
+    case 0xB0E2: return v == 1;
+    case 0xB0E3: return v == 1;
+    case 0xB0E5: return v == 1;
+    case 0xB0EC: return v == 1;
+    case 0xB0ED: return v == 1;
+    case 0xB093: return v == 56;
+    case 0xB0E1: return v == 1;
+    case 0xB0E4: return v == 1;
+    case 0xB0EA: return v == 1;
+    case 0xB0EB: return v == 1;
+    case 0xB171: return v == 24;
+    case 0xB19D: return v == 1;
+    case 0xB1B0: return v == 1;
+    case 0xB1F5: return v == 1;
+    case 0xB060: return v == 1;
+    case 0xB066: return v == 1;
+    case 0xB0A0: return v == 1;
+    case 0xB0A2: return v == 1;
+    case 0xB0A3: return v == 1;
+    case 0xB121: return v == 22 || v == 41;
+    case 0xB132: return v == 24 || v == 27 || v == 44 || v == 105 || v == 106 || v == 124 || v == 125 || v == 126 || v == 143;
+    case 0xB13C: return v == 21 || v == 22 || v == 43 || v == 101 || v == 121 || v == 142;
+    case 0xB16B: return v == 5 || v == 25 || v == 33 || v == 34 || v == 42;
+    case 0xB16F: return v == 4 || v == 24;
+    case 0xB185: return v == 1;
+    case 0xB188: return v == 1;
+    case 0xB18A: return v == 1;
+    case 0xB18E: return v == 2 || v == 32;
+    case 0xB198: return v == 1 || v == 2;
+    case 0xB1A1: return v == 4;
+    case 0xB1A2: return v == 4;
+    case 0xB244: return v == 3;
+    case 0xB245: return v == 2;
+    case 0xB246: return v == 2;
+    case 0xB24B: return v == 1;
+    case 0xB24C: return v == 4;
+    case 0xB250: return v == 1;
     default: return 1;
     }
 }
@@ -1070,6 +1718,1098 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         }
         *index_in = index;
         return 139;
+    }
+    case 0xB063:
+    {
+        /* LTE MAC DL Transport Block: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 49)
+        {
+            decode_NVD_B063_v49(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 50)
+        {
+            decode_NVD_B063_v50(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 63;
+    }
+    case 0xB082:
+    {
+        /* LTE RLC DL AM All PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 48)
+        {
+            decode_NVD_B082_v48(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 82;
+    }
+    case 0xB092:
+    {
+        /* LTE RLC UL AM All PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B092_v1(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 56)
+        {
+            decode_NVD_B092_v56(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 92;
+    }
+    case 0xB0C2:
+    {
+        /* LTE RRC Serving Cell Info: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 3)
+        {
+            decode_NVD_B0C2_v3(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 194;
+    }
+    case 0xB130:
+    {
+        /* LTE LL1 PDCCH Decoding Results: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 163)
+        {
+            decode_NVD_B130_v163(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 130;
+    }
+    case 0xB14D:
+    {
+        /* LTE LL1 PUCCH CSF Log: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 162)
+        {
+            decode_NVD_B14D_v162(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 163)
+        {
+            decode_NVD_B14D_v163(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 145;
+    }
+    case 0xB14E:
+    {
+        /* LTE LL1 PUSCH CSF: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 163)
+        {
+            decode_NVD_B14E_v163(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 146;
+    }
+    case 0xB193:
+    {
+        /* LTE ML1 Serving Cell Meas Response: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B193_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 193;
+    }
+    case 0xB195:
+    {
+        /* LTE ML1 Connected Mode Neighbor Meas Req/Resp: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B195_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 195;
+    }
+    case 0xB061:
+    {
+        /* LTE MAC RACH Trigger: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B061_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 61;
+    }
+    case 0xB062:
+    {
+        /* LTE MAC RACH Attempt: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B062_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 62;
+    }
+    case 0xB067:
+    {
+        /* LTE MAC UL Tx Statistics: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B067_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 67;
+    }
+    case 0xB081:
+    {
+        /* LTE RLC DL Config Log packet: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 49)
+        {
+            decode_NVD_B081_v49(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 50)
+        {
+            decode_NVD_B081_v50(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 81;
+    }
+    case 0xB087:
+    {
+        /* LTE RLC DL Statistics: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 49)
+        {
+            decode_NVD_B087_v49(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 50)
+        {
+            decode_NVD_B087_v50(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 87;
+    }
+    case 0xB091:
+    {
+        /* LTE RLC UL Config Log packet: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B091_v1(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 59)
+        {
+            decode_NVD_B091_v59(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 91;
+    }
+    case 0xB097:
+    {
+        /* LTE RLC UL Statistics: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B097_v1(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 56)
+        {
+            decode_NVD_B097_v56(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 97;
+    }
+    case 0xB0A4:
+    {
+        /* LTE PDCP DL Statistics: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 51)
+        {
+            decode_NVD_B0A4_v51(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 52)
+        {
+            decode_NVD_B0A4_v52(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 164;
+    }
+    case 0xB0B1:
+    {
+        /* LTE PDCP UL Data PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 59)
+        {
+            decode_NVD_B0B1_v59(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 177;
+    }
+    case 0xB0B2:
+    {
+        /* LTE PDCP UL Ctrl PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 56)
+        {
+            decode_NVD_B0B2_v56(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 178;
+    }
+    case 0xB0B4:
+    {
+        /* LTE PDCP UL Statistics: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0B4_v1(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 59)
+        {
+            decode_NVD_B0B4_v59(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 180;
+    }
+    case 0xB0B5:
+    {
+        /* LTE PDCP UL SRB Integrity Data PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0B5_v1(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 56)
+        {
+            decode_NVD_B0B5_v56(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 181;
+    }
+    case 0xB126:
+    {
+        /* LTE LL1 PDSCH Demapper Configuration: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 144)
+        {
+            decode_NVD_B126_v144(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 163)
+        {
+            decode_NVD_B126_v163(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 294;
+    }
+    case 0xB179:
+    {
+        /* LTE ML1 Connected Mode LTE Intra-Frequency Measurement Results: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 4)
+        {
+            decode_NVD_B179_v4(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 56)
+        {
+            decode_NVD_B179_v56(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 377;
+    }
+    case 0xB16E:
+    {
+        /* LTE ML1 PUSCH Power Control: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 48)
+        {
+            decode_NVD_B16E_v48(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 366;
+    }
+    case 0xB165:
+    {
+        /* LTE Grant Manager Dedicated Configuration: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 5)
+        {
+            decode_NVD_B165_v5(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 357;
+    }
+    case 0xB164:
+    {
+        /* LTE Grant Manager Common Configuration: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 40)
+        {
+            decode_NVD_B164_v40(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 356;
+    }
+    case 0xB160:
+    {
+        /* LTE Downlink Common Configuration: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B160_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 352;
+    }
+    case 0xB163:
+    {
+        /* LTE Uplink Dedicated Configuration: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 3)
+        {
+            decode_NVD_B163_v3(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 355;
+    }
+    case 0xB1B9:
+    {
+        /* LTE ML1 Coex State Info: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B1B9_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 441;
+    }
+    case 0xB19E:
+    {
+        /* LTE ML1 Inter Frequency Log: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B19E_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 414;
+    }
+    case 0xB192:
+    {
+        /* LTE ML1 Idle Neighbor Cell Measurement Req/Resp: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B192_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 402;
+    }
+    case 0xB187:
+    {
+        /* LTE ML1 Idle IRAT Measurement Request: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B187_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 391;
+    }
+    case 0xB0EE:
+    {
+        /* LTE NAS EMM State: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B0EE_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 238;
+    }
+    case 0xB0A5:
+    {
+        /* LTE PDCP DL SRB Integrity Data PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0A5_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 165;
+    }
+    case 0xB0B0:
+    {
+        /* LTE PDCP UL Config: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0B0_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 176;
+    }
+    case 0xB0B3:
+    {
+        /* LTE PDCP UL Cipher Data PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0B3_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 179;
+    }
+    case 0xB0C1:
+    {
+        /* LTE RRC MIB Message Log Packet: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B0C1_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 193;
+    }
+    case 0xB0E2:
+    {
+        /* LTE NAS ESM Plain OTA Incoming Message: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0E2_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 226;
+    }
+    case 0xB0E3:
+    {
+        /* LTE NAS ESM Plain OTA Outgoing Message: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0E3_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 227;
+    }
+    case 0xB0E5:
+    {
+        /* LTE NAS ESM Bearer Context Info: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0E5_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 229;
+    }
+    case 0xB0EC:
+    {
+        /* LTE NAS EMM Plain OTA Incoming Message: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0EC_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 236;
+    }
+    case 0xB0ED:
+    {
+        /* LTE NAS EMM Plain OTA Outgoing Message: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0ED_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 237;
+    }
+    case 0xB093:
+    {
+        /* LTE RLC UL AM Control PDU: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 56)
+        {
+            decode_NVD_B093_v56(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 147;
+    }
+    case 0xB0E1:
+    {
+        /* LTE NAS ESM Security Protected Outgoing Msg: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0E1_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 225;
+    }
+    case 0xB0E4:
+    {
+        /* LTE NAS ESM Bearer Context State: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0E4_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 228;
+    }
+    case 0xB0EA:
+    {
+        /* LTE NAS EMM Security Protected Incoming Msg: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0EA_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 234;
+    }
+    case 0xB0EB:
+    {
+        /* LTE NAS EMM Security Protected Outgoing Msg: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0EB_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 235;
+    }
+    case 0xB171:
+    {
+        /* LTE ML1 SRS Power Control Report: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 24)
+        {
+            decode_NVD_B171_v24(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 369;
+    }
+    case 0xB19D:
+    {
+        /* LTE ML1 GSM Measurements: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B19D_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 413;
+    }
+    case 0xB1B0:
+    {
+        /* LTE ML1 TDD Configuration: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B1B0_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 432;
+    }
+    case 0xB1F5:
+    {
+        /* LTE ML1 IRAT NR Meas Results: LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B1F5_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 501;
+    }
+    case 0xB060:
+    {
+        /* LTE MAC Configuration (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B060_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 96;
+    }
+    case 0xB066:
+    {
+        /* LTE MAC UL Buffer Status Internal (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B066_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 102;
+    }
+    case 0xB0A0:
+    {
+        /* LTE PDCP DL Config (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0A0_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 160;
+    }
+    case 0xB0A2:
+    {
+        /* LTE PDCP DL Ctrl PDU (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0A2_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 162;
+    }
+    case 0xB0A3:
+    {
+        /* LTE PDCP DL Cipher Data PDU (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B0A3_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 163;
+    }
+    case 0xB121:
+    {
+        /* LTE PHY Serving Cell COM Loop (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 22)
+        {
+            decode_NVD_B121_v22(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 41)
+        {
+            decode_NVD_B121_v41(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 289;
+    }
+    case 0xB132:
+    {
+        /* LTE PHY PDSCH Decoding Result (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 24)
+        {
+            decode_NVD_B132_v24(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 27)
+        {
+            decode_NVD_B132_v27(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 44)
+        {
+            decode_NVD_B132_v44(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 105)
+        {
+            decode_NVD_B132_v105(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 106)
+        {
+            decode_NVD_B132_v106(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 124)
+        {
+            decode_NVD_B132_v124(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 125)
+        {
+            decode_NVD_B132_v125(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 126)
+        {
+            decode_NVD_B132_v126(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 143)
+        {
+            decode_NVD_B132_v143(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 306;
+    }
+    case 0xB13C:
+    {
+        /* LTE PHY PUCCH Tx Report (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 21)
+        {
+            decode_NVD_B13C_v21(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 22)
+        {
+            decode_NVD_B13C_v22(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 43)
+        {
+            decode_NVD_B13C_v43(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 101)
+        {
+            decode_NVD_B13C_v101(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 121)
+        {
+            decode_NVD_B13C_v121(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 142)
+        {
+            decode_NVD_B13C_v142(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 316;
+    }
+    case 0xB16B:
+    {
+        /* LTE PDCCH PHICH Indication Report (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 5)
+        {
+            decode_NVD_B16B_v5(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 25)
+        {
+            decode_NVD_B16B_v25(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 33)
+        {
+            decode_NVD_B16B_v33(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 34)
+        {
+            decode_NVD_B16B_v34(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 42)
+        {
+            decode_NVD_B16B_v42(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 363;
+    }
+    case 0xB16F:
+    {
+        /* LTE PUCCH Power Control (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 4)
+        {
+            decode_NVD_B16F_v4(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 24)
+        {
+            decode_NVD_B16F_v24(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 367;
+    }
+    case 0xB185:
+    {
+        /* LTE PHY CDMA MEAS (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B185_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 389;
+    }
+    case 0xB188:
+    {
+        /* LTE PHY IRAT MDB (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B188_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 392;
+    }
+    case 0xB18A:
+    {
+        /* LTE PHY RLM Report (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B18A_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 394;
+    }
+    case 0xB18E:
+    {
+        /* LTE PHY System Scan Results (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B18E_v2(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 32)
+        {
+            decode_NVD_B18E_v32(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 398;
+    }
+    case 0xB198:
+    {
+        /* LTE PHY CDRX Events Info (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B198_v1(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B198_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 408;
+    }
+    case 0xB1A1:
+    {
+        /* LTE PHY BPLMN Cell Request (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 4)
+        {
+            decode_NVD_B1A1_v4(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 417;
+    }
+    case 0xB1A2:
+    {
+        /* LTE PHY BPLMN Cell Confirm (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 4)
+        {
+            decode_NVD_B1A2_v4(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 418;
+    }
+    case 0xB240:
+    {
+        /* LTE NB1 Random Access Request Report: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B240_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 576;
+    }
+    case 0xB241:
+    {
+        /* LTE NB1 Random Access Response Report: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B241_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 577;
+    }
+    case 0xB242:
+    {
+        /* LTE NB1 UE Identification Message Report: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B242_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 578;
+    }
+    case 0xB243:
+    {
+        /* LTE NB1 Contention Resolution Message Report: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B243_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 579;
+    }
+    case 0xB244:
+    {
+        /* LTE NB1 ML1 GM DCI Info (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 3)
+        {
+            decode_NVD_B244_v3(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 580;
+    }
+    case 0xB245:
+    {
+        /* LTE NB1 ML1 GM TX Report (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B245_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 581;
+    }
+    case 0xB246:
+    {
+        /* LTE NB1 ML1 GM PDSCH STAT Ind (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 2)
+        {
+            decode_NVD_B246_v2(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 582;
+    }
+    case 0xB248:
+    {
+        /* LTE NB1 ML1 CDRX Events Info: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B248_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 584;
+    }
+    case 0xB24B:
+    {
+        /* LTE NB1 ML1 Sum Sys Info (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B24B_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 587;
+    }
+    case 0xB24C:
+    {
+        /* LTE NB1 ML1 Cell Resel (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 4)
+        {
+            decode_NVD_B24C_v4(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 588;
+    }
+    case 0xB24D:
+    {
+        /* LTE NB1 ML1 Serv Cell Meas Response: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B24D_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 589;
+    }
+    case 0xB24E:
+    {
+        /* LTE NB1 NBR Cell Meas: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B24E_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 590;
+    }
+    case 0xB250:
+    {
+        /* LTE NB1 ML1 Search PBCH Decode (ported from MobileInsight 6.0.0): LTE packets carry a 1-byte version (version_4B & 0xFF).
+           The decoder is bounded by the end of this packet (msg_len includes the 12-byte log header). */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        if ((version_4B & 0xFF) == 1)
+        {
+            decode_NVD_B250_v1(hex_data, pkt_end, &index);
+        }
+        *index_in = index;
+        return 592;
+    }
+    case 0xB251:
+    {
+        /* LTE NB1 ML1 DLM Decode Page: no reference decoder (MobileInsight 6.0.0 only registers the name). The version byte is decoded
+           and the rest of the packet is printed as hex, for every version. Bounded by the end of this packet. */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_NVD_B251_v0(hex_data, pkt_end, &index);
+        *index_in = index;
+        return 593;
     }
     case 0xB872:
     {

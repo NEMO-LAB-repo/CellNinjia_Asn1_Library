@@ -1,0 +1,101 @@
+NVD-B063 DEFINITIONS ::= BEGIN
+
+-- Hand-written for LTE MAC DL Transport Block (0xB063) versions 49 and 50 ("TB Log Buff" layout).
+-- Every multi-byte little-endian word is byte-reversed by the C decoder before uper_decode, so the
+-- fields of each word are listed here from its most significant bit down.
+
+NVD-B063-Hdr ::= SEQUENCE
+{
+    version INTEGER (0..255),
+    skip0 OCTET STRING (SIZE(3)),
+    num-tb INTEGER (0..255),
+    skip1 OCTET STRING (SIZE(1)),
+    num-lcid INTEGER (0..255),
+    reason INTEGER (0..255)
+}
+
+-- v49 only: 19 fixed 28-byte RB config entries follow the header; the first num-lcid are printed
+NVD-B063-RB ::= SEQUENCE
+{
+    skip0 BIT STRING (SIZE(14)),
+    pdcp-sn-len INTEGER (0..7),  -- 0=5bits, 4=12bits, 6=15bits
+    rb-type INTEGER (0..3),  -- 0=DRB, 2=SRB
+    rb-id INTEGER (0..15),
+    rlc-sn-len INTEGER (0..3),  -- 1=10bits
+    rlc-mode INTEGER (0..3),  -- 2=AM
+    lcid INTEGER (0..31),
+    pdcp-rx-next INTEGER (0..4294967295),
+    pdcp-next-count INTEGER (0..4294967295),
+    rlc-rx-next INTEGER (0..4294967295),
+    rlc-rx-next-status-trigger INTEGER (0..4294967295),
+    rlc-rx-highest-status INTEGER (0..4294967295),
+    rlc-rx-next-highest INTEGER (0..4294967295)
+}
+
+NVD-B063-TB ::= SEQUENCE
+{
+    tb-size INTEGER (0..4294967295),
+    num-pad-bytes INTEGER (0..4294967295),
+    skip0 BIT STRING (SIZE(13)),
+    rnti-type INTEGER (0..15),  -- 0=C_RNTI, 2=P_RNTI, 3=RA_RNTI, 4=T_C_RNTI
+    reparse-flag INTEGER (0..1),
+    subframe INTEGER (0..15),
+    frame INTEGER (0..1023),
+    skip1 BIT STRING (SIZE(8)),
+    mac-hdr-len INTEGER (0..255),
+    num-mac-sdu INTEGER (0..255),
+    harq-id INTEGER (0..15),
+    cc-id INTEGER (0..15)
+}
+
+-- MAC CE: 3-byte common word + 9 bytes of CE payload
+NVD-B063-MCE ::= SEQUENCE
+{
+    skip0 BIT STRING (SIZE(1)),
+    sdu-len INTEGER (0..65535),
+    lcid INTEGER (0..63),
+    is-mce INTEGER (0..1),
+    mac-ce-payload OCTET STRING (SIZE(9))
+}
+
+-- MAC SDU with RLC/PDCP info: one 12-byte little-endian unit
+NVD-B063-SDU ::= SEQUENCE
+{
+    skip0 BIT STRING (SIZE(16)),
+    num-nlos INTEGER (0..255),
+    num-pdcp-grp INTEGER (0..255),
+    so INTEGER (0..65535),
+    skip1 BIT STRING (SIZE(1)),
+    lsf INTEGER (0..1),
+    fi INTEGER (0..3),
+    e INTEGER (0..1),
+    rf INTEGER (0..1),
+    p INTEGER (0..1),
+    dc INTEGER (0..1),
+    sn INTEGER (0..65535),
+    skip2 BIT STRING (SIZE(1)),
+    sdu-len INTEGER (0..65535),
+    lcid INTEGER (0..63),
+    is-mce INTEGER (0..1)
+}
+
+NVD-B063-DynLog ::= SEQUENCE
+{
+    skip0 BIT STRING (SIZE(6)),
+    li-len INTEGER (0..65535),
+    li-num INTEGER (0..1023)
+}
+
+-- PDCP group entry; value = PDCP SN LEN when cs=0, FIRST TWO BYTES when cs=1
+NVD-B063-PdcpEnt ::= SEQUENCE
+{
+    skip0 BIT STRING (SIZE(10)),
+    hdr-flag INTEGER (0..1),
+    skip1 BIT STRING (SIZE(2)),
+    value INTEGER (0..65535),
+    pdcp-dc INTEGER (0..1),
+    cs INTEGER (0..1),
+    e INTEGER (0..1)
+}
+
+END
