@@ -3,6 +3,7 @@
 #include <time.h>
 #include "change_byte_sequence.h"
 #include "host.h"
+#include "decode_fail.h"
 
 
 void decode_NAS_80A_v1(uint8_t *hex_data, size_t length, int *index, int msg_len, uint64_t time_in_us_total)
@@ -19,6 +20,11 @@ void decode_NAS_80A_v1(uint8_t *hex_data, size_t length, int *index, int msg_len
 
     int start_NAS_msg = *index;
     int NAS_msg_length = msg_len - 19;
+    if (NAS_msg_length <= 0)
+    {
+        printf("No NAS message in the packet\n");
+        decode_fail();
+    }
 
     // Set pcap magic header
     FILE *pcap_file = fopen("B80A.pcap", "rb");

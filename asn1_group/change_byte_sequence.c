@@ -1,5 +1,7 @@
 #include <stdint.h>
+#include <limits.h>
 #include <change_byte_sequence.h>
+#include "decode_fail.h"
 
 uint16_t convert_2_bytes_little_to_big(uint16_t little_endian)
 {
@@ -33,8 +35,34 @@ uint64_t convert_8_bytes_little_to_big(uint64_t little_endian)
            ((little_endian & 0xFF00000000000000) >> 56);
 }
 
+/* End of the current packet in hex_data, set by S_D_V_decode. */
+static __thread int packet_end = INT_MAX;
+
+void set_packet_end(int end)
+{
+    packet_end = end;
+}
+
+/* For fields that are skipped without convert_endianess: fails if index is beyond the end of the packet. */
+void check_packet_end(int index)
+{
+    if (index > packet_end)
+    {
+        printf("field before offset %d exceeds the packet\n", index);
+        decode_fail();
+    }
+}
+
 void convert_endianess(uint8_t* hex_data, int *index, size_t length) 
 {
+    /* A field beyond the end of the packet means that the packet does not have the expected layout (for example a wrong
+     * record count); converting it would overwrite memory that does not belong to the packet. */
+    if (length > 0 && (*index > packet_end || length > (size_t)(packet_end - *index)))
+    {
+        printf("field at offset %d exceeds the packet\n", *index);
+        decode_fail();
+    }
+
     int start = *index;
     int end = *index + length - 1;
 

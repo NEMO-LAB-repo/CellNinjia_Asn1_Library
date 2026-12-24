@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -55,7 +56,7 @@ void decode_NR5G_PDCP_DL_Data_Pdu_v6(uint8_t *hex_data, size_t length, int *inde
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error\n");
-        exit(65);
+        decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_PDCP_DL_Data_PDU_S_H, t_S_H);
 
@@ -73,7 +74,7 @@ void decode_NR5G_PDCP_DL_Data_Pdu_v6(uint8_t *hex_data, size_t length, int *inde
         if (rval_PDCP.code != RC_OK)
         {
             printf("rval_PDCP decode error\n");
-            exit(65);
+            decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_PDCP_DL_Data_PDU_PDCP_State, t_PDCP);
     }
@@ -89,7 +90,7 @@ void decode_NR5G_PDCP_DL_Data_Pdu_v6(uint8_t *hex_data, size_t length, int *inde
         if (rval_Meta.code != RC_OK)
         {
             printf("rval_Meta decode error\n");
-            exit(65);
+            decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_PDCP_DL_Data_PDU_Meta_Log_Buffer, t_Meta);
     }

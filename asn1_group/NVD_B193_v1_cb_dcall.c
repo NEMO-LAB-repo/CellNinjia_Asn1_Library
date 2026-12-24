@@ -2,6 +2,7 @@
  * Modelled on the CellNinjia asn1_group *_cb_dcall.c decoders. */
 #include <stdio.h>
 #include <stdint.h>
+#include <string.h>
 #include "change_byte_sequence.h"
 #include "nvd_common.h"
 #include "NVD-B193-v1-C0.h"
@@ -9,6 +10,7 @@
 #include "NVD-B193-v1-C2.h"
 #include "NVD-B193-v1-C3.h"
 #include "NVD-B193-v1-C4.h"
+#include "NVD-B193-v1-C5.h"
 
 static void convert_NVD_B193_v1_C0(uint8_t *hex_data, int *index)
 {
@@ -129,6 +131,52 @@ static void convert_NVD_B193_v1_C4(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 4);
 }
 
+static void convert_NVD_B193_v1_C5(uint8_t *hex_data, int *index)
+{
+    convert_endianess(hex_data, index, 4);
+    *index += 1;
+    *index += 1;
+    *index += 1;
+    *index += 1;
+    convert_endianess(hex_data, index, 2);
+    *index += 2;
+    convert_endianess(hex_data, index, 2);
+    *index += 2;
+    convert_endianess(hex_data, index, 3);
+    *index += 1;
+    convert_endianess(hex_data, index, 4);
+    convert_endianess(hex_data, index, 3);
+    *index += 2;
+    convert_endianess(hex_data, index, 2);
+    *index += 2;
+    convert_endianess(hex_data, index, 2);
+    *index += 1;
+    convert_endianess(hex_data, index, 3);
+    *index += 1;
+    convert_endianess(hex_data, index, 3);
+    *index += 2;
+    convert_endianess(hex_data, index, 2);
+    *index += 1;
+    convert_endianess(hex_data, index, 2);
+    convert_endianess(hex_data, index, 2);
+    *index += 1;
+    convert_endianess(hex_data, index, 3);
+    convert_endianess(hex_data, index, 2);
+    convert_endianess(hex_data, index, 2);
+    convert_endianess(hex_data, index, 3);
+    *index += 1;
+    convert_endianess(hex_data, index, 3);
+    *index += 1;
+    convert_endianess(hex_data, index, 2);
+    *index += 34;
+    convert_endianess(hex_data, index, 3);
+    *index += 1;
+    convert_endianess(hex_data, index, 3);
+    *index += 25;
+    convert_endianess(hex_data, index, 4);
+    convert_endianess(hex_data, index, 4);
+}
+
 int decode_NVD_B193_v1(uint8_t *hex_data, size_t length, int *index)
 {
     uint64_t v_Header_Sub_Packet_Version = 0;
@@ -181,6 +229,19 @@ int decode_NVD_B193_v1(uint8_t *hex_data, size_t length, int *index)
                     if (start + 164 > (int)length) { printf("decode error: NVD-B193-v1-C4 out of range\n"); return -1; }
                     convert_NVD_B193_v1_C4(hex_data, index);
                     nvd_decode_print(&asn_DEF_NVD_B193_v1_C4, hex_data + start, 164);
+                }
+            }
+        }
+        if (v_Header_Sub_Packet_Version == 66)
+        {
+            for (int i3 = 0; i3 < (int)(v_Num_of_Cell & 7); i3++)   /* bit 3 of Num of Cell is a flag in v66 */
+            {
+                printf("[Cell %d]\n", i3);
+                {
+                    int start = *index;
+                    if (start + 144 > (int)length) { printf("decode error: NVD-B193-v1-C5 out of range\n"); return -1; }
+                    convert_NVD_B193_v1_C5(hex_data, index);
+                    nvd_decode_print(&asn_DEF_NVD_B193_v1_C5, hex_data + start, 144);
                 }
             }
         }

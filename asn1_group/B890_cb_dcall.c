@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -40,7 +41,7 @@ void decode_NR5G_MAC_CDRX_Events_Info_v131073(uint8_t *hex_data, size_t length, 
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error, may caused by diff version\n");
-        // exit(65);
+        // decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_MAC_CDRX_Events_Info_S_H, t_S_H);
 
@@ -56,7 +57,7 @@ void decode_NR5G_MAC_CDRX_Events_Info_v131073(uint8_t *hex_data, size_t length, 
         if (rval_Record.code != RC_OK)
         {
             printf("rval_Record decode error, may caused by diff version\n");
-            // exit(65);
+            // decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_MAC_CDRX_Events_Info_Record, t_Record);
     }

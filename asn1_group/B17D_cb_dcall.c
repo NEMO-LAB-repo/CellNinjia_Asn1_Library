@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -114,7 +115,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_S_H, t_S_H);
 
@@ -142,7 +143,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
                 rval_pkt_1 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_1, (void **)&t_pkt_1, hex_data+start_id1, id1_length, 0, 0);
                 if(rval_pkt_1.code != RC_OK) {
                     printf("rval_pkt_1 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_1, t_pkt_1); 
                 break;
@@ -156,7 +157,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
                 rval_pkt_2 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_2, (void **)&t_pkt_2, hex_data+start_id2, id2_length, 0, 0);
                 if(rval_pkt_2.code != RC_OK) {
                     printf("rval_pkt_2 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_2, t_pkt_2); 
                 break;
@@ -170,7 +171,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
                 rval_pkt_5 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_5, (void **)&t_pkt_5, hex_data+start_id5, id5_length, 0, 0);
                 if(rval_pkt_5.code != RC_OK) {
                     printf("rval_pkt_5 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_5, t_pkt_5); 
                 break;
@@ -184,7 +185,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
                 rval_pkt_6 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_6, (void **)&t_pkt_6, hex_data+start_id6, id6_length, 0, 0);
                 if(rval_pkt_6.code != RC_OK) {
                     printf("rval_pkt_6 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_6, t_pkt_6); 
                 break;
@@ -198,7 +199,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
                 rval_pkt_7 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7, (void **)&t_pkt_7, hex_data+start_id7, id7_length, 0, 0);
                 if(rval_pkt_7.code != RC_OK) {
                     printf("rval_pkt_7 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7, t_pkt_7); 
 
@@ -215,7 +216,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
                     rval_pkt_7_cell = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7_cell, (void **)&t_pkt_7_cell, hex_data+start_id7_cell, id7_cell_length, 0, 0);
                     if(rval_pkt_7_cell.code != RC_OK) {
                         printf("rval_pkt_7_cell decode error\n");
-                        exit(65);
+                        decode_fail();
                     }
                     xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_7_cell, t_pkt_7_cell); 
                 }
@@ -230,7 +231,7 @@ void decode_B17D(uint8_t *hex_data, size_t length, int *index)
                 rval_pkt_8 = uper_decode(0, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_8, (void **)&t_pkt_8, hex_data+start_id8, id8_length, 0, 0);
                 if(rval_pkt_8.code != RC_OK) {
                     printf("rval_pkt_8 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_Idle_Measurement_Request_Sub_Pkt_8, t_pkt_8); 
                 break;

@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -71,7 +72,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_S_H, t_S_H); 
 
@@ -91,7 +92,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
         rval_R_H = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H, (void **)&t_R_H, hex_data+start_R_H, R_H_length, 0, 0);
         if(rval_R_H.code != RC_OK) {
         printf("rval_R_H decode error\n");
-        exit(65);
+        decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H, t_R_H);
 
@@ -127,7 +128,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
         rval_R_H_Exd = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_Exd, (void **)&t_R_H_Exd, hex_data+start_R_H_Exd, R_H_Exd_length, 0, 0);
         if(rval_R_H_Exd.code != RC_OK) {
             printf("rval_R_H_Exd decode error\n");
-            exit(65);
+            decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_Exd, t_R_H_Exd);
         printf("Tota_Tx_Power=%d\n",Tota_Tx_Power);
@@ -147,7 +148,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
             rval_R_H_PUSCH = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUSCH, (void **)&t_R_H_PUSCH, hex_data+start_R_H_PUSCH, R_H_PUSCH_length, 0, 0);
             if(rval_R_H_PUSCH.code != RC_OK) {
                 printf("rval_R_H_PUSCH decode error\n");
-                exit(65);
+                decode_fail();
             }
             xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUSCH, t_R_H_PUSCH);
         }
@@ -161,7 +162,7 @@ void decode_B16D(uint8_t *hex_data, size_t length, int *index)
             rval_R_H_PUCCH = uper_decode(0, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUCCH, (void **)&t_R_H_PUCCH, hex_data+start_R_H_PUCCH, R_H_PUCCH_length, 0, 0);
             if(rval_R_H_PUCCH.code != RC_OK) {
                 printf("rval_R_H_PUCCH decode error\n");
-                exit(65);
+                decode_fail();
             }
             xer_fprint(stdout, &asn_DEF_LTE_ML1_GM_TX_Report_R_H_PUCCH, t_R_H_PUCCH);
         }

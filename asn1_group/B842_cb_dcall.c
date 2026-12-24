@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -49,7 +50,7 @@ void decode_NR5G_PDCP_DL_Rbs_Stats_v5(uint8_t *hex_data, size_t length, int *ind
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error\n");
-        exit(65);
+        decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_PDCP_DL_Rbs_Stats_S_H, t_S_H);
 
@@ -68,7 +69,7 @@ void decode_NR5G_PDCP_DL_Rbs_Stats_v5(uint8_t *hex_data, size_t length, int *ind
         if (rval_RB.code != RC_OK)
         {
             printf("rval_RB decode error\n");
-            exit(65);
+            decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_PDCP_DL_Rbs_Stats_RB, t_RB);
     }

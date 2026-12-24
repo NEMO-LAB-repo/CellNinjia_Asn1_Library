@@ -1,4 +1,8 @@
 #include "host.h"
+#include <limits.h>
+#include <setjmp.h>
+#include "change_byte_sequence.h"
+#include "decode_fail.h"
 #include "nvd_glue.h"
 
 long get_file_size(const char *filename)
@@ -1261,7 +1265,7 @@ void decode_header(const char *output_frame, int start_index, uint64_t *msg_head
 
 
 /* LTE decoders are written for one version each (the 1-byte version at the start of the payload) and several of them
- * exit() on data of another version.  Only versions listed here are passed to them; other versions are reported and
+ * fail on data of another version.  Only versions listed here are passed to them; other versions are reported and
  * skipped.  Returns 1 if logcode is not an LTE code handled here or the version is supported. */
 static int lte_version_supported(int logcode, int version_4B)
 {
@@ -1292,31 +1296,31 @@ static int lte_version_supported(int logcode, int version_4B)
     case 0xB196: return v == 41 || v == 42;
     case 0xB197: return v == 2;
     case 0xB1B2: return v == 49 || v == 50;
-    case 0xB139: return v == 161;
+    case 0xB139: return v == 161 || v == 162;
     case 0xB063: return v == 49 || v == 50;
     case 0xB082: return v == 48;
-    case 0xB092: return v == 1 || v == 56;
+    case 0xB092: return v == 1 || v == 56 || v == 57;
     case 0xB0C2: return v == 3;
     case 0xB130: return v == 163;
-    case 0xB14D: return v == 162 || v == 163;
-    case 0xB14E: return v == 163;
+    case 0xB14D: return v == 162 || v == 163 || v == 164;
+    case 0xB14E: return v == 163 || v == 164;
     case 0xB193: return v == 1;
     case 0xB195: return v == 1;
     case 0xB061: return v == 1;
     case 0xB062: return v == 1;
     case 0xB067: return v == 1;
-    case 0xB081: return v == 49 || v == 50;
+    case 0xB081: return v == 49 || v == 50 || v == 52;
     case 0xB087: return v == 49 || v == 50;
     case 0xB091: return v == 1 || v == 59;
-    case 0xB097: return v == 1 || v == 56;
+    case 0xB097: return v == 1 || v == 56 || v == 57;
     case 0xB0A4: return v == 51 || v == 52;
-    case 0xB0B1: return v == 59;
+    case 0xB0B1: return v == 59 || v == 60;
     case 0xB0B2: return v == 56;
     case 0xB0B4: return v == 1 || v == 59;
     case 0xB0B5: return v == 1 || v == 56;
     case 0xB126: return v == 144 || v == 163;
     case 0xB179: return v == 4 || v == 56;
-    case 0xB16E: return v == 48;
+    case 0xB16E: return v == 48 || v == 51;
     case 0xB165: return v == 5;
     case 0xB164: return v == 40;
     case 0xB160: return v == 2;
@@ -1345,19 +1349,19 @@ static int lte_version_supported(int logcode, int version_4B)
     case 0xB1B0: return v == 1;
     case 0xB1F5: return v == 1;
     case 0xB060: return v == 1;
-    case 0xB066: return v == 1;
+    case 0xB066: return v == 1 || v == 48;
     case 0xB0A0: return v == 1;
     case 0xB0A2: return v == 1;
     case 0xB0A3: return v == 1;
     case 0xB121: return v == 22 || v == 41;
-    case 0xB132: return v == 24 || v == 27 || v == 44 || v == 105 || v == 106 || v == 124 || v == 125 || v == 126 || v == 143;
-    case 0xB13C: return v == 21 || v == 22 || v == 43 || v == 101 || v == 121 || v == 142;
-    case 0xB16B: return v == 5 || v == 25 || v == 33 || v == 34 || v == 42;
-    case 0xB16F: return v == 4 || v == 24;
+    case 0xB132: return v == 24 || v == 27 || v == 44 || v == 105 || v == 106 || v == 124 || v == 125 || v == 126 || v == 143 || v == 168;
+    case 0xB13C: return v == 21 || v == 22 || v == 43 || v == 101 || v == 121 || v == 142 || v == 162;
+    case 0xB16B: return v == 5 || v == 25 || v == 33 || v == 34 || v == 42 || v == 49;
+    case 0xB16F: return v == 4 || v == 24 || v == 49;
     case 0xB185: return v == 1;
     case 0xB188: return v == 1;
     case 0xB18A: return v == 1;
-    case 0xB18E: return v == 2 || v == 32;
+    case 0xB18E: return v == 2 || v == 32 || v == 41;
     case 0xB198: return v == 1 || v == 2;
     case 0xB1A1: return v == 4;
     case 0xB1A2: return v == 4;
@@ -1371,7 +1375,60 @@ static int lte_version_supported(int logcode, int version_4B)
     }
 }
 
-int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B)
+/* The same for the NR messages, which carry a 4-byte version.  0xB821 is not listed because its decoder is chosen by the
+ * RRC release in the packet, and 0xB800 / 0xB80A because their decoders check the version themselves. */
+static int nr_version_supported(int logcode, int version_4B)
+{
+    int v = version_4B;
+    switch (logcode)
+    {
+    case 0xB801: return v == 1;
+    case 0xB80C: return v == 1;
+    case 0xB814: return v == 1;
+    case 0xB815: return v == 1;
+    case 0xB822: return v == 1 || v == 3 || v == 131072;
+    case 0xB823: return v == 4 || v == 196608;
+    case 0xB825: return v == 8 || v == 131072 || v == 196611;
+    case 0xB826: return v == 7;
+    case 0xB840: return v == 6 || v == 131073 || v == 196608;
+    case 0xB842: return v == 5 || v == 6;
+    case 0xB84B: return v == 5 || v == 131073 || v == 196609;
+    case 0xB84D: return v == 4 || v == 196608;
+    case 0xB84E: return v == 1;
+    case 0xB857: return v == 6;
+    case 0xB860: return v == 9 || v == 131074 || v == 196611;
+    case 0xB861: return v == 196609;
+    case 0xB868: return v == 4 || v == 131072 || v == 196609;
+    case 0xB869: return v == 196609;
+    case 0xB870: return v == 196611;
+    case 0xB871: return v == 5 || v == 131073 || v == 196612;
+    case 0xB872: return (v >= 0 && v <= 4) || v == 131073 || v == 196616;
+    case 0xB873: return v == 196611;
+    case 0xB881: return v == 131073 || v == 131074 || v == 196609;
+    case 0xB883: return v == 131083 || v == 131089 || v == 196623;
+    case 0xB885: return v == 5 || v == 131077 || v == 131084 || v == 196617;
+    case 0xB886: return v == 3 || v == 131075 || v == 131077 || v == 196610;
+    case 0xB887: return v == 5 || v == 131077 || v == 196611;
+    case 0xB888: return v == 131074 || v == 196608;
+    case 0xB889: return v == 131073 || v == 196615;
+    case 0xB88A: return v == 131079 || v == 131081 || v == 196616;
+    case 0xB890: return v == 131073 || v == 131074 || v == 196613;
+    case 0xB896: return v == 131072 || v == 196608;
+    case 0xB89B: return v == 2 || v == 131074 || v == 196608;
+    case 0xB89C: return v == 131073 || v == 196608;
+    case 0xB8A7: return v == 131073 || v == 131075 || v == 196613;
+    case 0xB8C9: return v == 131072;
+    case 0xB8DD: return v == 7 || v == 131080;
+    case 0xB96F: return v == 131073 || v == 131075;
+    case 0xB97F: return v == 131073 || v == 131079 || v == 131080 || v == 131081;
+    case 0xB98F: return v == 131074;
+    case 0xB992: return v == 131074;
+    case 0xB9BF: return v == 131079;
+    default: return 1;
+    }
+}
+
+static int decode_packet(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B)
 {
     uint8_t *output = NULL;
     int index = *index_in;
@@ -1382,6 +1439,11 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
     if (!lte_version_supported(logcode, version_4B))
     {
         printf("Unsupported version %d for logcode 0x%04X, not decoded\n", version_4B & 0xFF, logcode);
+        return 0;
+    }
+    if (!nr_version_supported(logcode, version_4B))
+    {
+        printf("Unsupported version %d for logcode 0x%04X, not decoded\n", version_4B, logcode);
         return 0;
     }
     {
@@ -1489,7 +1551,9 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
     }
     case 0xB064:
     {
-        decode_B064(hex_data, file_size, &index, time_in_us_total, logcode);
+        /* bounded by the end of this packet (msg_len includes the 12-byte log header) */
+        size_t pkt_end = (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size;
+        decode_B064(hex_data, pkt_end, &index, time_in_us_total, logcode);
         *index_in = index;
         return 100;
     }
@@ -1716,6 +1780,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B139_v161(hex_data, file_size, &index);
         }
+        else if ((version_4B & 0xFF) == 162)
+        {
+            decode_NVD_B139_v162(hex_data, (size_t)(index + msg_len - 12) < file_size ? (size_t)(index + msg_len - 12) : file_size, &index);
+        }
         *index_in = index;
         return 139;
     }
@@ -1760,6 +1828,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B092_v56(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 57)
+        {
+            decode_NVD_B092_v57(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 92;
     }
@@ -1800,6 +1872,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B14D_v163(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 164)
+        {
+            decode_NVD_B14D_v164(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 145;
     }
@@ -1811,6 +1887,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         if ((version_4B & 0xFF) == 163)
         {
             decode_NVD_B14E_v163(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 164)
+        {
+            decode_NVD_B14E_v164(hex_data, pkt_end, &index);
         }
         *index_in = index;
         return 146;
@@ -1888,6 +1968,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B081_v50(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 52)
+        {
+            decode_NVD_B081_v52(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 81;
     }
@@ -1936,6 +2020,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B097_v56(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 57)
+        {
+            decode_NVD_B097_v57(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 97;
     }
@@ -1963,6 +2051,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         if ((version_4B & 0xFF) == 59)
         {
             decode_NVD_B0B1_v59(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 60)
+        {
+            decode_NVD_B0B1_v60(hex_data, pkt_end, &index);
         }
         *index_in = index;
         return 177;
@@ -2051,6 +2143,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         if ((version_4B & 0xFF) == 48)
         {
             decode_NVD_B16E_v48(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 51)
+        {
+            decode_NVD_B16E_v51(hex_data, pkt_end, &index);
         }
         *index_in = index;
         return 366;
@@ -2400,6 +2496,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B066_v1(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 48)
+        {
+            decode_NVD_B066_v48(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 102;
     }
@@ -2496,6 +2596,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B132_v143(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 168)
+        {
+            decode_NVD_B132_v168(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 306;
     }
@@ -2528,6 +2632,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B13C_v142(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 162)
+        {
+            decode_NVD_B13C_v162(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 316;
     }
@@ -2556,6 +2664,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         {
             decode_NVD_B16B_v42(hex_data, pkt_end, &index);
         }
+        else if ((version_4B & 0xFF) == 49)
+        {
+            decode_NVD_B16B_v49(hex_data, pkt_end, &index);
+        }
         *index_in = index;
         return 363;
     }
@@ -2571,6 +2683,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         else if ((version_4B & 0xFF) == 24)
         {
             decode_NVD_B16F_v24(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 49)
+        {
+            decode_NVD_B16F_v49(hex_data, pkt_end, &index);
         }
         *index_in = index;
         return 367;
@@ -2623,6 +2739,10 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
         else if ((version_4B & 0xFF) == 32)
         {
             decode_NVD_B18E_v32(hex_data, pkt_end, &index);
+        }
+        else if ((version_4B & 0xFF) == 41)
+        {
+            decode_NVD_B18E_v41(hex_data, pkt_end, &index);
         }
         *index_in = index;
         return 398;
@@ -3026,7 +3146,11 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
     }
     default:
     {
-        printf("Other_logcode\n");
+        /* the log code is not in the message list; read it from the log header, which ends where the payload starts */
+        if (index >= 12)
+            printf("Unsupported logcode 0x%04X, not decoded\n", hex_data[index-10] | (hex_data[index-9] << 8));
+        else
+            printf("Unsupported logcode, not decoded\n");
         *index_in = index;
         // fclose(fp);
         return 999;
@@ -3034,4 +3158,68 @@ int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_
     }
 
     return 0;
+}
+
+static __thread jmp_buf decode_fail_env;
+static __thread int decode_fail_env_set = 0;
+
+/* The decoders change the packet bytes in place and some of them look at a field before checking that it is inside the
+ * packet, so they work on a copy of the packet that is followed by zeros. */
+#define PACKET_MAX 65535
+#define PACKET_PAD 65536
+static __thread uint8_t *packet_copy = NULL;
+static __thread int packet_copy_len = 0;
+
+static uint8_t *copy_packet(const uint8_t *hex_data, int len)
+{
+    if (packet_copy == NULL)
+    {
+        packet_copy = calloc(1, PACKET_MAX + PACKET_PAD);
+        if (packet_copy == NULL)
+            return NULL;
+    }
+    memcpy(packet_copy, hex_data, len);
+    if (packet_copy_len > len)
+        memset(packet_copy + len, 0, packet_copy_len - len);
+    packet_copy_len = len;
+    return packet_copy;
+}
+
+void decode_fail(void)
+{
+    if (decode_fail_env_set)
+        longjmp(decode_fail_env, 1);
+    exit(65);
+}
+
+/* Decodes one packet.  A packet that cannot be decoded is reported with an "Unsupported ..." line and skipped; the
+ * function always returns, so the caller can go on with the next packet. */
+int S_D_V_decode(uint8_t *hex_data, size_t file_size, int msg_index, int *index_in, uint64_t time_in_us_total, int crc_check, int check_format, int pkt_type, int msg_len, int version_4B)
+{
+    int rc;
+    int packet_end = msg_len > 12 ? *index_in + msg_len - 12 : 0;   /* msg_len includes the 12-byte log header */
+
+    if (packet_end > 0 && packet_end <= PACKET_MAX)
+    {
+        uint8_t *copy = copy_packet(hex_data, packet_end);
+        if (copy != NULL)
+            hex_data = copy;
+    }
+
+    if (setjmp(decode_fail_env) != 0)
+    {
+        int logcode = map_index_logcode(msg_index);
+        decode_fail_env_set = 0;
+        set_packet_end(INT_MAX);
+        /* LTE messages (0xB0xx - 0xB2xx) carry a 1-byte version */
+        printf("Unsupported version %d for logcode 0x%04X, decode failed, skipped\n",
+               logcode < 0xB800 ? version_4B & 0xFF : version_4B, logcode);
+        return 0;
+    }
+    decode_fail_env_set = 1;
+    set_packet_end(packet_end > 0 ? packet_end : INT_MAX);
+    rc = decode_packet(hex_data, file_size, msg_index, index_in, time_in_us_total, crc_check, check_format, pkt_type, msg_len, version_4B);
+    decode_fail_env_set = 0;
+    set_packet_end(INT_MAX);
+    return rc;
 }

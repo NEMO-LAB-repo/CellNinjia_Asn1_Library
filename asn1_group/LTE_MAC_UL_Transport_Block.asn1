@@ -40,6 +40,29 @@ LTE-MAC-Ul-Transport-Block-Sample-H ::=SEQUENCE
 
     hdr-len                           INTEGER (0..255)
 }
+-- UL Transport Block subpacket version 7: 13-byte sample header (HARQ ID is the second byte; one byte less before SFN)
+LTE-MAC-Ul-Transport-Block-Sample-H-v7 ::=SEQUENCE
+{
+    sub-id                            INTEGER (0..255),
+    harq-id                           INTEGER (0..255),
+    skip1                             OCTET STRING(SIZE(1)),
+
+    sfn                               INTEGER (0..4095),
+    sub-fn                            INTEGER (0..15),
+
+    grant-bytes                       INTEGER (0..65535),
+
+    rlc-pdus                          INTEGER (0..255),
+    padding-bytes                     INTEGER (0..65535),
+
+    skip2                             BIT STRING(SIZE(6)),
+    bsr-event                         Bsr-Event,
+
+    skip3                             BIT STRING(SIZE(5)),
+    bsr-trig                          Bsr-Trig,
+
+    hdr-len                           INTEGER (0..255)
+}
 Rnti-Type-LTE-MAC-UL-Transport-Block ::=ENUMERATED
 {
     c-rnti                          (0),

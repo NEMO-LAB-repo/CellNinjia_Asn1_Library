@@ -6,6 +6,7 @@
 #include "LTE-MAC-Ul-Transport-Block-S-H.h"
 #include "LTE-MAC-Ul-Transport-Block-Subpkt-H.h"
 #include "LTE-MAC-Ul-Transport-Block-Sample-H.h"
+#include "LTE-MAC-Ul-Transport-Block-Sample-H-v7.h"
 #include "B064_cb_dcall.h"
 
 void convert_S_H_B064(uint8_t *hex_data, int *index)
@@ -132,6 +133,41 @@ static void print_mac_subheaders_B064(const uint8_t *h, int hdrlen)
     printf("</LTE-MAC-Ul-Transport-Block-Processed-Hdr>\n");
 }
 
+/* UL Transport Block samples of subpacket version 7: 13-byte sample header followed by hdr-len bytes of MAC header.
+ * Every read is bounded by the end of the subpacket; a bad sample stops this subpacket only. */
+static void decode_samples_v7_B064(uint8_t *hex_data, int *index, int end, int num_samples)
+{
+    for (int j = 0; j < num_samples; j++)
+    {
+        int start = *index;
+        LTE_MAC_Ul_Transport_Block_Sample_H_v7_t *t = 0;
+        asn_dec_rval_t rval;
+        if (start + 13 > end || start + 13 + hex_data[start + 12] > end)
+        {
+            printf("decode error: B064 sample %d out of the subpacket\n", j);
+            return;
+        }
+        printf("Samples [%d]\n", j);
+        *index += 3;
+        convert_endianess(hex_data, index, 2);   /* SFN, sub-FN */
+        convert_endianess(hex_data, index, 2);   /* grant */
+        *index += 1;
+        convert_endianess(hex_data, index, 2);   /* padding */
+        *index += 3;
+        rval = uper_decode(0, &asn_DEF_LTE_MAC_Ul_Transport_Block_Sample_H_v7, (void **)&t, hex_data + start, 13, 0, 0);
+        if (rval.code != RC_OK)
+        {
+            printf("decode error: B064 sample %d\n", j);
+            ASN_STRUCT_FREE(asn_DEF_LTE_MAC_Ul_Transport_Block_Sample_H_v7, t);
+            return;
+        }
+        xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_Sample_H_v7, t);
+        print_mac_subheaders_B064(hex_data + *index, (int)t->hdr_len);
+        *index += (int)t->hdr_len;
+        ASN_STRUCT_FREE(asn_DEF_LTE_MAC_Ul_Transport_Block_Sample_H_v7, t);
+    }
+}
+
 void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_us_total, uint16_t logcode)
 {
     LTE_MAC_Ul_Transport_Block_S_H_t *t_S_H = 0;
@@ -144,6 +180,11 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
 
     /*S_H*/
     int start_S_H = *index;
+    if ((size_t)start_S_H + 4 > length)
+    {
+        printf("decode error: B064 packet too short\n");
+        return;
+    }
     convert_S_H_B064(hex_data, index);
     int S_H_length = *index - start_S_H;
 
@@ -151,7 +192,7 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
     if (rval_S_H.code != RC_OK)
     {
         printf("rval_S_H decode error\n");
-        exit(65);
+        return;
     }
     xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_S_H, t_S_H);
 
@@ -159,6 +200,11 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
     {
         /* Subpacket header: id, version, size (whole subpacket incl. header and alignment padding), num samples */
         int start_Subpkt_H = *index;
+        if ((size_t)start_Subpkt_H + 5 > length)
+        {
+            printf("decode error: B064 subpacket header out of range\n");
+            break;
+        }
         convert_Subpkt_H_B064(hex_data, index);
         int Subpkt_H_length = *index - start_Subpkt_H;
 
@@ -166,16 +212,34 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
         if (rval_Subpkt_H.code != RC_OK)
         {
             printf("rval_Subpkt_H decode error\n");
-            exit(65);
+            break;
         }
         xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_Subpkt_H, t_Subpkt_H);
         int subpkt_size = t_Subpkt_H->subpacket_size;
         int num_samples = t_Subpkt_H->num_samples;
 
+        if (t_Subpkt_H->subpacket_version == 7)
+        {
+            int end = start_Subpkt_H + subpkt_size;
+            if (subpkt_size < 5 || (size_t)end > length)
+            {
+                printf("decode error: B064 subpacket size out of range\n");
+                break;
+            }
+            decode_samples_v7_B064(hex_data, index, end, num_samples);
+            *index = end;
+            continue;
+        }
+
         for (int j = 0; j < num_samples; j++)
         {
             printf("Samples [%d]\n", j);
             int start_Sample_H = *index;
+            if ((size_t)start_Sample_H + 14 > length || (size_t)start_Sample_H + 14 + hex_data[start_Sample_H + 13] > length)
+            {
+                printf("decode error: B064 sample out of range\n");
+                return;
+            }
             convert_Sample_H_B064(hex_data, index);
             int Sample_H_length = *index - start_Sample_H;
 
@@ -183,7 +247,7 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
             if (rval_Sample_H.code != RC_OK)
             {
                 printf("rval_Sample_H decode error\n");
-                exit(65);
+                break;   /* unknown subpacket layout: go on with the next subpacket */
             }
             xer_fprint(stdout, &asn_DEF_LTE_MAC_Ul_Transport_Block_Sample_H, t_Sample_H);
 
@@ -193,7 +257,7 @@ void decode_B064(uint8_t *hex_data, size_t length, int *index, uint64_t time_in_
             *index += hdrlen;
         }
         /* skip the alignment padding at the end of the subpacket */
-        if (subpkt_size >= *index - start_Subpkt_H)
+        if (subpkt_size >= *index - start_Subpkt_H && (size_t)start_Subpkt_H + subpkt_size <= length)
             *index = start_Subpkt_H + subpkt_size;
     }
     printf("B064 over!!!!\n");

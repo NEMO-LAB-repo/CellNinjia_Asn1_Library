@@ -189,4 +189,83 @@ NVD-B193-v1-C4 ::= SEQUENCE
     cinr-rx-3 INTEGER (0..4294967295)
 }
 
+NVD-B193-v1-C5 ::= SEQUENCE
+{
+    valid-rx INTEGER (0..4294967295),  -- 0=NONE, 1=RX0, 2=RX1, 3=RX0_RX1, 4=RX2, 5=RX0_RX2, 6=RX1_RX2, 7=RX0_RX1_RX2, 8=RX3, 9=RX0_RX3, 10=RX1_RX3, 11=RX0_RX1_RX3, 12=RX2_RX3, 13=RX0_RX2_RX3, 14=RX1_RX2_RX3, 15=RX0_RX1_RX2_RX3
+    logical-to-physical-rx-map-0 INTEGER (0..255),
+    logical-to-physical-rx-map-1 INTEGER (0..255),
+    logical-to-physical-rx-map-2 INTEGER (0..255),
+    logical-to-physical-rx-map-3 INTEGER (0..255),
+    is-serving-cell INTEGER (0..1),
+    fw-serving-cell-index INTEGER (0..7),  -- 0=PCC, 1=SCC1, 2=SCC2, 3=SCC3, 4=SCC4, 5=SCC5, 6=SCC6, 7=SCC7
+    serving-cell-index INTEGER (0..7),  -- 0=PCC, 1=SCC1, 2=SCC2, 3=SCC3, 4=SCC4, 5=SCC5, 6=SCC6, 7=SCC7
+    physical-cell-id INTEGER (0..511),
+    skip0 OCTET STRING (SIZE(2)),
+    skip1 BIT STRING (SIZE(2)),
+    current-sub-frame INTEGER (0..15),
+    current-sfn INTEGER (0..1023),
+    skip2 OCTET STRING (SIZE(2)),
+    skip3 BIT STRING (SIZE(4)),
+    cell-timing-0 INTEGER (0..524287),
+    is-restricted INTEGER (0..1),
+    skip4 OCTET STRING (SIZE(1)),
+    skip5 BIT STRING (SIZE(3)),
+    cell-timing-sfn-0 INTEGER (0..1023),
+    cell-timing-1 INTEGER (0..524287),
+    skip6 BIT STRING (SIZE(2)),
+    inst-rsrp-rx-0 INTEGER (0..4095),  -- value = raw * 0.0625 + -180
+    cell-timing-sfn-1 INTEGER (0..1023),
+    skip7 OCTET STRING (SIZE(2)),
+    inst-rsrp-rx-1 INTEGER (0..4095),  -- value = raw * 0.0625 + -180
+    skip8 BIT STRING (SIZE(4)),
+    skip9 OCTET STRING (SIZE(2)),
+    inst-rsrp-rx-2 INTEGER (0..4095),  -- value = raw * 0.0625 + -180
+    skip10 BIT STRING (SIZE(4)),
+    skip11 OCTET STRING (SIZE(1)),
+    pathloss-rsrp-rx-3 INTEGER (0..4095),  -- value = raw * 0.0625 + -180
+    pathloss-rsrp-rx-2 INTEGER (0..4095),  -- value = raw * 0.0625 + -180
+    skip12 OCTET STRING (SIZE(1)),
+    inst-measured-rsrp INTEGER (0..4095),  -- value = raw * 0.0625 + -140
+    inst-rsrp-rx-3 INTEGER (0..4095),  -- value = raw * 0.0625 + -180
+    skip13 OCTET STRING (SIZE(2)),
+    filtered-rsrp INTEGER (0..4095),  -- value = raw * 0.0625 + -180
+    skip14 BIT STRING (SIZE(4)),
+    skip15 OCTET STRING (SIZE(1)),
+    skip16 BIT STRING (SIZE(6)),
+    inst-rsrq-rx-0 INTEGER (0..1023),  -- value = raw * 0.0625 + -30
+    skip17 BIT STRING (SIZE(2)),
+    inst-rsrq-rx-1 INTEGER (0..1023),  -- value = raw * 0.0625 + -30
+    skip18 BIT STRING (SIZE(4)),
+    skip19 OCTET STRING (SIZE(1)),
+    skip20 BIT STRING (SIZE(2)),
+    inst-rsrq-rx-3 INTEGER (0..1023),  -- value = raw * 0.0625 + -30
+    inst-rsrq-rx-2 INTEGER (0..1023),  -- value = raw * 0.0625 + -30
+    skip21 BIT STRING (SIZE(2)),
+    skip22 BIT STRING (SIZE(6)),
+    inst-rsrq INTEGER (0..1023),  -- value = raw * 0.0625 + -30
+    filtered-rsrq INTEGER (0..4095),  -- value = raw * 0.0625 + -30
+    skip23 BIT STRING (SIZE(4)),
+    skip24 BIT STRING (SIZE(2)),
+    inst-rssi-rx-1 INTEGER (0..2047),  -- value = raw * 0.0625 + -110
+    inst-rssi-rx-0 INTEGER (0..2047),  -- value = raw * 0.0625 + -110
+    skip25 OCTET STRING (SIZE(1)),
+    skip26 BIT STRING (SIZE(2)),
+    inst-rssi-rx-3 INTEGER (0..2047),  -- value = raw * 0.0625 + -110
+    inst-rssi-rx-2 INTEGER (0..2047),  -- value = raw * 0.0625 + -110
+    skip27 OCTET STRING (SIZE(1)),
+    skip28 BIT STRING (SIZE(5)),
+    inst-rssi INTEGER (0..2047),  -- value = raw * 0.0625 + -110
+    skip29 OCTET STRING (SIZE(34)),
+    skip30 BIT STRING (SIZE(4)),
+    sinr-rx-1 INTEGER (0..1023),  -- value = raw * 0.1 + -20
+    sinr-rx-0 INTEGER (0..1023),  -- value = raw * 0.1 + -20
+    skip31 OCTET STRING (SIZE(1)),
+    skip32 BIT STRING (SIZE(4)),
+    sinr-rx-3 INTEGER (0..1023),  -- value = raw * 0.1 + -20
+    sinr-rx-2 INTEGER (0..1023),  -- value = raw * 0.1 + -20
+    skip33 OCTET STRING (SIZE(25)),
+    projected-sir INTEGER (0..4294967295),
+    post-ic-rsrq INTEGER (0..4294967295)
+}
+
 END

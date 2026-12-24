@@ -2,11 +2,13 @@
  * Modelled on the CellNinjia asn1_group *_cb_dcall.c decoders. */
 #include <stdio.h>
 #include <stdint.h>
+#include <string.h>
 #include "change_byte_sequence.h"
 #include "nvd_common.h"
 #include "NVD-B067-v1-C0.h"
 #include "NVD-B067-v1-C1.h"
 #include "NVD-B067-v1-C2.h"
+#include "NVD-B067-v1-C3.h"
 
 static void convert_NVD_B067_v1_C0(uint8_t *hex_data, int *index)
 {
@@ -32,6 +34,22 @@ static void convert_NVD_B067_v1_C2(uint8_t *hex_data, int *index)
     convert_endianess(hex_data, index, 4);
     convert_endianess(hex_data, index, 4);
     *index += 67;
+}
+
+static void convert_NVD_B067_v1_C3(uint8_t *hex_data, int *index)
+{
+    *index += 1;
+    *index += 1;
+    *index += 1;
+    *index += 3;
+    *index += 1;
+    *index += 1;
+    *index += 1;
+    *index += 1;
+    *index += 4;
+    convert_endianess(hex_data, index, 4);
+    convert_endianess(hex_data, index, 4);
+    *index += 70;
 }
 
 int decode_NVD_B067_v1(uint8_t *hex_data, size_t length, int *index)
@@ -62,6 +80,15 @@ int decode_NVD_B067_v1(uint8_t *hex_data, size_t length, int *index)
                 if (start + 80 > (int)length) { printf("decode error: NVD-B067-v1-C2 out of range\n"); return -1; }
                 convert_NVD_B067_v1_C2(hex_data, index);
                 nvd_decode_print(&asn_DEF_NVD_B067_v1_C2, hex_data + start, 80);
+            }
+        }
+        if (v_Header_Sub_Packet_Version == 5)
+        {
+            {
+                int start = *index;
+                if (start + 92 > (int)length) { printf("decode error: NVD-B067-v1-C3 out of range\n"); return -1; }
+                convert_NVD_B067_v1_C3(hex_data, index);
+                nvd_decode_print(&asn_DEF_NVD_B067_v1_C3, hex_data + start, 92);
             }
         }
     }

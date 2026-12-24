@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -89,7 +90,7 @@ void decode_NR5G_L2_DL_Config_v5(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_NR5G_L2_DL_Config_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      // exit(65);
+      // decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_L2_DL_Config_S_H, t_S_H); 
     {
@@ -116,7 +117,7 @@ void decode_NR5G_L2_DL_Config_v5(uint8_t *hex_data, size_t length, int *index)
         rval_RB = uper_decode(0, &asn_DEF_NR5G_L2_DL_Config_RB_Config, (void **)&t_RB, hex_data+start_RB, RB_length, 0, 0);
         if(rval_RB.code != RC_OK) {
           printf("rval_RB decode error\n");
-          // exit(65);
+          // decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_NR5G_L2_DL_Config_RB_Config, t_RB); 
     }

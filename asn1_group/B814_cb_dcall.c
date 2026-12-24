@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -24,7 +25,7 @@ void decode_NR5G_NAS_Plain_Message_Container_v1(uint8_t *hex_data, size_t length
     rval_S_H = uper_decode(0, &asn_DEF_NR5G_NAS_Plain_Message_Container_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_NAS_Plain_Message_Container_S_H, t_S_H); 
 
@@ -34,7 +35,7 @@ void decode_NR5G_NAS_Plain_Message_Container_v1(uint8_t *hex_data, size_t length
 
     // check format 8Byte -- pkt type 2Byte -- header 14Byte(first 2 are not header last 12 Byte are header)
     // so first 12 Byte included in *index
-    while(*index != (msg_len))
+    while(*index < msg_len)
     {
         printf("%02X ", hex_data[*index]);
         *index+=1;

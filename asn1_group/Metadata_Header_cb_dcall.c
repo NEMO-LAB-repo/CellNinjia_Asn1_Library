@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdint.h>
 #include <stdio.h>
 #include "MetadataHeader.h"
@@ -28,7 +29,7 @@ void decode_metadata_header(uint8_t *hex_data, size_t length, int *index)
     rval_M_H = uper_decode(0, &asn_DEF_MetadataHeader, (void **)&t_M_H, hex_data+start_M_H, M_H_Length, 0, 0);
     if(rval_M_H.code != RC_OK) {
         printf("rval_M_H decode error\n");
-        exit(65); /* better, EX_DATAERR */
+        decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_MetadataHeader, t_M_H);
 }

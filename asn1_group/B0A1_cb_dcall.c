@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -72,7 +73,7 @@ void decode_B0A1(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_LTE_PDCP_DL_Data_PDU_Specific_Header, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_LTE_PDCP_DL_Data_PDU_Specific_Header, t_S_H);   
 
@@ -92,7 +93,7 @@ void decode_B0A1(uint8_t *hex_data, size_t length, int *index)
         rval_Pdcp_State = uper_decode(0, &asn_DEF_LTE_PDCP_DL_Data_PDU_Pdcp_State, (void **)&t_pdcp_State, hex_data+start_Pdcp, Pdcp_length, 0, 0);
         if(rval_Pdcp_State.code != RC_OK) {
         printf("rval_Pdcp_State decode error\n");
-        exit(65);
+        decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_LTE_PDCP_DL_Data_PDU_Pdcp_State, t_pdcp_State); 
     }
@@ -108,7 +109,7 @@ void decode_B0A1(uint8_t *hex_data, size_t length, int *index)
         rval_Meta_Log_Buffer = uper_decode(0, &asn_DEF_LTE_PDCP_DL_Data_PDU_Meta_Log_Buffer, (void **)&t_meta_log_buffer, hex_data+start_Meta, Meta_length, 0, 0);
         if(rval_Meta_Log_Buffer.code != RC_OK) {
         printf("rval_Meta_Log_Buffer decode error\n");
-        exit(65);
+        decode_fail();
         }
         xer_fprint(stdout, &asn_DEF_LTE_PDCP_DL_Data_PDU_Meta_Log_Buffer, t_meta_log_buffer); 
     }

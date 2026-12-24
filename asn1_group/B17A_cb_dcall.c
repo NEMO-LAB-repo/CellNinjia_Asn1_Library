@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -66,7 +67,7 @@ void decode_B17A(uint8_t *hex_data, size_t length, int *index)
     rval_S_H = uper_decode(0, &asn_DEF_LTE_ML1_S_Criteria_Check_Procedure_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
       printf("rval_S_H decode error\n");
-      exit(65);
+      decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_LTE_ML1_S_Criteria_Check_Procedure_S_H, t_S_H); 
 
@@ -91,7 +92,7 @@ void decode_B17A(uint8_t *hex_data, size_t length, int *index)
                 rval_id4 = uper_decode(0, &asn_DEF_LTE_ML1_S_Criteria_Check_Procedure_Subpacket_ID_4, (void **)&t_id_4, hex_data+start_id4, id4_length, 0, 0);
                 if(rval_id4.code != RC_OK) {
                     printf("rval_id4 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_S_Criteria_Check_Procedure_Subpacket_ID_4, t_id_4); 
                 break;
@@ -105,7 +106,7 @@ void decode_B17A(uint8_t *hex_data, size_t length, int *index)
                 rval_id9 = uper_decode(0, &asn_DEF_LTE_ML1_S_Criteria_Check_Procedure_Subpacket_ID_9, (void **)&t_id_9, hex_data+start_id9, id9_length, 0, 0);
                 if(rval_id9.code != RC_OK) {
                     printf("rval_id4 decode error\n");
-                    exit(65);
+                    decode_fail();
                 }
                 xer_fprint(stdout, &asn_DEF_LTE_ML1_S_Criteria_Check_Procedure_Subpacket_ID_9, t_id_9); 
                 break;

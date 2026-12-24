@@ -1,3 +1,4 @@
+#include "decode_fail.h"
 #include <stdio.h>
 #include <stdint.h>
 #include "change_byte_sequence.h"
@@ -32,7 +33,7 @@ void decode_NR5G_RRC_Serving_Cell_Info_v4(uint8_t *hex_data, size_t length, int 
     rval_S_H = uper_decode(0, &asn_DEF_NR5G_RRC_Serving_Cell_Info_S_H, (void **)&t_S_H, hex_data+start_S_H, S_H_length, 0, 0);
     if(rval_S_H.code != RC_OK) {
         printf("rval_S_H decode error\n");
-        exit(65);
+        decode_fail();
     }
     xer_fprint(stdout, &asn_DEF_NR5G_RRC_Serving_Cell_Info_S_H, t_S_H); 
     printf("decode_B823 over!!!!\n");

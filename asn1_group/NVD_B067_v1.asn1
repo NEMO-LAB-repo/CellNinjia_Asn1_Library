@@ -30,4 +30,20 @@ NVD-B067-v1-C2 ::= SEQUENCE
     skip0 OCTET STRING (SIZE(67))
 }
 
+NVD-B067-v1-C3 ::= SEQUENCE
+{
+    skip0 OCTET STRING (SIZE(1)),
+    num-of-samples INTEGER (0..255),
+    num-ul-grants INTEGER (0..255),
+    skip1 OCTET STRING (SIZE(3)),
+    num-padding-bsrs INTEGER (0..255),
+    num-regular-bsrs INTEGER (0..255),
+    num-periodic-bsrs INTEGER (0..255),
+    num-cancel-bsrs INTEGER (0..255),
+    skip2 OCTET STRING (SIZE(4)),
+    grant-received INTEGER (0..4294967295),
+    grant-utilized INTEGER (0..4294967295),
+    skip3 OCTET STRING (SIZE(70))
+}
+
 END

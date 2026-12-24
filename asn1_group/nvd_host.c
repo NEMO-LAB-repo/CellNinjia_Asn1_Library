@@ -8,11 +8,14 @@ int nvd_decode(int logcode, uint32_t version, uint8_t *hex_data, size_t length, 
     if (logcode == 0xB082 && version == 48u) { decode_NVD_B082_v48(hex_data, length, index); return 1; }
     if (logcode == 0xB092 && version == 1u) { decode_NVD_B092_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB092 && version == 56u) { decode_NVD_B092_v56(hex_data, length, index); return 1; }
+    if (logcode == 0xB092 && version == 57u) { decode_NVD_B092_v57(hex_data, length, index); return 1; }
     if (logcode == 0xB0C2 && version == 3u) { decode_NVD_B0C2_v3(hex_data, length, index); return 1; }
     if (logcode == 0xB130 && version == 163u) { decode_NVD_B130_v163(hex_data, length, index); return 1; }
     if (logcode == 0xB14D && version == 162u) { decode_NVD_B14D_v162(hex_data, length, index); return 1; }
     if (logcode == 0xB14D && version == 163u) { decode_NVD_B14D_v163(hex_data, length, index); return 1; }
+    if (logcode == 0xB14D && version == 164u) { decode_NVD_B14D_v164(hex_data, length, index); return 1; }
     if (logcode == 0xB14E && version == 163u) { decode_NVD_B14E_v163(hex_data, length, index); return 1; }
+    if (logcode == 0xB14E && version == 164u) { decode_NVD_B14E_v164(hex_data, length, index); return 1; }
     if (logcode == 0xB193 && version == 1u) { decode_NVD_B193_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB195 && version == 1u) { decode_NVD_B195_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB061 && version == 1u) { decode_NVD_B061_v1(hex_data, length, index); return 1; }
@@ -20,15 +23,18 @@ int nvd_decode(int logcode, uint32_t version, uint8_t *hex_data, size_t length, 
     if (logcode == 0xB067 && version == 1u) { decode_NVD_B067_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB081 && version == 49u) { decode_NVD_B081_v49(hex_data, length, index); return 1; }
     if (logcode == 0xB081 && version == 50u) { decode_NVD_B081_v50(hex_data, length, index); return 1; }
+    if (logcode == 0xB081 && version == 52u) { decode_NVD_B081_v52(hex_data, length, index); return 1; }
     if (logcode == 0xB087 && version == 49u) { decode_NVD_B087_v49(hex_data, length, index); return 1; }
     if (logcode == 0xB087 && version == 50u) { decode_NVD_B087_v50(hex_data, length, index); return 1; }
     if (logcode == 0xB091 && version == 1u) { decode_NVD_B091_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB091 && version == 59u) { decode_NVD_B091_v59(hex_data, length, index); return 1; }
     if (logcode == 0xB097 && version == 1u) { decode_NVD_B097_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB097 && version == 56u) { decode_NVD_B097_v56(hex_data, length, index); return 1; }
+    if (logcode == 0xB097 && version == 57u) { decode_NVD_B097_v57(hex_data, length, index); return 1; }
     if (logcode == 0xB0A4 && version == 51u) { decode_NVD_B0A4_v51(hex_data, length, index); return 1; }
     if (logcode == 0xB0A4 && version == 52u) { decode_NVD_B0A4_v52(hex_data, length, index); return 1; }
     if (logcode == 0xB0B1 && version == 59u) { decode_NVD_B0B1_v59(hex_data, length, index); return 1; }
+    if (logcode == 0xB0B1 && version == 60u) { decode_NVD_B0B1_v60(hex_data, length, index); return 1; }
     if (logcode == 0xB0B2 && version == 56u) { decode_NVD_B0B2_v56(hex_data, length, index); return 1; }
     if (logcode == 0xB0B4 && version == 1u) { decode_NVD_B0B4_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB0B4 && version == 59u) { decode_NVD_B0B4_v59(hex_data, length, index); return 1; }
@@ -39,6 +45,7 @@ int nvd_decode(int logcode, uint32_t version, uint8_t *hex_data, size_t length, 
     if (logcode == 0xB179 && version == 4u) { decode_NVD_B179_v4(hex_data, length, index); return 1; }
     if (logcode == 0xB179 && version == 56u) { decode_NVD_B179_v56(hex_data, length, index); return 1; }
     if (logcode == 0xB16E && version == 48u) { decode_NVD_B16E_v48(hex_data, length, index); return 1; }
+    if (logcode == 0xB16E && version == 51u) { decode_NVD_B16E_v51(hex_data, length, index); return 1; }
     if (logcode == 0xB165 && version == 5u) { decode_NVD_B165_v5(hex_data, length, index); return 1; }
     if (logcode == 0xB164 && version == 40u) { decode_NVD_B164_v40(hex_data, length, index); return 1; }
     if (logcode == 0xB160 && version == 2u) { decode_NVD_B160_v2(hex_data, length, index); return 1; }
@@ -68,6 +75,7 @@ int nvd_decode(int logcode, uint32_t version, uint8_t *hex_data, size_t length, 
     if (logcode == 0xB1F5 && version == 1u) { decode_NVD_B1F5_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB060 && version == 1u) { decode_NVD_B060_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB066 && version == 1u) { decode_NVD_B066_v1(hex_data, length, index); return 1; }
+    if (logcode == 0xB066 && version == 48u) { decode_NVD_B066_v48(hex_data, length, index); return 1; }
     if (logcode == 0xB0A0 && version == 1u) { decode_NVD_B0A0_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB0A2 && version == 1u) { decode_NVD_B0A2_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB0A3 && version == 1u) { decode_NVD_B0A3_v1(hex_data, length, index); return 1; }
@@ -82,24 +90,29 @@ int nvd_decode(int logcode, uint32_t version, uint8_t *hex_data, size_t length, 
     if (logcode == 0xB132 && version == 125u) { decode_NVD_B132_v125(hex_data, length, index); return 1; }
     if (logcode == 0xB132 && version == 126u) { decode_NVD_B132_v126(hex_data, length, index); return 1; }
     if (logcode == 0xB132 && version == 143u) { decode_NVD_B132_v143(hex_data, length, index); return 1; }
+    if (logcode == 0xB132 && version == 168u) { decode_NVD_B132_v168(hex_data, length, index); return 1; }
     if (logcode == 0xB13C && version == 21u) { decode_NVD_B13C_v21(hex_data, length, index); return 1; }
     if (logcode == 0xB13C && version == 22u) { decode_NVD_B13C_v22(hex_data, length, index); return 1; }
     if (logcode == 0xB13C && version == 43u) { decode_NVD_B13C_v43(hex_data, length, index); return 1; }
     if (logcode == 0xB13C && version == 101u) { decode_NVD_B13C_v101(hex_data, length, index); return 1; }
     if (logcode == 0xB13C && version == 121u) { decode_NVD_B13C_v121(hex_data, length, index); return 1; }
     if (logcode == 0xB13C && version == 142u) { decode_NVD_B13C_v142(hex_data, length, index); return 1; }
+    if (logcode == 0xB13C && version == 162u) { decode_NVD_B13C_v162(hex_data, length, index); return 1; }
     if (logcode == 0xB16B && version == 5u) { decode_NVD_B16B_v5(hex_data, length, index); return 1; }
     if (logcode == 0xB16B && version == 25u) { decode_NVD_B16B_v25(hex_data, length, index); return 1; }
     if (logcode == 0xB16B && version == 33u) { decode_NVD_B16B_v33(hex_data, length, index); return 1; }
     if (logcode == 0xB16B && version == 34u) { decode_NVD_B16B_v34(hex_data, length, index); return 1; }
     if (logcode == 0xB16B && version == 42u) { decode_NVD_B16B_v42(hex_data, length, index); return 1; }
+    if (logcode == 0xB16B && version == 49u) { decode_NVD_B16B_v49(hex_data, length, index); return 1; }
     if (logcode == 0xB16F && version == 4u) { decode_NVD_B16F_v4(hex_data, length, index); return 1; }
     if (logcode == 0xB16F && version == 24u) { decode_NVD_B16F_v24(hex_data, length, index); return 1; }
+    if (logcode == 0xB16F && version == 49u) { decode_NVD_B16F_v49(hex_data, length, index); return 1; }
     if (logcode == 0xB185 && version == 1u) { decode_NVD_B185_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB188 && version == 1u) { decode_NVD_B188_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB18A && version == 1u) { decode_NVD_B18A_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB18E && version == 2u) { decode_NVD_B18E_v2(hex_data, length, index); return 1; }
     if (logcode == 0xB18E && version == 32u) { decode_NVD_B18E_v32(hex_data, length, index); return 1; }
+    if (logcode == 0xB18E && version == 41u) { decode_NVD_B18E_v41(hex_data, length, index); return 1; }
     if (logcode == 0xB198 && version == 1u) { decode_NVD_B198_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB198 && version == 2u) { decode_NVD_B198_v2(hex_data, length, index); return 1; }
     if (logcode == 0xB1A1 && version == 4u) { decode_NVD_B1A1_v4(hex_data, length, index); return 1; }
@@ -111,6 +124,7 @@ int nvd_decode(int logcode, uint32_t version, uint8_t *hex_data, size_t length, 
     if (logcode == 0xB24C && version == 4u) { decode_NVD_B24C_v4(hex_data, length, index); return 1; }
     if (logcode == 0xB250 && version == 1u) { decode_NVD_B250_v1(hex_data, length, index); return 1; }
     if (logcode == 0xB139 && version == 161u) { decode_NVD_B139_v161(hex_data, length, index); return 1; }
+    if (logcode == 0xB139 && version == 162u) { decode_NVD_B139_v162(hex_data, length, index); return 1; }
     if (logcode == 0xB16C && version == 48u) { decode_NVD_B16C_v48(hex_data, length, index); return 1; }
     if (logcode == 0xB822 && version == 131072u) { decode_NVD_B822_v131072(hex_data, length, index); return 1; }
     if (logcode == 0xB822 && version == 3u) { decode_NVD_B822_v3(hex_data, length, index); return 1; }
